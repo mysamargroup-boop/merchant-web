@@ -2,7 +2,7 @@
 
 import { RetailerNavbar } from "@/components/retailer/RetailerNavbar";
 import { useStore } from "@/lib/store";
-import { Home, Grid, ShoppingBag, User, ShoppingCart } from "lucide-react";
+import { Home, LayoutGrid, ShoppingBag, User, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
@@ -18,53 +18,57 @@ export default function RetailerLayout({
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#f8f6f6] flex flex-col">
+    <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-display">
       <RetailerNavbar />
-      <main className="flex-1 max-w-screen-xl mx-auto w-full px-4 py-6 pb-32">
+      <main className="flex-1 max-w-screen-xl mx-auto w-full px-6 py-8 pb-32">
         {children}
       </main>
       
-      {/* Fixed Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-50 px-4 pb-8 pt-3">
-        <div className="flex justify-between items-center max-w-screen-sm mx-auto">
-          <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 ${pathname === '/retailer/catalog' ? 'text-primary' : 'text-slate-400'}`}>
+      {/* Modern Floating Bottom Navigation */}
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-50">
+        <nav className="bg-white/70 backdrop-blur-2xl border border-white/20 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] px-8 py-3 flex justify-between items-center relative overflow-visible">
+          
+          <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 transition-all ${pathname === '/retailer/catalog' ? 'text-orange-500' : 'text-slate-400'}`}>
             <Home className="h-6 w-6" />
-            <span className="text-[10px] font-bold uppercase">Home</span>
+            <span className="text-[10px] font-black uppercase tracking-widest">Home</span>
           </Link>
-          <button className="flex flex-col items-center gap-1 text-slate-400">
-            <Grid className="h-6 w-6" />
-            <span className="text-[10px] font-bold uppercase">Categories</span>
+
+          <button className="flex flex-col items-center gap-1 text-slate-400 hover:text-orange-500 transition-all">
+            <LayoutGrid className="h-6 w-6" />
+            <span className="text-[10px] font-black uppercase tracking-widest">Explore</span>
           </button>
 
           {/* Large Floating Cart Button */}
-          <Link href="/retailer/cart" className="relative -top-10 group">
+          <Link href="/retailer/cart" className="relative group -top-8">
             <motion.div 
-              whileHover={{ scale: 1.1 }}
+              whileHover={{ scale: 1.1, y: -5 }}
               whileTap={{ scale: 0.9 }}
-              className="bg-primary p-5 rounded-full shadow-2xl shadow-primary/40 text-white flex items-center justify-center relative"
+              className="bg-orange-500 p-6 rounded-[2rem] shadow-[0_15px_35px_rgba(236,91,19,0.4)] text-white flex items-center justify-center relative border-4 border-[#fcfcfc]"
             >
-              <ShoppingCart className="h-8 w-8" />
+              <ShoppingCart className="h-7 w-7" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] h-5 w-5 rounded-full flex items-center justify-center border-2 border-white font-black">
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] h-6 w-6 rounded-full flex items-center justify-center border-4 border-[#fcfcfc] font-black">
                   {cartCount}
                 </span>
               )}
             </motion.div>
-            <div className="absolute top-16 left-1/2 -translate-x-1/2 whitespace-nowrap">
-               <span className="text-[10px] font-black text-primary uppercase">Cart (₹{cartTotal.toLocaleString()})</span>
+            <div className="absolute top-20 left-1/2 -translate-x-1/2 whitespace-nowrap text-center">
+               <span className="text-[10px] font-black text-orange-500 uppercase tracking-widest block">₹{cartTotal.toLocaleString()}</span>
+               <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest block">CART TOTAL</span>
             </div>
           </Link>
 
-          <Link href="/retailer/orders" className={`flex flex-col items-center gap-1 ${pathname === '/retailer/orders' ? 'text-primary' : 'text-slate-400'}`}>
+          <Link href="/retailer/orders" className={`flex flex-col items-center gap-1 transition-all ${pathname === '/retailer/orders' ? 'text-orange-500' : 'text-slate-400'}`}>
             <ShoppingBag className="h-6 w-6" />
-            <span className="text-[10px] font-bold uppercase">Orders</span>
+            <span className="text-[10px] font-black uppercase tracking-widest">Orders</span>
           </Link>
-          <button className="flex flex-col items-center gap-1 text-slate-400">
+
+          <button className="flex flex-col items-center gap-1 text-slate-400 hover:text-orange-500 transition-all">
             <User className="h-6 w-6" />
-            <span className="text-[10px] font-bold uppercase">Profile</span>
+            <span className="text-[10px] font-black uppercase tracking-widest">Account</span>
           </button>
-        </div>
-      </nav>
+        </nav>
+      </div>
     </div>
   );
 }

@@ -1,57 +1,66 @@
 "use client"
 
 import Link from "next/link";
-import { Search, Store, Bell, Mic } from "lucide-react";
+import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { INITIAL_CATEGORIES } from "@/lib/data-mock";
-import { usePathname } from "next/navigation";
 
 export function RetailerNavbar() {
-  const pathname = usePathname();
-
   return (
-    <header className="sticky top-0 z-50 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
-      <div className="flex items-center px-4 py-3 justify-between gap-3 max-w-screen-xl mx-auto">
-        <Link href="/retailer/catalog" className="flex items-center gap-2">
-          <div className="bg-primary p-1.5 rounded-lg text-white shadow-sm">
-            <Store className="h-5 w-5" />
+    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-100">
+      <div className="flex items-center px-6 py-4 justify-between gap-4 max-w-screen-xl mx-auto">
+        <div className="flex items-center gap-4">
+          <button className="p-2 hover:bg-slate-100 rounded-2xl lg:hidden">
+            <Menu className="h-6 w-6 text-slate-600" />
+          </button>
+          <Link href="/retailer/catalog" className="flex items-center gap-2">
+            <div className="bg-orange-500 p-2 rounded-2xl text-white shadow-lg shadow-orange-200">
+              <Store className="h-5 w-5" />
+            </div>
+            <h1 className="text-xl font-black tracking-tight text-slate-900 hidden sm:block">Wholesale<span className="text-orange-500">Mart</span></h1>
+          </Link>
+        </div>
+
+        <div className="flex-1 max-w-lg hidden md:block">
+          <div className="relative">
+            <div className="flex w-full items-center rounded-2xl bg-slate-100 border border-transparent focus-within:border-orange-500 focus-within:bg-white transition-all h-12 px-4 shadow-inner">
+              <Search className="h-5 w-5 text-slate-400 mr-2" />
+              <input 
+                className="w-full bg-transparent border-none focus:ring-0 text-sm placeholder:text-slate-400 font-medium" 
+                placeholder="Search brands, products..." 
+              />
+              <Mic className="h-5 w-5 text-slate-400 cursor-pointer hover:text-orange-500 transition-colors" />
+            </div>
           </div>
-          <h1 className="text-lg font-black tracking-tight text-slate-900 dark:text-white">Wholesale Mart</h1>
-        </Link>
-        <div className="relative">
-          <Button variant="ghost" size="icon" className="rounded-full">
-            <Bell className="h-5 w-5 text-slate-600 dark:text-slate-400" />
-            <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white border-2 border-white">3</span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all">
+            <Heart className="h-6 w-6" />
           </Button>
+          <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all">
+            <Bell className="h-6 w-6" />
+            <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white">3</span>
+          </Button>
+          <Link href="/retailer/cart">
+            <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all">
+              <ShoppingBag className="h-6 w-6" />
+            </Button>
+          </Link>
         </div>
       </div>
 
-      <div className="px-4 pb-3 max-w-screen-xl mx-auto">
+      {/* Mobile Search Bar */}
+      <div className="px-6 pb-4 md:hidden">
         <div className="relative">
-          <div className="flex w-full items-center rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus-within:border-primary focus-within:bg-white transition-all h-11 px-3 shadow-sm">
+          <div className="flex w-full items-center rounded-2xl bg-slate-100 h-11 px-4 shadow-inner border border-transparent focus-within:border-orange-500 focus-within:bg-white transition-all">
             <Search className="h-5 w-5 text-slate-400 mr-2" />
             <input 
               className="w-full bg-transparent border-none focus:ring-0 text-sm placeholder:text-slate-400" 
-              placeholder="Search brands, products or categories..." 
+              placeholder="Search products..." 
             />
-            <Mic className="h-5 w-5 text-slate-400 cursor-pointer" />
+            <Mic className="h-5 w-5 text-slate-400" />
           </div>
         </div>
-      </div>
-
-      {/* Horizontal Category Scroll - Matches Stitch Folder */}
-      <div className="flex gap-3 px-4 pb-4 overflow-x-auto no-scrollbar max-w-screen-xl mx-auto">
-        <div className="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-white px-5 shadow-md shadow-primary/20">
-          <p className="text-sm font-black">All Items</p>
-        </div>
-        {INITIAL_CATEGORIES.map((cat) => (
-          <div key={cat.id} className="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 shadow-sm">
-            <span className="text-primary font-bold text-sm">
-              {cat.slug === 'ice-cream' ? '🍦' : cat.slug === 'namkeen' ? '🥨' : cat.slug === 'dairy' ? '🥛' : '📦'}
-            </span>
-            <p className="text-sm font-bold text-slate-700 dark:text-slate-300">{cat.name}</p>
-          </div>
-        ))}
       </div>
     </header>
   );
