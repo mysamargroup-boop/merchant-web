@@ -66,27 +66,32 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
 
   return (
     <div className="max-w-screen-md mx-auto bg-[#f8f6f6] min-h-screen pb-32">
-      {/* Header */}
-      <nav className="sticky top-0 z-50 flex items-center bg-white/80 backdrop-blur-lg border-b p-4 justify-between">
-        <div className="flex items-center gap-4">
+      {/* Header with Centered Title & Smaller Back Button */}
+      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b px-4 py-3">
+        <div className="relative flex items-center justify-between">
           <button 
             onClick={() => router.back()} 
-            className="p-2 bg-white rounded-xl shadow-md border border-slate-100 active:scale-95 transition-all"
+            className="flex items-center gap-1 text-slate-600 hover:text-primary transition-all active:scale-95 z-10"
           >
-            <ChevronLeft className="h-6 w-6 text-slate-900" />
+            <ChevronLeft className="h-4 w-4" />
+            <span className="text-xs font-bold uppercase tracking-tight">Back</span>
           </button>
-          <h2 className="text-base font-black text-slate-900">Product Details</h2>
-        </div>
-        <div className="flex gap-2">
-          <button className="p-2 hover:bg-slate-100 rounded-xl transition-colors">
-            <Share2 className="h-5 w-5 text-slate-600" />
-          </button>
-          <button 
-            onClick={() => toggleWishlist(product)}
-            className={`p-2 rounded-xl transition-all active:scale-90 ${isInWishlist ? 'text-red-500 bg-red-50' : 'text-slate-600 hover:bg-slate-100'}`}
-          >
-            <Heart className={`h-5 w-5 ${isInWishlist ? 'fill-current' : ''}`} />
-          </button>
+          
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <h2 className="text-sm font-black text-slate-900 uppercase tracking-widest">Details</h2>
+          </div>
+
+          <div className="flex items-center gap-1 z-10">
+            <button className="p-2 hover:bg-slate-100 rounded-xl transition-colors">
+              <Share2 className="h-4 w-4 text-slate-600" />
+            </button>
+            <button 
+              onClick={() => toggleWishlist(product)}
+              className={`p-2 rounded-xl transition-all active:scale-90 ${isInWishlist ? 'text-red-500 bg-red-50' : 'text-slate-600 hover:bg-slate-100'}`}
+            >
+              <Heart className={`h-4 w-4 ${isInWishlist ? 'fill-current' : ''}`} />
+            </button>
+          </div>
         </div>
       </nav>
 
