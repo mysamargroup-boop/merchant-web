@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState } from "react";
@@ -30,7 +29,7 @@ export default function CatalogPage() {
             className="space-y-12"
           >
             {/* Elegant Responsive Banner Section */}
-            <div className="px-0 sm:px-4">
+            <div className="px-0">
               <div className="w-full min-h-[12rem] sm:min-h-[16rem] lg:min-h-[22rem] rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-8 sm:p-12 lg:p-20 relative overflow-hidden shadow-2xl shadow-orange-100/50">
                 <div className="z-10 space-y-4 sm:space-y-6 max-w-2xl">
                   <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10">
@@ -47,7 +46,7 @@ export default function CatalogPage() {
             </div>
 
             {/* Category Selection */}
-            <div className="space-y-6 px-4">
+            <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-black text-slate-900 tracking-tight">Explore Categories</h2>
               </div>
@@ -79,7 +78,7 @@ export default function CatalogPage() {
             </div>
 
             {/* Daily Deals */}
-            <div className="space-y-6 px-4">
+            <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-black text-slate-900 tracking-tight">Today's Hot Deals</h2>
               </div>
@@ -98,7 +97,7 @@ export default function CatalogPage() {
             exit={{ opacity: 0, x: -20 }}
             className="space-y-6"
           >
-            <div className="px-6 py-6 flex items-center gap-4 bg-white border-b sticky top-0 z-20">
+            <div className="py-6 flex items-center gap-4 bg-white border-b sticky top-0 z-20">
               <button 
                 onClick={() => setSelectedCategory(null)}
                 className="p-2.5 bg-white rounded-full shadow-lg border border-slate-100 hover:bg-slate-50 active:scale-95 transition-all"
@@ -111,7 +110,7 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            <div className="px-4 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 pb-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 pb-12">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

@@ -1,4 +1,3 @@
-
 "use client"
 
 import { RetailerNavbar } from "@/components/retailer/RetailerNavbar";
@@ -25,7 +24,7 @@ export default function RetailerLayout({
     <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-body selection:bg-primary/10 overflow-x-hidden">
       <RetailerNavbar />
       
-      <main className="flex-1 max-w-[1440px] mx-auto w-full px-4 sm:px-8 py-6 pb-24 lg:pb-12">
+      <main className="flex-1 max-w-[1440px] mx-auto w-full px-2 sm:px-4 py-6 pb-24 lg:pb-12">
         <AnimatePresence mode="wait">
           <motion.div
             key={pathname}
@@ -39,7 +38,7 @@ export default function RetailerLayout({
         </AnimatePresence>
       </main>
 
-      <footer className="bg-white border-t border-slate-100 pt-16 pb-32 lg:pb-16 px-6">
+      <footer className="bg-white border-t border-slate-100 pt-16 pb-32 lg:pb-16 px-4">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-12 text-center md:text-left">
           <div className="space-y-6">
             <div className="flex items-center justify-center md:justify-start gap-2">
@@ -110,7 +109,7 @@ export default function RetailerLayout({
         </div>
       </footer>
       
-      <div className={`fixed z-50 lg:hidden transition-all duration-500
+      <div className={`fixed z-50 xl:hidden transition-all duration-500
         bottom-4 left-1/2 -translate-x-1/2 w-[94%] 
         md:bottom-auto md:top-1/2 md:right-6 md:left-auto md:translate-x-0 md:-translate-y-1/2 ${isNavExpanded ? 'md:w-16' : 'md:w-16'}
       `}>

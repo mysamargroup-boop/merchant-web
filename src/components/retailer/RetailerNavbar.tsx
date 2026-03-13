@@ -29,7 +29,7 @@ export function RetailerNavbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-100">
-      <div className="flex items-center px-6 py-4 justify-between gap-4 max-w-screen-xl mx-auto">
+      <div className="flex items-center px-4 py-4 justify-between gap-4 max-w-[1440px] mx-auto">
         <div className="flex items-center gap-4">
           <Sheet>
             <SheetTrigger asChild>
@@ -114,13 +114,17 @@ export function RetailerNavbar() {
             <PopoverTrigger asChild>
               <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all">
                 <Bell className="h-6 w-6" />
-                <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white">3</span>
+                {notifications.length > 0 && (
+                  <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white">
+                    {notifications.length}
+                  </span>
+                )}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-80 p-0 rounded-3xl border-none shadow-2xl overflow-hidden mt-2" align="end">
               <div className="bg-gradient-to-r from-orange-500 to-red-600 p-4">
                 <h3 className="text-white font-black text-sm">Notifications</h3>
-                <p className="text-white/70 text-[10px] font-bold uppercase tracking-widest mt-1">3 New Updates Today</p>
+                <p className="text-white/70 text-[10px] font-bold uppercase tracking-widest mt-1">{notifications.length} New Updates Today</p>
               </div>
               <div className="max-h-[300px] overflow-y-auto">
                 {notifications.map((notif) => (
@@ -151,7 +155,7 @@ export function RetailerNavbar() {
       </div>
 
       {/* Mobile Search Bar */}
-      <div className="px-6 pb-4 md:hidden">
+      <div className="px-4 pb-4 md:hidden">
         <div className="relative">
           <div className="flex w-full items-center rounded-2xl bg-slate-100 h-11 px-4 shadow-inner border border-transparent focus-within:border-orange-500 focus-within:bg-white transition-all">
             <Search className="h-5 w-5 text-slate-400 mr-2" />
