@@ -9,6 +9,11 @@ export interface User {
   address?: string;
 }
 
+export interface PricingTier {
+  range: string;
+  price: number;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -21,6 +26,11 @@ export interface Product {
   moq: number;
   stock: number;
   inStock: boolean;
+  brand?: string;
+  shelfLife?: string;
+  storage?: string;
+  margin?: string;
+  pricingTiers?: PricingTier[];
 }
 
 export type OrderStatus = 'PENDING' | 'CONFIRMED' | 'DISPATCHED' | 'DELIVERED' | 'CANCELLED';
@@ -49,4 +59,5 @@ export interface Category {
   id: string;
   name: string;
   slug: string;
+  emoji?: string;
 }
