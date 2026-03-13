@@ -1,54 +1,44 @@
+
 "use client"
 
 import Link from "next/link";
-import { ShoppingCart, User, Search, Home } from "lucide-react";
+import { ShoppingCart, User, Search, Store, Bell, Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useStore } from "@/lib/store";
+import { motion } from "framer-motion";
 
 export function RetailerNavbar() {
-  return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 shadow-sm">
-      <div className="container flex h-16 items-center justify-between px-4 max-w-screen-xl mx-auto">
-        <Link href="/retailer/catalog" className="flex items-center gap-2">
-          <div className="bg-primary w-8 h-8 rounded-md flex items-center justify-center">
-            <span className="text-white font-bold text-lg">C</span>
-          </div>
-          <span className="hidden sm:inline-block font-bold text-lg font-headline text-primary">ConnectRetail</span>
-        </Link>
-        
-        <div className="flex-1 max-w-md mx-4 hidden md:flex relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <input 
-            type="text" 
-            placeholder="Search products, brands..." 
-            className="w-full bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary outline-none"
-          />
-        </div>
+  const cart = useStore((state) => state.cart);
+  const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
-        <nav className="flex items-center gap-2">
-          <Link href="/retailer/orders">
-            <Button variant="ghost" size="icon" className="relative">
-              <User className="h-6 w-6 text-slate-600" />
-            </Button>
-          </Link>
-          <Link href="/retailer/cart">
-            <Button variant="ghost" size="icon" className="relative">
-              <ShoppingCart className="h-6 w-6 text-slate-600" />
-              <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-[10px] bg-accent">3</Badge>
-            </Button>
-          </Link>
-        </nav>
-      </div>
-      
-      {/* Mobile Search Bar */}
-      <div className="md:hidden px-4 pb-3">
+  return (
+    <header className="sticky top-0 z-50 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex items-center px-4 py-3 justify-between gap-3 max-w-screen-xl mx-auto">
+        <Link href="/retailer/catalog" className="flex items-center gap-2">
+          <div className="bg-primary p-1.5 rounded-lg text-white">
+            <Store className="h-5 w-5" />
+          </div>
+          <h1 className="text-lg font-black tracking-tight text-slate-900 dark:text-white">Wholesale Mart</h1>
+        </Link>
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <input 
-            type="text" 
-            placeholder="Search products..." 
-            className="w-full bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 text-sm outline-none"
-          />
+          <Button variant="ghost" size="icon" className="rounded-full">
+            <Bell className="h-5 w-5 text-slate-600 dark:text-slate-400" />
+            <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white border-2 border-white">3</span>
+          </Button>
+        </div>
+      </div>
+
+      <div className="px-4 pb-3 max-w-screen-xl mx-auto">
+        <div className="relative group">
+          <div className="flex w-full items-center rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus-within:border-primary focus-within:bg-white transition-all h-11 px-3 shadow-sm">
+            <Search className="h-5 w-5 text-slate-400 mr-2" />
+            <input 
+              className="w-full bg-transparent border-none focus:ring-0 text-sm placeholder:text-slate-400" 
+              placeholder="Search brands, products or categories..." 
+            />
+            <Mic className="h-5 w-5 text-slate-400 cursor-pointer" />
+          </div>
         </div>
       </div>
     </header>

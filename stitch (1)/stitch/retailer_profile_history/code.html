@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Retailer Profile &amp; Order History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-white dark:bg-background-dark shadow-xl">
+<!-- Header -->
+<div class="flex items-center p-4 justify-between sticky top-0 z-10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex size-10 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center">Retailer Profile</h2>
+<div class="flex size-10 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">more_vert</span>
+</div>
+</div>
+<!-- Profile Section -->
+<div class="flex p-6 @container">
+<div class="flex w-full flex-col gap-5 items-center">
+<div class="relative">
+<div class="bg-primary/10 border-4 border-primary/20 rounded-full p-1">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-24 w-24" data-alt="Modern retail storefront interior shop view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBCeauavSQrYWaIRZRJngSbl79CrTzPmQtd4TBMPn6VkEvjp7kP7cCVQnR8jGqppfG9A_slMX6lgM5ama4YeEoAaNuP41rzE1VOKQ2Wxlo_9P582P9Idt5YoDQ6jd_hAf_QiEIXJXxsEpD1LpYab8lZ4DqhOCmxpMStM0OWxJL9hVZ7ufpTd0BGONDoQ77w6kjN5Fmw9kS56sKSyBBlnBDWYZTS2ynZj5Qdf6hw3E_edqkkCh3_Uv32CRj7cy0rFRQOQ7XfiqCPd-dr");'></div>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary text-white p-1.5 rounded-full border-2 border-white dark:border-background-dark">
+<span class="material-symbols-outlined text-sm block">edit</span>
+</div>
+</div>
+<div class="flex flex-col items-center text-center">
+<p class="text-2xl font-bold leading-tight tracking-tight">Kirana General Store</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-primary text-sm">verified</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">GSTIN: 22AAAAA0000A1Z5</p>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">+91 98765 43210</p>
+</div>
+</div>
+</div>
+<!-- Quick Stats -->
+<div class="flex gap-3 px-4 py-2">
+<div class="flex flex-1 flex-col gap-1 rounded-xl p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Total Orders</p>
+<p class="text-2xl font-bold leading-tight">124</p>
+</div>
+<div class="flex flex-1 flex-col gap-1 rounded-xl p-4 bg-primary/5 border border-primary/20">
+<p class="text-primary text-xs font-semibold uppercase tracking-wider">Loyalty Points</p>
+<p class="text-primary text-2xl font-bold leading-tight">1,500</p>
+</div>
+</div>
+<!-- Order History Header -->
+<div class="flex items-center justify-between px-4 pb-2 pt-6">
+<h2 class="text-xl font-bold leading-tight tracking-tight">Order History</h2>
+<button class="text-primary text-sm font-semibold">View All</button>
+</div>
+<!-- Order List -->
+<div class="flex flex-col gap-3 p-4 mb-24">
+<!-- Order Card 1 -->
+<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 overflow-hidden shadow-sm">
+<div class="p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Order #ORD-8821</p>
+<p class="text-sm font-bold mt-0.5">Oct 24, 2023 • 14:30</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold uppercase">Delivered</span>
+</div>
+<div class="flex items-center gap-3 py-2 border-y border-slate-100 dark:border-slate-800">
+<div class="h-10 w-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">inventory_2</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium">Rice, Wheat &amp; 12 other items</p>
+<p class="text-xs text-slate-500">Total: ₹4,250.00</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 rounded-lg border border-primary text-primary text-sm font-bold hover:bg-primary/5 transition-colors">Track</button>
+<button class="flex-1 py-2 rounded-lg bg-primary text-white text-sm font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">reorder</span>
+                            Re-order
+                        </button>
+</div>
+</div>
+</div>
+<!-- Order Card 2 -->
+<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 overflow-hidden shadow-sm">
+<div class="p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Order #ORD-8794</p>
+<p class="text-sm font-bold mt-0.5">Oct 18, 2023 • 10:15</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase">Processing</span>
+</div>
+<div class="flex items-center gap-3 py-2 border-y border-slate-100 dark:border-slate-800">
+<div class="h-10 w-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">inventory_2</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium">Dairy &amp; Beverages</p>
+<p class="text-xs text-slate-500">Total: ₹1,820.00</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 rounded-lg bg-primary text-white text-sm font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">reorder</span>
+                            Re-order
+                        </button>
+</div>
+</div>
+</div>
+<!-- Order Card 3 -->
+<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 overflow-hidden shadow-sm opacity-75">
+<div class="p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Order #ORD-8512</p>
+<p class="text-sm font-bold mt-0.5">Oct 05, 2023 • 16:45</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase">Cancelled</span>
+</div>
+<div class="flex items-center gap-3 py-2 border-y border-slate-100 dark:border-slate-800">
+<div class="h-10 w-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">inventory_2</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium">Cleaning Supplies</p>
+<p class="text-xs text-slate-500">Total: ₹890.00</p>
+</div>
+</div>
+<button class="w-full py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-sm font-bold">Details</button>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-4 pb-6 pt-3 flex items-center justify-around z-50">
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-[10px] font-semibold uppercase tracking-wider">Home</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<p class="text-[10px] font-semibold uppercase tracking-wider">Orders</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">inventory</span>
+<p class="text-[10px] font-semibold uppercase tracking-wider">Inventory</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">person</span>
+<p class="text-[10px] font-bold uppercase tracking-wider">Profile</p>
+</a>
+</div>
+</div>
+</body></html>

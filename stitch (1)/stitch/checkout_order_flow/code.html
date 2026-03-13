@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Retailer Checkout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="max-w-md mx-auto bg-white dark:bg-zinc-900 min-h-screen flex flex-col shadow-xl">
+<!-- Header -->
+<div class="sticky top-0 z-10 bg-white dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800 p-4 flex items-center gap-4">
+<button class="text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold flex-1">Review Order</h1>
+<div class="text-primary font-bold text-sm bg-primary/10 px-2 py-1 rounded">
+                3 Items
+            </div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto">
+<!-- Items Section -->
+<section class="p-4 space-y-4">
+<h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Items in Cart</h2>
+<!-- Item 1 -->
+<div class="flex gap-4 bg-slate-50 dark:bg-zinc-800/50 p-3 rounded-xl border border-slate-100 dark:border-zinc-800">
+<div class="size-20 bg-slate-200 dark:bg-zinc-700 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Bag of organic whole wheat flour" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDML941UwnVxKZ7a81fzsYTKRXD2BK_XptdB6imGpqudm7oGYIuh4qhJNFhE1bQeRk2y0GkB8KpabzKZ9UiVoZpBz34z03I8PPPttIITCZj44ZpP-woXv2Ddnh8HuktLavOvW5Am9k3kOBYSoaHpSs99d88xxwXpxSgfusHVjLW7S5bk3g72eTFKSKYLma0sdjTJn1njJR7EH96YCu2RnD3alUwUMwAQ36_YIFmvqZeiHbvj3FBwBQe10JWlcjBsJu-WXIuV_NJD2cZ"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<p class="font-bold text-slate-800 dark:text-slate-100">Organic Whole Wheat</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">$12.00 / unit</p>
+<p class="text-[10px] font-bold text-primary mt-1 uppercase">MOQ: 5 units</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-3 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 rounded-full px-2 py-1">
+<button class="size-6 flex items-center justify-center rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-bold text-sm w-4 text-center">5</span>
+<button class="size-6 flex items-center justify-center rounded-full bg-primary text-white">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<p class="font-bold text-slate-800 dark:text-slate-100">$60.00</p>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4 bg-slate-50 dark:bg-zinc-800/50 p-3 rounded-xl border border-slate-100 dark:border-zinc-800">
+<div class="size-20 bg-slate-200 dark:bg-zinc-700 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Premium Basmati Rice package" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFrCBRGC3qHygcmKbVeVxViKJrSg68Kwi-zCVy2h9ojGpm2HYCqrbtHm_9C26cuye5sO5hEamwh83dW1ZuAQo3sdFIhhXDS-HZ3psQ3CgXU_N2XDwat9QWo7bxv7KgqRy11d_AwZG6tJzronyKxfzSVBwChRxjLrDZ_CF9X6ZCiqAM97DLvXgPkeCAca7_SqoUkU4wDryTW_9F42u3R__CnEd0s_BBMru87cJ37KRPdZxJ3Hcg-J8ATvTfOeLkaF5PH6_oVugwcrTx"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<p class="font-bold text-slate-800 dark:text-slate-100">Premium Basmati Rice</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">$25.00 / unit</p>
+<p class="text-[10px] font-bold text-primary mt-1 uppercase">MOQ: 10 units</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-3 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 rounded-full px-2 py-1">
+<button class="size-6 flex items-center justify-center rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-bold text-sm w-4 text-center">10</span>
+<button class="size-6 flex items-center justify-center rounded-full bg-primary text-white">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<p class="font-bold text-slate-800 dark:text-slate-100">$250.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Order Notes -->
+<section class="p-4 border-t border-slate-100 dark:border-zinc-800">
+<label class="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">Order Notes</label>
+<textarea class="w-full rounded-xl border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800/50 focus:ring-primary focus:border-primary p-3 text-sm placeholder:text-slate-400" placeholder="Special instructions for delivery or packaging..." rows="3"></textarea>
+</section>
+<!-- Notifications Toggle -->
+<section class="px-4 py-2">
+<div class="flex items-center justify-between bg-emerald-50 dark:bg-emerald-900/20 p-4 rounded-xl border border-emerald-100 dark:border-emerald-900/30">
+<div class="flex items-center gap-3">
+<div class="bg-emerald-500 text-white p-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">chat</span>
+</div>
+<div>
+<p class="text-sm font-bold text-emerald-800 dark:text-emerald-300">Send copy to WhatsApp</p>
+<p class="text-[11px] text-emerald-600 dark:text-emerald-400">Receive order confirmation &amp; updates</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-zinc-600 peer-checked:bg-emerald-500"></div>
+</label>
+</div>
+</section>
+<!-- Price Breakdown -->
+<section class="p-4 space-y-3 bg-slate-50 dark:bg-zinc-900/50 mt-4">
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Subtotal</span>
+<span class="font-medium">$310.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">GST (18%)</span>
+<span class="font-medium">$55.80</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Delivery Fee</span>
+<span class="text-emerald-500 font-bold uppercase text-[11px] bg-emerald-100 dark:bg-emerald-900/30 px-2 py-0.5 rounded">Free</span>
+</div>
+<div class="h-px bg-slate-200 dark:border-zinc-800 my-2"></div>
+<div class="flex justify-between items-center">
+<span class="text-lg font-bold">Total Amount</span>
+<span class="text-xl font-black text-primary">$365.80</span>
+</div>
+</section>
+</div>
+<!-- Footer / Place Order Button -->
+<div class="p-4 bg-white dark:bg-zinc-900 border-t border-slate-200 dark:border-zinc-800 space-y-4">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 flex items-center justify-center gap-2 transition-transform active:scale-[0.98]">
+<span>Place Order</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<!-- Bottom Navigation -->
+<div class="flex gap-2 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-[10px] font-medium leading-normal">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<p class="text-[10px] font-medium leading-normal">Orders</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<p class="text-[10px] font-medium leading-normal">Cart</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-[10px] font-medium leading-normal">Profile</p>
+</a>
+</div>
+</div>
+</div>
+</body></html>

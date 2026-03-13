@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Analytics - Sales &amp; Inventory Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .chart-gradient-icecream { background: linear-gradient(180deg, #ec5b13 0%, #f9a37a 100%); }
+        .chart-gradient-namkeen { background: linear-gradient(180deg, #334155 0%, #94a3b8 100%); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-3xl font-bold">analytics</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">AdminAnalytics</h2>
+</div>
+<label class="flex flex-col min-w-64 h-10">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full">
+<div class="text-slate-500 flex border-none bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-0 border-none bg-slate-100 dark:bg-slate-800 placeholder:text-slate-500 px-4 rounded-l-none pl-2 text-sm font-normal" placeholder="Search reports, retailers, items..."/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="flex size-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 dark:border-slate-700 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-slate-900 dark:text-slate-100">Alex Rivera</p>
+<p class="text-[10px] text-slate-500">Super Admin</p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="User profile avatar of Alex Rivera" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCcIPFXonZ_uaSmaQa0xxloqqHlf0E_yg8T-xf4iDwdMdyRwpALdlSOsv52f-L2uo-sua2_jCOGkNakca_EmMrjCEDDoTkh6jg2w-jmp4BBcPepooBRTe-WMBn-uLTgwkPL2yBjpW4gsSNoeyOvpodVOAkFwv8e72UsasB4A_Fx7BHYRh_56OIm3Jn194akHclq-tX3edlyOYYlGy17TgVXLGL8nAXmQTjxXKiY5b9QaMuELJRDBpH_inlRdIUcF0yCxdJUdtm2zd6I");'></div>
+</div>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark p-4 hidden lg:flex flex-col justify-between">
+<div class="flex flex-col gap-6">
+<div class="space-y-1">
+<p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Main Menu</p>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary text-white shadow-lg shadow-primary/20 cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-semibold">Dashboard</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">bar_chart</span>
+<p class="text-sm font-medium">Sales Analysis</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">inventory_2</span>
+<p class="text-sm font-medium">Inventory</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">storefront</span>
+<p class="text-sm font-medium">Retailers</p>
+</div>
+</div>
+<div class="space-y-1">
+<p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Reporting</p>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">history</span>
+<p class="text-sm font-medium">Logs</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">download</span>
+<p class="text-sm font-medium">Exports</p>
+</div>
+</div>
+</div>
+<div class="bg-primary/5 dark:bg-primary/10 rounded-xl p-4 border border-primary/10">
+<p class="text-xs font-bold text-primary mb-1">Plan: Premium</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 mb-3">Next billing: Oct 12, 2023</p>
+<button class="w-full py-2 bg-primary/20 dark:bg-primary/30 text-primary text-xs font-bold rounded-lg hover:bg-primary/30 transition-colors">Upgrade</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 bg-background-light dark:bg-background-dark p-6 overflow-y-auto">
+<!-- Header Section -->
+<div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Analytics Overview</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Welcome back, Alex. Here's what's happening today.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-200 text-sm font-bold hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+                        PDF
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-200 text-sm font-bold hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">csv</span>
+                        CSV
+                    </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/30 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg">add_chart</span>
+                        Generate Report
+                    </button>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold bg-emerald-500/10 px-2 py-1 rounded-full">+12.5%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Revenue</p>
+<p class="text-2xl font-black text-slate-900 dark:text-slate-100">$128,430.50</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-500/10 rounded-lg text-blue-500">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<span class="text-rose-500 text-xs font-bold bg-rose-500/10 px-2 py-1 rounded-full">-2.1%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Avg. Order Value</p>
+<p class="text-2xl font-black text-slate-900 dark:text-slate-100">$42.50</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-amber-500/10 rounded-lg text-amber-500">
+<span class="material-symbols-outlined">inventory</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold bg-emerald-500/10 px-2 py-1 rounded-full">+0.5%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Inventory Turnover</p>
+<p class="text-2xl font-black text-slate-900 dark:text-slate-100">4.2x</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-purple-500/10 rounded-lg text-purple-500">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold bg-emerald-500/10 px-2 py-1 rounded-full">+8.2%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Active Retailers</p>
+<p class="text-2xl font-black text-slate-900 dark:text-slate-100">1,240</p>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-8">
+<!-- Sales by Category -->
+<div class="xl:col-span-2 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Sales by Category</h3>
+<select class="bg-slate-100 dark:bg-slate-800 border-none text-xs font-bold rounded-lg px-3 py-1.5 focus:ring-0">
+<option>Last 30 Days</option>
+<option>Last 6 Months</option>
+<option>Year to Date</option>
+</select>
+</div>
+<div class="h-[300px] w-full flex items-end justify-between gap-4 px-2">
+<!-- Bar Chart Simulation -->
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/20 rounded-t-lg relative group h-[220px]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg transition-all h-[180px]"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] py-1 px-2 rounded whitespace-nowrap">$42k</div>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Ice Cream</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/20 rounded-t-lg relative group h-[220px]">
+<div class="absolute bottom-0 w-full bg-primary/60 rounded-t-lg transition-all h-[140px]"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] py-1 px-2 rounded whitespace-nowrap">$28k</div>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Namkeen</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/20 rounded-t-lg relative group h-[220px]">
+<div class="absolute bottom-0 w-full bg-primary/80 rounded-t-lg transition-all h-[200px]"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] py-1 px-2 rounded whitespace-nowrap">$48k</div>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Beverages</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/20 rounded-t-lg relative group h-[220px]">
+<div class="absolute bottom-0 w-full bg-primary/40 rounded-t-lg transition-all h-[90px]"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] py-1 px-2 rounded whitespace-nowrap">$15k</div>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Snacks</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/20 rounded-t-lg relative group h-[220px]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg transition-all h-[160px]"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] py-1 px-2 rounded whitespace-nowrap">$35k</div>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Dairy</span>
+</div>
+</div>
+</div>
+<!-- Revenue Distribution Pie Simulation -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-6">Revenue Mix</h3>
+<div class="flex flex-col items-center justify-center h-[240px]">
+<div class="size-40 rounded-full border-[12px] border-primary relative flex items-center justify-center">
+<div class="absolute inset-[-12px] rounded-full border-[12px] border-slate-200 dark:border-slate-800" style="clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 50%);"></div>
+<div class="text-center">
+<p class="text-2xl font-black text-slate-900 dark:text-slate-100">72%</p>
+<p class="text-[10px] text-slate-500 font-bold uppercase">Direct Sales</p>
+</div>
+</div>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary"></div>
+<span class="text-slate-600 dark:text-slate-400">Direct Retailers</span>
+</div>
+<span class="font-bold text-slate-900 dark:text-slate-100">$92,470</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<span class="text-slate-600 dark:text-slate-400">Distributors</span>
+</div>
+<span class="font-bold text-slate-900 dark:text-slate-100">$35,960</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Table & Rankings -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Top Performing Retailers -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Top Retailers</h3>
+<button class="text-primary text-xs font-bold hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase">Retailer Name</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase text-right">Orders</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase text-right">Revenue</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="size-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">MK</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Metro Kirana</p>
+<p class="text-[10px] text-slate-500">Mumbai, MH</p>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-sm font-medium">412</td>
+<td class="px-6 py-4 text-right text-sm font-bold text-emerald-600 dark:text-emerald-400">$18,290</td>
+</tr>
+<tr>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="size-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500 font-bold text-xs">SM</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Super Mart</p>
+<p class="text-[10px] text-slate-500">Pune, MH</p>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-sm font-medium">385</td>
+<td class="px-6 py-4 text-right text-sm font-bold text-emerald-600 dark:text-emerald-400">$15,440</td>
+</tr>
+<tr>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="size-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500 font-bold text-xs">RS</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Rohan Sweets</p>
+<p class="text-[10px] text-slate-500">Nashik, MH</p>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-sm font-medium">290</td>
+<td class="px-6 py-4 text-right text-sm font-bold text-emerald-600 dark:text-emerald-400">$12,100</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Inventory Alerts -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Inventory Status</h3>
+<span class="flex items-center gap-1 text-amber-600 bg-amber-50 dark:bg-amber-900/20 px-2 py-1 rounded-lg text-[10px] font-bold">
+<span class="material-symbols-outlined text-sm">warning</span> 4 Low Stock
+                        </span>
+</div>
+<div class="space-y-4">
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Vanilla Classic Tub (1L)</p>
+<p class="text-xs text-slate-500">Category: Ice Cream</p>
+</div>
+<p class="text-rose-500 text-xs font-bold">Low Stock</p>
+</div>
+<div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+<div class="bg-rose-500 h-full w-[12%] rounded-full"></div>
+</div>
+<div class="flex justify-between mt-2">
+<p class="text-[10px] text-slate-500 font-medium">85 units remaining</p>
+<p class="text-[10px] text-slate-500 font-medium">Target: 700</p>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Masala Masti Namkeen (200g)</p>
+<p class="text-xs text-slate-500">Category: Namkeen</p>
+</div>
+<p class="text-amber-500 text-xs font-bold">Refill Soon</p>
+</div>
+<div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full w-[28%] rounded-full"></div>
+</div>
+<div class="flex justify-between mt-2">
+<p class="text-[10px] text-slate-500 font-medium">320 units remaining</p>
+<p class="text-[10px] text-slate-500 font-medium">Target: 1200</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

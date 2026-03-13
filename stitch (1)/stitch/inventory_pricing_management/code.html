@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Product Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="layout-container flex flex-col h-full">
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-6 py-3 sticky top-0 z-30">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary flex items-center justify-center rounded-lg text-white">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">Merchant Hub</h2>
+<p class="text-xs text-slate-500 dark:text-slate-400">Admin Console v2.1.0</p>
+</div>
+</div>
+<div class="hidden md:block">
+<label class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">search</span>
+<input class="form-input block w-72 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 focus:border-primary focus:ring-primary pl-10 text-sm" placeholder="Search products, SKUs..." type="text"/>
+</label>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<button class="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:border-slate-700 mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold leading-none">Alex Rivera</p>
+<p class="text-xs text-slate-500">Store Manager</p>
+</div>
+<div class="size-10 rounded-full bg-primary/10 border border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Profile picture of store manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDlOp5nb5ZEirhxcMgNXDp0n7JkDdMpxh3bSnHP7aYZTBvRvO24iIw-21sO6L1d64_M3CbFohsduZrjUVPJ1JIF6ByP8rYFhZa5QPw0vfAv09tzUjTkPS0SJoW5j4rHO3qMgojqHOXOALHNe71_897WHCYKa0O_wvTN0eA1WRX9FU9gKQ5OoJLGxa5ByaNf0PM_3jaQPqs-pcudRbuW6oCyTdF5ISP-gZ-noiRDZwVn_2tZR8RIIwzaZOV2NTeDicDl_nhFuSfeWtv"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark hidden lg:flex flex-col p-4 gap-2">
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">package_2</span>
+<span class="text-sm font-bold">Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-sm font-medium">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Storage</p>
+<div class="h-1.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+<p class="text-[10px] text-slate-500 mt-2">650 / 1000 items used</p>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto p-6">
+<div class="max-w-7xl mx-auto space-y-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Product Inventory</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Total 1,284 products active in your catalog.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">
+<span class="material-symbols-outlined text-[20px]">file_upload</span>
+                                Bulk Upload
+                            </button>
+<button class="flex items-center justify-center gap-2 px-4 py-2 bg-primary text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                                Add New Product
+                            </button>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+<div class="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-400 uppercase">Filters:</span>
+<select class="form-select text-sm rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 py-1.5 pl-3 pr-8 focus:ring-primary">
+<option>All Categories</option>
+<option>Electronics</option>
+<option>Apparel</option>
+<option>Home Decor</option>
+<option>Accessories</option>
+</select>
+<select class="form-select text-sm rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 py-1.5 pl-3 pr-8 focus:ring-primary">
+<option>Stock Status</option>
+<option>In Stock</option>
+<option>Low Stock</option>
+<option>Out of Stock</option>
+</select>
+</div>
+<div class="ml-auto flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50">
+<th class="px-4 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider w-16 text-center">Image</th>
+<th class="px-4 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Product Name</th>
+<th class="px-4 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Category</th>
+<th class="px-4 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Wholesale</th>
+<th class="px-4 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">MRP</th>
+<th class="px-4 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Stock</th>
+<th class="px-4 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Availability</th>
+<th class="px-4 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-4 py-3">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Minimalist wrist watch" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPlTACscCA3chjqqIFSP4CXkfVT567q6Eu6zswecDQ4DVANBjEldheUDtLrfC_4GNxG6hH5zhYgQYQTywhcovdd0kPP5qNOrTd7do-NqCtD6cN4be8ZhMl0p235lDBz6_rami2YARqdlsz3w5fVAKK4tQPWCfqg78523KtEvnKEpE5lJ1vEBDkHdY_6836ZwsZE2O_fGzbPDpKqdhl7puTgfIb2A0jUUboRiqqu1LxwGa6uAVCK6rJHae9vvQF_Ih-FiRSEzeKExKq"/>
+</div>
+</td>
+<td class="px-4 py-3">
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Horizon Stealth Watch</p>
+<p class="text-xs text-slate-500 font-mono">SKU: HZ-2044-BL</p>
+</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Electronics</span>
+</td>
+<td class="px-4 py-3 text-right text-sm font-medium">$84.00</td>
+<td class="px-4 py-3 text-right text-sm font-bold">$129.99</td>
+<td class="px-4 py-3 text-center">
+<div class="flex flex-col items-center">
+<span class="text-sm font-bold">142</span>
+<span class="text-[10px] text-green-500 font-bold uppercase">Optimal</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<div class="flex justify-center">
+<button class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-green-500 transition-colors duration-200 ease-in-out focus:outline-none ring-0">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</td>
+<td class="px-4 py-3 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-4 py-3">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Red athletic sneaker" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQTTH8BQ0Wu5HX2lATdTJ8l03kgNl94ngdQBAUnsRHW5EGWoYx0nunVr6_8T-kCLohhjR2Fy3jllVv_xkfNmrRntvQjtaGfTVlxdetWJo7vk9KJO5XNfXlpxuOzu2zsYS6iYaqWE2BWuaHRTUWPxntncE2okm2p-VOij8K0eMTxV_mH7NOOcQzZAgjRS_hK6UBMW02sZ_uLqgdhkrkkMVoxL0XQRTqkIjhrdrzuX00OihRgRyJFgMNnWznFW_ujJqgjn06PZsdEPbh"/>
+</div>
+</td>
+<td class="px-4 py-3">
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Velocity Red Runners</p>
+<p class="text-xs text-slate-500 font-mono">SKU: VL-992-RD</p>
+</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Apparel</span>
+</td>
+<td class="px-4 py-3 text-right text-sm font-medium">$45.50</td>
+<td class="px-4 py-3 text-right text-sm font-bold">$89.00</td>
+<td class="px-4 py-3 text-center">
+<div class="flex flex-col items-center">
+<span class="text-sm font-bold">8</span>
+<span class="text-[10px] text-amber-500 font-bold uppercase">Low Stock</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<div class="flex justify-center">
+<button class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-green-500 transition-colors duration-200 ease-in-out focus:outline-none ring-0">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</td>
+<td class="px-4 py-3 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-4 py-3">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Over-ear wireless headphones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq6l120cjz1cLujeYdGZPpjQLohBJ9VfvttYwJ8VL_dPLm8tHpbnXdEu4-fwwScpZbytBW7rwWKztnXZ9thhRSgJ6sInlQlgFLi9B31dxcsalPtgqMw_lyKk5O3aK7ZQHlpjBlKxq41L_WG1kIltBHTkywkAbVWX25puYSziBQuqp6zJiHm70lCWKVleRR2lvCo-AaMhRVWsqkIK1wKCV_RmvfT-aXO3TU-i2JIskELo6-UX0qKmSAjnoUiQltUQvYQLY-9qhVd78-"/>
+</div>
+</td>
+<td class="px-4 py-3">
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">SonicMax Pro Headphones</p>
+<p class="text-xs text-slate-500 font-mono">SKU: SN-122-WH</p>
+</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Electronics</span>
+</td>
+<td class="px-4 py-3 text-right text-sm font-medium">$120.00</td>
+<td class="px-4 py-3 text-right text-sm font-bold">$249.99</td>
+<td class="px-4 py-3 text-center">
+<div class="flex flex-col items-center">
+<span class="text-sm font-bold">0</span>
+<span class="text-[10px] text-red-500 font-bold uppercase">Sold Out</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<div class="flex justify-center">
+<button class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 dark:bg-slate-700 transition-colors duration-200 ease-in-out focus:outline-none ring-0">
+<span class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</td>
+<td class="px-4 py-3 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-4 py-3">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Classic aviator sunglasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgrgdFwL7IAHNEZFMAw2AiT7bZnvs_FJSLDd3nPxA9KDW-FgW-Amg_YJAe9wD10qUUlQOGViWYbdUxFDpf0ZHfO6VCPxXE1ySxQXAXIOd6Tbd7LTErqJJ8v7ni0Y8pe32WKANL_6UbTJZ6qhbxifGyeTJFSJck9rB8pNMoP53wqoPmT-2uIBAzfGX0oGVoux-sW2trtBeX8VfA0B07JW29s8MPdZPtOlb-x69O4KUVsDZj2jVm_3a1Azl4_TbRFEsl5qPsEXE5OSlW"/>
+</div>
+</td>
+<td class="px-4 py-3">
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Classic Aviator Sunnies</p>
+<p class="text-xs text-slate-500 font-mono">SKU: AV-10-GOLD</p>
+</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Accessories</span>
+</td>
+<td class="px-4 py-3 text-right text-sm font-medium">$22.00</td>
+<td class="px-4 py-3 text-right text-sm font-bold">$55.00</td>
+<td class="px-4 py-3 text-center">
+<div class="flex flex-col items-center">
+<span class="text-sm font-bold">291</span>
+<span class="text-[10px] text-green-500 font-bold uppercase">Optimal</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<div class="flex justify-center">
+<button class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-green-500 transition-colors duration-200 ease-in-out focus:outline-none ring-0">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</td>
+<td class="px-4 py-3 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-4 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<p class="text-sm text-slate-500">Showing 1 to 4 of 1,284 entries</p>
+<div class="flex items-center gap-1">
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg bg-primary text-white font-bold text-sm">1</button>
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 text-sm">2</button>
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 text-sm">3</button>
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-background-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 text-xs font-bold uppercase">Live Items</p>
+<h3 class="text-2xl font-black mt-1">1,208</h3>
+</div>
+<div class="p-2 bg-green-50 dark:bg-green-500/10 text-green-600 rounded-lg">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-1 text-[10px] font-bold text-green-600">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+<span>+12 this week</span>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 text-xs font-bold uppercase">Out of Stock</p>
+<h3 class="text-2xl font-black mt-1">42</h3>
+</div>
+<div class="p-2 bg-red-50 dark:bg-red-500/10 text-red-600 rounded-lg">
+<span class="material-symbols-outlined">error</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-1 text-[10px] font-bold text-red-600">
+<span class="material-symbols-outlined text-xs">priority_high</span>
+<span>Needs attention</span>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 text-xs font-bold uppercase">Low Stock</p>
+<h3 class="text-2xl font-black mt-1">16</h3>
+</div>
+<div class="p-2 bg-amber-50 dark:bg-amber-500/10 text-amber-600 rounded-lg">
+<span class="material-symbols-outlined">warning</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-1 text-[10px] font-bold text-amber-600">
+<span class="material-symbols-outlined text-xs">info</span>
+<span>Refill recommended</span>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 text-xs font-bold uppercase">Total Inventory Value</p>
+<h3 class="text-2xl font-black mt-1">$428.5k</h3>
+</div>
+<div class="p-2 bg-primary/10 text-primary rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-1 text-[10px] font-bold text-slate-400">
+<span>Calculated on MRP</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
