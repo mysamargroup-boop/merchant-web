@@ -66,12 +66,12 @@
   .diagonal-strike::after {
     content: "";
     position: absolute;
-    left: -1px;
-    right: -1px;
+    left: -2px;
+    right: -2px;
     top: 50%;
     height: 1.5px;
     background: currentColor;
-    transform: rotate(-18deg);
+    transform: rotate(-25deg);
     opacity: 0.8;
   }
 }
