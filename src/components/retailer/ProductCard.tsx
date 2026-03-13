@@ -47,10 +47,10 @@ export function ProductCard({ product }: ProductCardProps) {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       whileHover={{ y: -2 }}
-      className="bg-white group relative w-full overflow-hidden transition-all"
+      className="bg-white group relative w-full h-full overflow-hidden transition-all"
       onClick={handleCardClick}
     >
-      <div className="flex flex-row sm:flex-col items-stretch p-4 sm:p-5 gap-5 cursor-pointer active:bg-slate-50 transition-all duration-300 border-b sm:border-none">
+      <div className="flex flex-row sm:flex-col items-stretch p-4 sm:p-5 gap-5 cursor-pointer active:bg-slate-50 transition-all duration-300 border-b sm:border-none h-full">
         
         {/* Rounded Image Section */}
         <div className="relative w-32 sm:w-full aspect-square bg-slate-50/50 shrink-0 overflow-hidden rounded-3xl border border-slate-100 flex items-center justify-center p-2 shadow-sm group-hover:shadow-md transition-shadow">
@@ -74,8 +74,8 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Product Info Section */}
-        <div className="flex flex-col flex-1 min-w-0 justify-between">
-          <div className="space-y-1.5">
+        <div className="flex flex-col flex-1 min-w-0">
+          <div className="flex-1 space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="text-[9px] font-black text-orange-600 uppercase tracking-widest bg-orange-50 px-2 py-0.5 rounded-md border border-orange-100">
                 {product.category}
@@ -84,7 +84,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 {product.brand}
               </span>
             </div>
-            <h3 className="text-sm sm:text-lg font-semibold text-slate-900 leading-tight line-clamp-2 tracking-tight">
+            <h3 className="text-sm sm:text-lg font-semibold text-slate-900 leading-tight line-clamp-2 tracking-tight h-10 sm:h-12">
               {product.name}
             </h3>
             

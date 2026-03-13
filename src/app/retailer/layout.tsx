@@ -106,9 +106,15 @@ export default function RetailerLayout({
         </div>
       </footer>
       
-      {/* Glassmorphism Floating Bottom Nav - Mobile (Center) & Tablet (Right) */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 md:left-auto md:right-6 md:translate-x-0 w-[94%] md:w-auto md:min-w-[320px] z-50 lg:hidden">
-        <nav className="bg-white/80 backdrop-blur-3xl border border-white/60 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] px-6 py-2.5 flex justify-between items-center relative">
+      {/* Floating Nav: Bottom on Mobile, Vertical Centered on Tablet Right */}
+      <div className="fixed z-50 lg:hidden
+        bottom-4 left-1/2 -translate-x-1/2 w-[94%] 
+        md:bottom-auto md:top-1/2 md:right-6 md:translate-x-0 md:-translate-y-1/2 md:w-auto
+      ">
+        <nav className="bg-white/80 backdrop-blur-3xl border border-white/60 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] 
+          px-6 py-2.5 flex justify-between items-center relative
+          md:flex-col md:py-8 md:px-3 md:gap-10
+        ">
           
           <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/catalog' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'}`}>
             <Home className="h-5 w-5" />
@@ -120,8 +126,8 @@ export default function RetailerLayout({
             <span className="text-[8px] font-black uppercase tracking-widest text-center">Menu</span>
           </Link>
 
-          {/* Elevated Circular Cart Button */}
-          <Link href="/retailer/cart" className="relative group flex flex-col items-center -mt-12 px-2">
+          {/* Elevated Circular Cart Button - Adjusted for Vertical on Tablet */}
+          <Link href="/retailer/cart" className="relative group flex flex-col items-center md:px-0 px-2 md:-mx-4 -mt-12 md:-mt-0">
             <motion.div 
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -134,7 +140,7 @@ export default function RetailerLayout({
                 </span>
               )}
             </motion.div>
-            <div className="mt-1.5 text-center bg-white/90 backdrop-blur-md px-3 py-0.5 rounded-full border border-white/50 shadow-sm">
+            <div className="mt-1.5 text-center bg-white/90 backdrop-blur-md px-3 py-0.5 rounded-full border border-white/50 shadow-sm md:hidden">
                <span className="text-[8px] font-black text-orange-600 uppercase tracking-widest block leading-none whitespace-nowrap">₹{cartTotal.toLocaleString()}</span>
             </div>
           </Link>
