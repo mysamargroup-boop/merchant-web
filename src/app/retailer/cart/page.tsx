@@ -32,16 +32,18 @@ export default function CartPage() {
     if (cart.length === 0) return;
 
     const orderDetails = cart.map(item => `- ${item.name} (${item.quantity} units) @ ₹${item.wholesalePrice}`).join('\n');
-    const message = `Hello Wholesale Mart!\n\nI want to place an order:\n\n${orderDetails}\n\nSubtotal: ₹${subtotal}\nGST (18%): ₹${gst}\nTotal Amount: ₹${total}\n\nPlease confirm my order.`;
+    const message = `Hello Wholesale Mart!\n\nI want to place a new order:\n\n${orderDetails}\n\nSubtotal: ₹${subtotal.toLocaleString()}\nGST (18%): ₹${gst.toLocaleString()}\nTotal Amount: ₹${total.toLocaleString()}\n\n_Please provide a GST invoice for this order._\n\nPlease confirm my order.`;
     const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
     
     toast({
-      title: "Order Placed!",
-      description: "Opening WhatsApp to confirm with the wholesaler.",
+      title: "Generating Order...",
+      description: "Redirecting to WhatsApp for confirmation.",
     });
 
-    window.open(whatsappUrl, '_blank');
-    clearCart();
+    setTimeout(() => {
+      window.open(whatsappUrl, '_blank');
+      router.push('/retailer/order-success');
+    }, 1000);
   };
 
   const generateSimplePDF = () => {
@@ -55,11 +57,11 @@ export default function CartPage() {
           <ShoppingBag className="h-20 w-20 text-slate-300" />
         </div>
         <div className="text-center space-y-3">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">Your Cart is Empty</h2>
+          <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Your Cart is Empty</h2>
           <p className="text-slate-500 font-medium max-w-[240px] mx-auto">Looks like you haven't added any wholesale products yet.</p>
         </div>
         <Link href="/retailer/catalog">
-          <Button className="rounded-[2rem] h-14 px-10 font-black text-lg shadow-xl shadow-primary/20">Start Shopping</Button>
+          <Button className="rounded-[2rem] h-14 px-10 font-bold text-lg bg-gradient-to-r from-orange-500 to-red-600 text-white shadow-xl shadow-primary/20 border-none">Start Shopping</Button>
         </Link>
       </div>
     );
@@ -67,23 +69,23 @@ export default function CartPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-8 pb-32">
-      {/* Centered Header with Back Button */}
+      {/* Centered Header with Small Back Button */}
       <div className="px-6 pt-6">
         <div className="relative flex items-center justify-between h-10">
           <button 
             onClick={() => router.back()} 
             className="flex items-center gap-1 text-slate-600 hover:text-primary transition-all active:scale-95 z-10"
           >
-            <ChevronLeft className="h-4 w-4" />
-            <span className="text-xs font-bold uppercase tracking-tight">Back</span>
+            <ChevronLeft className="h-3 w-3" />
+            <span className="text-[10px] font-bold uppercase tracking-widest">Back</span>
           </button>
           
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <h1 className="text-sm font-black text-slate-900 uppercase tracking-widest">Review Order</h1>
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight">Review Order</h1>
           </div>
-          <div className="w-12 z-10" /> {/* Spacer for symmetry */}
+          <div className="w-12 z-10" />
         </div>
-        <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest text-center mt-2">{cart.length} Wholesale items</p>
+        <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] text-center mt-2">{cart.length} Wholesale items</p>
       </div>
 
       <div className="space-y-4 px-6">
@@ -101,15 +103,15 @@ export default function CartPage() {
               </div>
               <div className="flex-1 flex flex-col justify-between py-1">
                 <div className="space-y-1">
-                  <h3 className="text-base font-black text-slate-900 leading-tight line-clamp-1">{item.name}</h3>
+                  <h3 className="text-base font-bold text-slate-900 leading-tight line-clamp-1 tracking-tight">{item.name}</h3>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-slate-400 font-black uppercase tracking-widest bg-slate-50 px-2 py-0.5 rounded-md">{item.packSize}</span>
+                    <span className="text-[9px] text-slate-400 font-bold uppercase tracking-widest bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">{item.packSize}</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
-                  <div className="text-lg font-black text-primary tracking-tighter">
+                  <div className="text-lg font-bold text-primary tracking-tighter">
                     ₹{item.wholesalePrice.toLocaleString()} 
-                    <span className="text-[11px] text-slate-400 font-bold ml-1 tracking-normal">x {item.quantity} units</span>
+                    <span className="text-[11px] text-slate-400 font-medium ml-1 tracking-normal">x {item.quantity}</span>
                   </div>
                   <button 
                     onClick={() => removeFromCart(item.id)}
@@ -126,50 +128,50 @@ export default function CartPage() {
 
       <div className="px-6">
         <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-2xl shadow-slate-200/50 space-y-6">
-          <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 mb-6 flex items-center gap-2">
+          <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-6 flex items-center gap-2">
             <CreditCard className="h-3.5 w-3.5" /> Order Breakdown
           </h3>
           <div className="space-y-4">
             <div className="flex justify-between text-sm">
               <span className="text-slate-500 font-bold tracking-tight">Merchandise Subtotal</span>
-              <span className="font-black text-slate-900">₹{subtotal.toLocaleString()}</span>
+              <span className="font-bold text-slate-900">₹{subtotal.toLocaleString()}</span>
             </div>
             <div className="flex justify-between text-sm">
               <span className="text-slate-500 font-bold tracking-tight">GST Analysis (18%)</span>
-              <span className="font-black text-slate-900">₹{gst.toLocaleString()}</span>
+              <span className="font-bold text-slate-900">₹{gst.toLocaleString()}</span>
             </div>
             <div className="flex justify-between text-sm items-center">
               <span className="text-slate-500 font-bold tracking-tight">Wholesale Delivery</span>
-              <span className="text-[10px] font-black bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full uppercase">Free</span>
+              <span className="text-[10px] font-bold bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full uppercase tracking-widest">Free</span>
             </div>
             <div className="h-px bg-slate-100 my-4" />
             <div className="flex justify-between items-center">
               <div>
-                <span className="font-black text-slate-900 text-lg block leading-none mb-1">Total Payable</span>
+                <span className="font-bold text-slate-900 text-lg block leading-none mb-1 tracking-tight">Total Payable</span>
                 <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Taxes Included</span>
               </div>
-              <span className="font-black text-3xl text-primary tracking-tighter">₹{total.toLocaleString()}</span>
+              <span className="font-bold text-3xl text-primary tracking-tighter">₹{total.toLocaleString()}</span>
             </div>
           </div>
           
           <div className="bg-orange-50/50 p-4 rounded-2xl flex items-center gap-3 border border-orange-100">
              <ShieldCheck className="h-5 w-5 text-orange-500" />
-             <p className="text-[10px] font-bold text-orange-700 leading-tight">Wholesale Protection: All orders are verified before dispatch.</p>
+             <p className="text-[10px] font-bold text-orange-700 leading-tight">Wholesale Protection: All orders are manually verified before dispatch.</p>
           </div>
 
           <div className="flex flex-col gap-4 mt-8">
             <Button 
               onClick={handlePlaceOrder}
-              className="w-full h-16 rounded-[2rem] font-black text-base bg-[#25D366] hover:bg-[#20ba59] text-white gap-3 shadow-2xl shadow-[#25D366]/30 transition-all active:scale-[0.98]"
+              className="w-full h-16 rounded-[2rem] font-bold text-base bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 text-white gap-3 shadow-2xl shadow-primary/30 transition-all active:scale-[0.98] border-none"
             >
-              <WhatsAppIcon className="h-6 w-6" /> Order on WhatsApp
+              <WhatsAppIcon className="h-6 w-6" /> Confirm Order
             </Button>
             <Button 
               variant="outline"
               onClick={generateSimplePDF}
-              className="w-full h-16 rounded-[2rem] font-black text-base gap-3 border-slate-200 hover:bg-slate-50 transition-all active:scale-[0.98]"
+              className="w-full h-16 rounded-[2rem] font-bold text-base gap-3 border-slate-200 hover:bg-slate-50 transition-all active:scale-[0.98]"
             >
-              <FileText className="h-5 w-5" /> Download Order Summary
+              <FileText className="h-5 w-5" /> Download Summary
             </Button>
           </div>
         </div>

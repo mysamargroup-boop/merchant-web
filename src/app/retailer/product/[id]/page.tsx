@@ -73,12 +73,12 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             onClick={() => router.back()} 
             className="flex items-center gap-1 text-slate-600 hover:text-primary transition-all active:scale-95 z-10"
           >
-            <ChevronLeft className="h-4 w-4" />
-            <span className="text-xs font-bold uppercase tracking-tight">Back</span>
+            <ChevronLeft className="h-3 w-3" />
+            <span className="text-[10px] font-bold uppercase tracking-widest">Back</span>
           </button>
           
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <h2 className="text-sm font-black text-slate-900 uppercase tracking-widest">Details</h2>
+            <h2 className="text-xl font-bold text-slate-900 tracking-tight">Product Details</h2>
           </div>
 
           <div className="flex items-center gap-1 z-10">
@@ -120,15 +120,15 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
       {/* Product Header Info */}
       <div className="px-6 py-8 bg-white mb-2 space-y-4 rounded-b-[2.5rem] shadow-sm">
         <div className="flex items-center gap-2">
-          <Badge className="bg-orange-100 text-orange-600 border-none text-[10px] font-black uppercase rounded-lg px-2">Wholesale Exclusive</Badge>
-          <span className="text-slate-400 text-[11px] font-black uppercase tracking-[0.2em]">{product.brand}</span>
+          <Badge className="bg-orange-100 text-orange-600 border-none text-[10px] font-bold uppercase rounded-lg px-2 tracking-widest">Wholesale Only</Badge>
+          <span className="text-slate-400 text-[11px] font-bold uppercase tracking-[0.2em]">{product.brand}</span>
         </div>
-        <h1 className="text-2xl font-black leading-tight text-slate-900 tracking-tight">{product.name}</h1>
+        <h1 className="text-2xl font-bold leading-tight text-slate-900 tracking-tight">{product.name}</h1>
         <div className="flex items-baseline gap-4">
-          <p className="text-3xl font-black text-primary flex items-center tracking-tighter">
+          <p className="text-3xl font-bold text-primary flex items-center tracking-tighter">
             <IndianRupee className="h-6 w-6 mr-1" />
             {product.pricingTiers?.[2]?.price || product.wholesalePrice} 
-            <span className="text-sm font-bold text-slate-400 mx-2 tracking-normal">-</span>
+            <span className="text-sm font-medium text-slate-400 mx-2 tracking-normal">-</span>
             {product.pricingTiers?.[0]?.price || product.wholesalePrice}
           </p>
           <span className="text-slate-300 line-through text-lg font-bold diagonal-strike">₹{product.mrp}</span>
@@ -136,25 +136,25 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
         {product.margin && (
           <div className="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-100">
             <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <p className="text-emerald-700 text-xs font-black uppercase tracking-wider">{product.margin}</p>
+            <p className="text-emerald-700 text-xs font-bold uppercase tracking-wider">{product.margin}</p>
           </div>
         )}
       </div>
 
-      {/* Cart Actions Inside Page Content */}
+      {/* Cart Actions */}
       <div className="p-6 bg-white mb-2 flex items-center gap-4 shadow-sm">
         <div className="flex items-center bg-slate-100 rounded-2xl p-1.5 min-w-[130px] border border-slate-200">
           <button onClick={decrement} className="flex h-11 w-11 items-center justify-center text-primary active:scale-90 transition-transform hover:bg-white rounded-xl">
             <Minus className="h-5 w-5 font-bold" />
           </button>
-          <div className="flex-1 text-center font-black text-xl">{quantity}</div>
+          <div className="flex-1 text-center font-bold text-xl">{quantity}</div>
           <button onClick={increment} className="flex h-11 w-11 items-center justify-center text-primary active:scale-90 transition-transform hover:bg-white rounded-xl">
             <Plus className="h-5 w-5 font-bold" />
           </button>
         </div>
         <Button 
           onClick={handleAddToCart}
-          className="flex-1 bg-primary text-white font-black h-14 rounded-2xl flex items-center justify-center gap-3 shadow-xl shadow-primary/20 text-lg active:scale-[0.98] transition-all"
+          className="flex-1 bg-gradient-to-r from-orange-500 to-red-600 border-none text-white font-bold h-14 rounded-2xl flex items-center justify-center gap-3 shadow-xl shadow-primary/20 text-lg active:scale-[0.98] transition-all"
         >
           <ShoppingCart className="h-6 w-6" />
           Add to Cart
@@ -163,17 +163,17 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
 
       {/* Wholesale Pricing Breakdown */}
       <div className="p-6 bg-white mb-2 shadow-sm">
-        <h3 className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-5 flex items-center gap-2">
+        <h3 className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-5 flex items-center gap-2">
           <IndianRupee className="h-3.5 w-3.5" /> BULK PRICING TIERS
         </h3>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {product.pricingTiers?.map((tier, idx) => (
             <div key={idx} className={`flex items-center justify-between sm:flex-col sm:items-start gap-3 rounded-[1.5rem] border-2 p-5 transition-all ${idx === 0 ? 'border-primary bg-orange-50/30' : 'border-slate-50 bg-white'}`}>
               <div className="flex flex-col gap-1">
-                <p className="text-slate-400 text-[9px] font-black uppercase tracking-widest">{tier.range}</p>
-                <h2 className="text-slate-900 text-2xl font-black tracking-tight">₹{tier.price}</h2>
+                <p className="text-slate-400 text-[9px] font-bold uppercase tracking-widest">{tier.range}</p>
+                <h2 className="text-slate-900 text-2xl font-bold tracking-tight">₹{tier.price}</h2>
               </div>
-              <Badge variant="outline" className={`text-[10px] font-black ${idx === 0 ? 'bg-primary text-white border-none' : 'text-slate-400 border-slate-200'}`}>
+              <Badge variant="outline" className={`text-[10px] font-bold tracking-widest ${idx === 0 ? 'bg-primary text-white border-none' : 'text-slate-400 border-slate-200'}`}>
                 {idx === 0 ? 'MOST POPULAR' : 'SAVE MORE'}
               </Badge>
             </div>
@@ -188,8 +188,8 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <Package className="h-6 w-6" />
           </div>
           <div className="flex flex-col">
-            <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest">Inventory</p>
-            <p className="text-slate-900 text-lg font-black tracking-tight">{product.stock}+ Units</p>
+            <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest">Inventory</p>
+            <p className="text-slate-900 text-lg font-bold tracking-tight">{product.stock}+ Units</p>
           </div>
         </div>
         <div className="flex flex-1 items-center gap-4 rounded-3xl p-5 bg-slate-50/50 border border-slate-100">
@@ -197,30 +197,30 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <ShoppingCart className="h-6 w-6" />
           </div>
           <div className="flex flex-col">
-            <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest">Min. Commitment</p>
-            <p className="text-slate-900 text-lg font-black tracking-tight">{product.moq} Units</p>
+            <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest">Min. Commitment</p>
+            <p className="text-slate-900 text-lg font-bold tracking-tight">{product.moq} Units</p>
           </div>
         </div>
       </div>
 
       {/* Product Details */}
       <div className="p-6 bg-white mb-2 shadow-sm rounded-t-[2.5rem]">
-        <h3 className="text-lg font-black mb-4 tracking-tight">Item Specifications</h3>
+        <h3 className="text-lg font-bold mb-4 tracking-tight">Item Specifications</h3>
         <p className="text-sm text-slate-500 leading-relaxed font-medium mb-8">
           {product.description}
         </p>
         <div className="grid grid-cols-1 gap-4 bg-slate-50/50 p-6 rounded-3xl border border-slate-100">
           <div className="flex justify-between items-center py-2 border-b border-slate-100">
-            <span className="text-slate-400 text-[11px] font-black uppercase tracking-widest">Wholesale Pack</span>
-            <span className="font-black text-slate-900">{product.packSize}</span>
+            <span className="text-slate-400 text-[11px] font-bold uppercase tracking-widest">Wholesale Pack</span>
+            <span className="font-bold text-slate-900">{product.packSize}</span>
           </div>
           <div className="flex justify-between items-center py-2 border-b border-slate-100">
-            <span className="text-slate-400 text-[11px] font-black uppercase tracking-widest">Shelf Life</span>
-            <span className="font-black text-slate-900">{product.shelfLife}</span>
+            <span className="text-slate-400 text-[11px] font-bold uppercase tracking-widest">Shelf Life</span>
+            <span className="font-bold text-slate-900">{product.shelfLife}</span>
           </div>
           <div className="flex justify-between items-center py-2">
-            <span className="text-slate-400 text-[11px] font-black uppercase tracking-widest">Storage</span>
-            <span className="font-black text-slate-900">{product.storage}</span>
+            <span className="text-slate-400 text-[11px] font-bold uppercase tracking-widest">Storage</span>
+            <span className="font-bold text-slate-900">{product.storage}</span>
           </div>
         </div>
       </div>
@@ -232,7 +232,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <Truck className="h-6 w-6" />
           </div>
           <div>
-            <h4 className="text-base font-black text-emerald-900 leading-none">Express Delivery</h4>
+            <h4 className="text-base font-bold text-emerald-900 leading-none tracking-tight">Express Delivery</h4>
             <p className="text-[11px] text-emerald-600 font-bold mt-2 uppercase tracking-wider">Arriving Tomorrow Morning</p>
           </div>
         </div>

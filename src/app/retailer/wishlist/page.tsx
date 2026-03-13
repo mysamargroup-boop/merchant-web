@@ -19,11 +19,11 @@ export default function WishlistPage() {
           <Heart className="h-16 w-16 text-orange-200" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-2xl font-black text-slate-900 tracking-tight">Your Wishlist is Empty</h2>
+          <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Your Wishlist is Empty</h2>
           <p className="text-slate-500 font-medium max-w-[280px] mx-auto">Save your favorite wholesale products here for easy ordering later.</p>
         </div>
         <Link href="/retailer/catalog">
-          <Button className="rounded-2xl h-14 px-10 font-black text-lg bg-primary shadow-xl shadow-primary/20">Explore Catalog</Button>
+          <Button className="rounded-2xl h-14 px-10 font-bold text-lg bg-gradient-to-r from-orange-500 to-red-600 border-none shadow-xl shadow-primary/20 text-white">Explore Catalog</Button>
         </Link>
       </div>
     );
@@ -31,23 +31,23 @@ export default function WishlistPage() {
 
   return (
     <div className="max-w-screen-xl mx-auto space-y-6 pb-24">
-      {/* Centered Header with Back Button */}
+      {/* Centered Header with Small Back Button */}
       <div className="px-6 py-4 bg-white/80 backdrop-blur-md sticky top-0 z-20 border-b border-slate-50">
         <div className="relative flex items-center justify-between h-10">
           <button 
             onClick={() => router.back()} 
             className="flex items-center gap-1 text-slate-600 hover:text-primary transition-all active:scale-95 z-10"
           >
-            <ChevronLeft className="h-4 w-4" />
-            <span className="text-xs font-bold uppercase tracking-tight">Back</span>
+            <ChevronLeft className="h-3 w-3" />
+            <span className="text-[10px] font-bold uppercase tracking-widest">Back</span>
           </button>
           
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <h1 className="text-sm font-black text-slate-900 uppercase tracking-widest">My Wishlist</h1>
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight">My Wishlist</h1>
           </div>
           <div className="w-12 z-10" />
         </div>
-        <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest text-center mt-1">{wishlist.length} Items Saved</p>
+        <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] text-center mt-1">{wishlist.length} Items Saved</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
