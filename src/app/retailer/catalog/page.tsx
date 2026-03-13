@@ -82,7 +82,7 @@ export default function CatalogPage() {
               <div className="px-6 flex items-center justify-between">
                 <h2 className="text-xl font-black text-slate-900 tracking-tight">Today's Hot Deals</h2>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
                 {INITIAL_PRODUCTS.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
@@ -110,7 +110,7 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

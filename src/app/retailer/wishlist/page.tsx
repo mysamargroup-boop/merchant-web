@@ -50,7 +50,7 @@ export default function WishlistPage() {
         <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] text-center mt-1">{wishlist.length} Items Saved</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
+      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
         <AnimatePresence mode="popLayout">
           {wishlist.map((product) => (
             <motion.div

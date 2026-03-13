@@ -37,7 +37,7 @@ export default function RetailerLayout({
 
       {/* Professional B2B Footer */}
       <footer className="bg-white border-t border-slate-100 pt-16 pb-32 lg:pb-16 px-6">
-        <div className="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-12">
           <div className="space-y-6">
             <div className="flex items-center gap-2">
               <div className="bg-gradient-to-br from-orange-500 to-red-600 p-2 rounded-xl text-white shadow-lg shadow-orange-200">
@@ -92,8 +92,15 @@ export default function RetailerLayout({
         </div>
         <div className="max-w-screen-xl mx-auto border-t border-slate-50 mt-16 pt-8 text-center lg:text-left flex flex-col lg:flex-row justify-between gap-4">
           <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest">© 2024 BharatTrade Wholesale Logistics Pvt. Ltd.</p>
-          <div className="flex justify-center lg:justify-end gap-6">
-             <span className="text-[9px] font-black text-slate-400 uppercase tracking-tighter">Powered by Genkit AI</span>
+          <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end gap-6">
+             <Link 
+               href="https://instagram.com/shubham__nema" 
+               target="_blank"
+               className="text-[10px] font-black uppercase tracking-widest group"
+             >
+               <span className="text-slate-400">Designed by </span>
+               <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent group-hover:opacity-80 transition-opacity">Samar</span>
+             </Link>
              <span className="text-[9px] font-black text-slate-400 uppercase tracking-tighter">Secure B2B Network</span>
           </div>
         </div>
