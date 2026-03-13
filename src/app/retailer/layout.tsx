@@ -3,10 +3,11 @@
 
 import { RetailerNavbar } from "@/components/retailer/RetailerNavbar";
 import { useStore } from "@/lib/store";
-import { Home, LayoutGrid, ShoppingBag, User, ShoppingCart, Mail, Phone, MapPin, Facebook, Instagram, Twitter } from "lucide-react";
+import { Home, LayoutGrid, ShoppingBag, User, ShoppingCart, Mail, Phone, MapPin, Facebook, Instagram, Twitter, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 
 export default function RetailerLayout({
   children,
@@ -17,6 +18,8 @@ export default function RetailerLayout({
   const cart = useStore((state) => state.cart);
   const cartTotal = cart.reduce((acc, item) => acc + (item.wholesalePrice * item.quantity), 0);
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+  
+  const [isNavExpanded, setIsNavExpanded] = useState(false);
 
   return (
     <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-body selection:bg-primary/10 overflow-x-hidden">
@@ -38,9 +41,9 @@ export default function RetailerLayout({
 
       {/* Professional B2B Footer */}
       <footer className="bg-white border-t border-slate-100 pt-16 pb-32 lg:pb-16 px-6">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-12">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-12 text-center md:text-left">
           <div className="space-y-6">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center md:justify-start gap-2">
               <div className="bg-gradient-to-br from-orange-500 to-red-600 p-2 rounded-xl text-white shadow-lg shadow-orange-200">
                 <ShoppingBag className="h-5 w-5" />
               </div>
@@ -49,7 +52,7 @@ export default function RetailerLayout({
             <p className="text-sm text-slate-500 leading-relaxed font-medium">
               India's leading B2B wholesale platform connecting premium brands with local retailers. Bulk prices, guaranteed freshness.
             </p>
-            <div className="flex gap-4">
+            <div className="flex justify-center md:justify-start gap-4">
               {[Facebook, Instagram, Twitter].map((Icon, i) => (
                 <button key={i} className="p-2.5 rounded-xl bg-slate-50 text-slate-400 hover:text-orange-500 hover:bg-orange-50 transition-all">
                   <Icon className="h-5 w-5" />
@@ -79,14 +82,14 @@ export default function RetailerLayout({
           <div className="space-y-6">
             <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Contact Us</h3>
             <div className="space-y-4">
-              <div className="flex items-center gap-3 text-sm font-bold text-slate-600">
+              <div className="flex items-center justify-center md:justify-start gap-3 text-sm font-bold text-slate-600">
                 <Phone className="h-4 w-4 text-orange-500" /> +91 98765 43210
               </div>
-              <div className="flex items-center gap-3 text-sm font-bold text-slate-600">
+              <div className="flex items-center justify-center md:justify-start gap-3 text-sm font-bold text-slate-600">
                 <Mail className="h-4 w-4 text-orange-500" /> support@bharattrade.in
               </div>
-              <div className="flex items-start gap-3 text-sm font-bold text-slate-600 leading-tight">
-                <MapPin className="h-4 w-4 text-orange-500 shrink-0" /> Wholesale Hub, Sector 12,<br/>Mumbai Port, MH 400001
+              <div className="flex items-start justify-center md:justify-start gap-3 text-sm font-bold text-slate-600 leading-tight">
+                <MapPin className="h-4 w-4 text-orange-500 shrink-0" /> Wholesale Hub, Sector 12, Mumbai Port
               </div>
             </div>
           </div>
@@ -108,32 +111,37 @@ export default function RetailerLayout({
         </div>
       </footer>
       
-      {/* Floating Nav: Bottom on Mobile, Vertical Centered Narrow Pill on Tablet Right */}
-      <div className="fixed z-50 lg:hidden
+      {/* Floating Nav: Bottom on Mobile, Expandable Side Pill on Tablet */}
+      <div className={`fixed z-50 lg:hidden transition-all duration-500
         bottom-4 left-1/2 -translate-x-1/2 w-[94%] 
-        md:bottom-auto md:top-1/2 md:right-6 md:translate-x-0 md:-translate-y-1/2 md:w-16
-      ">
-        <nav className="bg-white/80 backdrop-blur-3xl border border-white/60 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] 
-          px-6 py-2.5 flex justify-between items-center relative
-          md:flex-col md:py-8 md:px-0 md:gap-8
-        ">
-          
-          <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/catalog' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'}`}>
+        md:bottom-auto md:top-1/2 md:right-6 md:left-auto md:translate-x-0 md:-translate-y-1/2 ${isNavExpanded ? 'md:w-16' : 'md:w-16'}
+      `}>
+        <motion.nav 
+          layout
+          className="bg-white/80 backdrop-blur-3xl border border-white/60 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] 
+            px-6 py-2.5 flex justify-between items-center relative
+            md:flex-col md:py-8 md:px-0 md:gap-8
+          "
+        >
+          {/* Menu Icons (Visible always on mobile, hidden on tablet unless expanded) */}
+          <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/catalog' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'} ${!isNavExpanded ? 'md:hidden' : 'md:flex'}`}>
             <Home className="h-5 w-5" />
             <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Home</span>
           </Link>
 
-          <Link href="/retailer/catalog" className="flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1">
+          <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1 ${!isNavExpanded ? 'md:hidden' : 'md:flex'}`}>
             <LayoutGrid className="h-5 w-5" />
             <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Menu</span>
           </Link>
 
           {/* Elevated Circular Cart Button - Centered Pill on Tablet */}
-          <Link href="/retailer/cart" className="relative group flex flex-col items-center px-2 -mt-12 md:-mt-0 md:px-0">
-            <motion.div 
+          <div className="relative group flex flex-col items-center px-2 -mt-12 md:-mt-0 md:px-0">
+            <motion.button
+              layout
+              onClick={() => setIsNavExpanded(!isNavExpanded)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-gradient-to-br from-orange-500 to-red-600 p-4 rounded-full shadow-2xl shadow-orange-300 text-white flex items-center justify-center relative border-[4px] border-white"
+              className="bg-gradient-to-br from-orange-500 to-red-600 p-4 rounded-full shadow-2xl shadow-orange-300 text-white flex items-center justify-center relative border-[4px] border-white z-20"
             >
               <ShoppingCart className="h-5 w-5" />
               {cartCount > 0 && (
@@ -141,20 +149,33 @@ export default function RetailerLayout({
                   {cartCount}
                 </span>
               )}
-            </motion.div>
+            </motion.button>
             <div className="mt-1.5 text-center bg-white/90 backdrop-blur-md px-3 py-0.5 rounded-full border border-white/50 shadow-sm md:hidden">
                <span className="text-[8px] font-black text-orange-600 uppercase tracking-widest block leading-none whitespace-nowrap">₹{cartTotal.toLocaleString()}</span>
             </div>
-          </Link>
+            
+            {/* Tablet Prompt Tooltip */}
+            <span className={`hidden md:block absolute -left-20 top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap ${isNavExpanded ? 'hidden' : ''}`}>
+              Expand Nav
+            </span>
+          </div>
 
-          <Link href="/retailer/orders" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/orders' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'}`}>
+          <Link href="/retailer/orders" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/orders' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'} ${!isNavExpanded ? 'md:hidden' : 'md:flex'}`}>
             <ShoppingBag className="h-5 w-5" />
             <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Orders</span>
           </Link>
 
-          <button className="flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1">
+          <button className={`flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1 ${!isNavExpanded ? 'md:hidden' : 'md:flex'}`}>
             <User className="h-5 w-5" />
             <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Profile</span>
+          </button>
+          
+          {/* Tablet Expand/Collapse Trigger Button (Floating Indicator) */}
+          <button 
+            onClick={() => setIsNavExpanded(!isNavExpanded)}
+            className="hidden md:flex absolute -bottom-6 left-1/2 -translate-x-1/2 bg-white/80 border border-white/60 p-1 rounded-full shadow-lg text-slate-400 hover:text-orange-500 transition-all"
+          >
+            {isNavExpanded ? <ChevronLeft className="h-3 w-3 rotate-90" /> : <ChevronRight className="h-3 w-3 rotate-90" />}
           </button>
         </nav>
       </div>

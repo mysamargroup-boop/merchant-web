@@ -86,11 +86,12 @@ export function ProductCard({ product }: ProductCardProps) {
               </span>
             </div>
             
-            {/* Fixed height for alignment */}
+            {/* Fixed height for alignment across rows */}
             <h3 className="text-sm sm:text-base font-semibold text-slate-900 leading-tight line-clamp-2 tracking-tight min-h-[2.5rem] sm:min-h-[3rem]">
               {product.name}
             </h3>
             
+            {/* Metadata Section - Pushed to Bottom of Info Area */}
             <div className="mt-auto pt-2">
               <div className="flex items-baseline gap-3">
                 <p className="text-lg sm:text-2xl font-black text-orange-600 flex items-center tracking-tighter">
@@ -119,6 +120,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
           </div>
 
+          {/* Action Button - Always at the Very Bottom of Card */}
           <div className="mt-4 flex gap-2">
             <Button 
               onClick={handleAddToCart}
