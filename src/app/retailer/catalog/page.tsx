@@ -30,7 +30,7 @@ export default function CatalogPage() {
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto overflow-hidden px-2 sm:px-4">
+    <div className="max-w-[1440px] mx-auto overflow-hidden px-1 sm:px-2">
       <AnimatePresence mode="wait">
         {!selectedCategory && !searchQuery ? (
           <motion.div 
@@ -38,9 +38,8 @@ export default function CatalogPage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="space-y-12"
+            className="space-y-8"
           >
-            {/* Elegant Responsive Banner Section */}
             <div className="px-0">
               <div className="w-full min-h-[12rem] sm:min-h-[16rem] lg:min-h-[22rem] rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-8 sm:p-12 lg:p-20 relative overflow-hidden shadow-2xl shadow-orange-100/50">
                 <div className="z-10 space-y-4 sm:space-y-6 max-w-2xl">
@@ -57,13 +56,9 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            {/* Category Selection */}
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-black text-slate-900 tracking-tight">Explore Categories</h2>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Explore Categories</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                 {INITIAL_CATEGORIES.map((cat, idx) => (
                   <motion.button
                     key={cat.id}
@@ -72,29 +67,26 @@ export default function CatalogPage() {
                     transition={{ delay: idx * 0.05 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleCategoryClick(cat.name)}
-                    className="group relative h-24 bg-white rounded-3xl border border-slate-100 flex items-center px-6 gap-6 active:bg-slate-50 transition-all hover:shadow-lg hover:shadow-orange-500/5 hover:border-orange-100"
+                    className="group relative h-20 bg-white rounded-2xl border border-slate-100 flex items-center px-5 gap-4 active:bg-slate-50 transition-all hover:shadow-lg hover:shadow-orange-500/5 hover:border-orange-100"
                   >
-                    <div className="h-16 w-16 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center text-3xl shadow-sm group-hover:scale-105 transition-transform">
+                    <div className="h-12 w-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition-transform">
                       {cat.emoji || '📦'}
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="text-slate-900 font-black text-lg leading-tight mb-1">{cat.name}</p>
-                      <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest">Browse full inventory</p>
+                      <p className="text-slate-900 font-black text-base leading-tight mb-0.5">{cat.name}</p>
+                      <p className="text-slate-400 text-[9px] font-bold uppercase tracking-widest">Browse full inventory</p>
                     </div>
-                    <div className="h-8 w-8 rounded-full border border-slate-100 flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all">
-                      <ArrowRight className="h-4 w-4 text-slate-300 group-hover:text-white" />
+                    <div className="h-7 w-7 rounded-full border border-slate-100 flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all">
+                      <ArrowRight className="h-3.5 w-3.5 text-slate-300 group-hover:text-white" />
                     </div>
                   </motion.button>
                 ))}
               </div>
             </div>
 
-            {/* Daily Deals */}
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-black text-slate-900 tracking-tight">Today's Hot Deals</h2>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Today's Hot Deals</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
                 {INITIAL_PRODUCTS.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
@@ -109,25 +101,25 @@ export default function CatalogPage() {
             exit={{ opacity: 0, x: -20 }}
             className="space-y-6"
           >
-            <div className="py-6 flex items-center gap-4 bg-white border-b sticky top-0 z-20">
+            <div className="py-4 flex items-center gap-4 bg-white/80 backdrop-blur-md border-b sticky top-0 z-20">
               <button 
-                onClick={() => setSelectedCategory(null)}
-                className="p-2.5 bg-white rounded-full shadow-lg border border-slate-100 hover:bg-slate-50 active:scale-95 transition-all"
+                onClick={() => { setSelectedCategory(null); useStore.getState().setSearchQuery(''); }}
+                className="p-2 bg-white rounded-full shadow-lg border border-slate-100 hover:bg-slate-50 active:scale-95 transition-all"
               >
-                <ChevronLeft className="h-6 w-6 text-slate-900" />
+                <ChevronLeft className="h-5 w-5 text-slate-900" />
               </button>
               <div>
-                <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-                  {searchQuery ? `Search Results for "${searchQuery}"` : selectedCategory}
+                <h1 className="text-xl font-black text-slate-900 tracking-tight">
+                  {searchQuery ? `Search: "${searchQuery}"` : selectedCategory}
                 </h1>
-                <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest">
-                  {filteredProducts.length} {filteredProducts.length === 1 ? 'Item' : 'Premium items'} found
+                <p className="text-slate-500 text-[9px] font-black uppercase tracking-widest">
+                  {filteredProducts.length} Premium items found
                 </p>
               </div>
             </div>
 
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 pb-12">
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 pb-12">
                 {filteredProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}

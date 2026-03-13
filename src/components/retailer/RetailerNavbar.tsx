@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from "next/link";
@@ -178,7 +177,6 @@ export function RetailerNavbar() {
         </div>
       </div>
 
-      {/* Mobile Search Bar */}
       <div className="px-4 pb-4 md:hidden">
         <div className="relative">
           <div className="flex w-full items-center rounded-2xl bg-slate-100 h-11 px-4 shadow-inner border-2 border-transparent focus-within:border-orange-200 focus-within:bg-white transition-all">
@@ -194,7 +192,6 @@ export function RetailerNavbar() {
         </div>
       </div>
 
-      {/* Profile Sheet */}
       <Sheet open={isProfileOpen} onOpenChange={setIsProfileOpen}>
         <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden">
           <div className="h-full flex flex-col bg-white">
@@ -261,7 +258,6 @@ export function RetailerNavbar() {
         </SheetContent>
       </Sheet>
 
-      {/* Settings Sheet */}
       <Sheet open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
         <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden">
           <div className="h-full flex flex-col bg-slate-50">

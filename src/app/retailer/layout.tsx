@@ -1,11 +1,10 @@
-
 "use client"
 
 import { RetailerNavbar } from "@/components/retailer/RetailerNavbar";
 import { useStore } from "@/lib/store";
 import { Home, LayoutGrid, ShoppingBag, User, ShoppingCart, Mail, Phone, MapPin, Facebook, Instagram, Twitter, ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
@@ -15,17 +14,25 @@ export default function RetailerLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const cart = useStore((state) => state.cart);
   const cartTotal = cart.reduce((acc, item) => acc + (item.wholesalePrice * item.quantity), 0);
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
   
   const [isNavExpanded, setIsNavExpanded] = useState(false);
 
+  const navItems = [
+    { label: 'Home', icon: Home, href: '/retailer/catalog' },
+    { label: 'Orders', icon: ShoppingBag, href: '/retailer/orders' },
+    { label: 'Wishlist', icon: ShoppingCart, href: '/retailer/wishlist' },
+    { label: 'Profile', icon: User, href: '#' },
+  ];
+
   return (
     <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-body selection:bg-primary/10 overflow-x-hidden">
       <RetailerNavbar />
       
-      <main className="flex-1 max-w-[1440px] mx-auto w-full px-2 sm:px-4 py-6 pb-24 lg:pb-12">
+      <main className="flex-1 max-w-[1440px] mx-auto w-full px-2 sm:px-4 py-6 pb-24 xl:pb-12">
         <AnimatePresence mode="wait">
           <motion.div
             key={pathname}
@@ -64,7 +71,7 @@ export default function RetailerLayout({
             <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Quick Links</h3>
             <nav className="flex flex-col gap-4">
               {['Catalog', 'My Orders', 'Wishlist', 'Bulk Discounts'].map((link) => (
-                <Link key={link} href="#" className="text-sm font-bold text-slate-600 hover:text-orange-500 transition-colors">{link}</Link>
+                <button key={link} className="text-sm font-bold text-slate-600 hover:text-orange-500 transition-colors text-center md:text-left">{link}</button>
               ))}
             </nav>
           </div>
@@ -73,7 +80,7 @@ export default function RetailerLayout({
             <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Support</h3>
             <nav className="flex flex-col gap-4">
               {['Privacy Policy', 'Terms of Service', 'Shipping Info', 'Returns'].map((link) => (
-                <Link key={link} href="#" className="text-sm font-bold text-slate-600 hover:text-orange-500 transition-colors">{link}</Link>
+                <button key={link} className="text-sm font-bold text-slate-600 hover:text-orange-500 transition-colors text-center md:text-left">{link}</button>
               ))}
             </nav>
           </div>
@@ -88,7 +95,7 @@ export default function RetailerLayout({
                 <Mail className="h-4 w-4 text-orange-500" /> support@bharattrade.in
               </div>
               <div className="flex items-start justify-center md:justify-start gap-3 text-sm font-bold text-slate-600 leading-tight">
-                <MapPin className="h-4 w-4 text-orange-500 shrink-0" /> Wholesale Hub, Sagar, Madhya Pradesh
+                <MapPin className="h-4 w-4 text-orange-500 shrink-0" /> Sagar, Madhya Pradesh, India
               </div>
             </div>
           </div>
@@ -97,14 +104,10 @@ export default function RetailerLayout({
         <div className="max-w-[1440px] mx-auto border-t border-slate-50 mt-16 pt-8 text-center lg:text-left flex flex-col lg:flex-row justify-between gap-4">
           <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest">© 2024 BharatTrade Wholesale Logistics Pvt. Ltd.</p>
           <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end gap-6">
-             <Link 
-               href="https://instagram.com/shubham__nema" 
-               target="_blank"
-               className="text-[10px] font-black uppercase tracking-widest group"
-             >
+             <button onClick={() => window.open('https://instagram.com/shubham__nema', '_blank')} className="text-[10px] font-black uppercase tracking-widest group">
                <span className="text-slate-400">Designed by </span>
                <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent group-hover:opacity-80 transition-opacity">Samar</span>
-             </Link>
+             </button>
              <span className="text-[9px] font-black text-slate-400 uppercase tracking-tighter">Secure B2B Network</span>
           </div>
         </div>
@@ -121,17 +124,21 @@ export default function RetailerLayout({
             md:flex-col md:py-8 md:px-0 md:gap-8
           "
         >
-          <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/catalog' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'} ${!isNavExpanded && 'md:hidden'}`}>
-            <Home className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Home</span>
-          </Link>
+          {navItems.map((item, idx) => {
+            const isActive = pathname === item.href;
+            return (
+              <button 
+                key={idx}
+                onClick={() => item.href !== '#' && router.push(item.href)}
+                className={`flex flex-col items-center gap-1 transition-all flex-1 ${isActive ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'} ${!isNavExpanded && 'md:hidden'}`}
+              >
+                <item.icon className="h-5 w-5" />
+                <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">{item.label}</span>
+              </button>
+            )
+          })}
 
-          <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1 ${!isNavExpanded && 'md:hidden'}`}>
-            <LayoutGrid className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Menu</span>
-          </Link>
-
-          <div className="relative group flex flex-col items-center px-2 -mt-12 md:-mt-0 md:px-0">
+          <div className="relative group flex flex-col items-center px-2 -mt-12 md:-mt-0 md:px-0 order-first md:order-none">
             <motion.button
               layout
               onClick={() => setIsNavExpanded(!isNavExpanded)}
@@ -146,20 +153,13 @@ export default function RetailerLayout({
                 </span>
               )}
             </motion.button>
-            <div className="mt-1.5 text-center bg-white/90 backdrop-blur-md px-3 py-0.5 rounded-full border border-white/50 shadow-sm md:hidden">
+            <button 
+              onClick={() => router.push('/retailer/cart')}
+              className="mt-1.5 text-center bg-white/90 backdrop-blur-md px-3 py-0.5 rounded-full border border-white/50 shadow-sm md:hidden"
+            >
                <span className="text-[8px] font-black text-orange-600 uppercase tracking-widest block leading-none whitespace-nowrap">₹{cartTotal.toLocaleString()}</span>
-            </div>
+            </button>
           </div>
-
-          <Link href="/retailer/orders" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/orders' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'} ${!isNavExpanded && 'md:hidden'}`}>
-            <ShoppingBag className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Orders</span>
-          </Link>
-
-          <button className={`flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1 ${!isNavExpanded && 'md:hidden'}`}>
-            <User className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Profile</span>
-          </button>
           
           <button 
             onClick={() => setIsNavExpanded(!isNavExpanded)}

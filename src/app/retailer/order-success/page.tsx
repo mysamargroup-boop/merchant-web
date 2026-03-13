@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useState } from "react";
@@ -19,11 +18,9 @@ export default function OrderSuccessPage() {
   }, [clearCart]);
 
   return (
-    <div className="max-w-6xl mx-auto px-6 pt-12 pb-32">
+    <div className="max-w-[1440px] mx-auto px-2 sm:px-4 pt-12 pb-32">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        
-        {/* Left Side: Status & Hero */}
-        <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8">
+        <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8">
           <motion.div 
             initial={{ scale: 0, rotate: -15 }}
             animate={{ scale: 1, rotate: 0 }}
@@ -47,19 +44,18 @@ export default function OrderSuccessPage() {
           </div>
         </div>
 
-        {/* Right Side: Essential Info Card */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-8">
           <motion.div 
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
             className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-200/40 overflow-hidden"
           >
-            <div className="p-10 space-y-10">
+            <div className="p-6 sm:p-10 space-y-10">
               <div className="flex items-center justify-between border-b border-slate-50 pb-8">
                 <div className="space-y-1">
                   <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Merchant Reference</h3>
-                  <p className="text-2xl font-black text-slate-900 tracking-tight">Essential Info</p>
+                  <p className="text-2xl font-black text-slate-900 tracking-tight">Order Details</p>
                 </div>
                 <span className="text-[10px] font-black text-orange-600 bg-orange-50 px-4 py-1.5 rounded-full uppercase tracking-widest border border-orange-100 shadow-sm">Verification Pending</span>
               </div>

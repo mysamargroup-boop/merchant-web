@@ -1,4 +1,3 @@
-
 "use client"
 
 import Image from "next/image";
@@ -25,17 +24,13 @@ export function ProductCard({ product }: ProductCardProps) {
     addToCart(product, product.moq);
     toast({
       title: "Added to Cart",
-      description: `${product.moq} units of ${product.name} added.`,
+      description: `${product.moq} units added.`,
     });
   };
 
   const handleToggleWishlist = (e: React.MouseEvent) => {
     e.stopPropagation();
     toggleWishlist(product);
-    toast({
-      title: isInWishlist ? "Removed from Wishlist" : "Added to Wishlist",
-      description: product.name,
-    });
   };
 
   const handleCardClick = () => {
@@ -51,11 +46,8 @@ export function ProductCard({ product }: ProductCardProps) {
       className="bg-white group relative w-full h-full overflow-hidden transition-all flex flex-col border border-slate-100 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-orange-500/5 cursor-pointer"
       onClick={handleCardClick}
     >
-      {/* Container: Row on mobile (Landscape), Col on Tablet/Desktop */}
-      <div className="flex flex-row sm:flex-col p-3 sm:p-5 gap-3 sm:gap-4 h-full">
-        
-        {/* Rounded Image Section */}
-        <div className="relative w-28 h-28 sm:w-full sm:aspect-square bg-slate-50/50 shrink-0 overflow-hidden rounded-xl border border-slate-100 flex items-center justify-center p-2 sm:p-3 shadow-sm group-hover:shadow-md transition-shadow">
+      <div className="flex flex-row sm:flex-col p-3 sm:p-4 gap-3 sm:gap-4 h-full">
+        <div className="relative w-24 h-24 sm:w-full sm:aspect-square bg-slate-50/50 shrink-0 overflow-hidden rounded-xl border border-slate-100 flex items-center justify-center p-2 shadow-sm group-hover:shadow-md transition-shadow">
           <Image 
             src={product.imageUrl} 
             alt={product.name}
@@ -64,67 +56,54 @@ export function ProductCard({ product }: ProductCardProps) {
           />
           <button 
             onClick={handleToggleWishlist}
-            className={`absolute top-1.5 right-1.5 sm:top-3 sm:right-3 p-1.5 sm:p-2.5 rounded-full z-10 shadow-lg border-2 border-white transition-all active:scale-90 ${isInWishlist ? 'bg-orange-500 text-white' : 'bg-white/90 text-slate-400 hover:text-orange-500'}`}
+            className={`absolute top-1 right-1 sm:top-2 sm:right-2 p-1.5 sm:p-2 rounded-full z-10 shadow-lg border-2 border-white transition-all active:scale-90 ${isInWishlist ? 'bg-orange-500 text-white' : 'bg-white/90 text-slate-400 hover:text-orange-500'}`}
           >
             <Heart className={`h-3 w-3 sm:h-4 sm:w-4 ${isInWishlist ? 'fill-current' : ''}`} />
           </button>
-          {product.wholesalePrice < product.mrp * 0.90 && (
-            <div className="absolute top-1.5 left-1.5 sm:top-4 sm:left-4 bg-gradient-to-r from-orange-500 to-red-600 text-white text-[6px] sm:text-[8px] font-black px-1.5 py-0.5 rounded uppercase z-10 shadow-lg tracking-widest border border-white/20">
-              OFFER
-            </div>
-          )}
         </div>
 
-        {/* Info Container */}
         <div className="flex flex-col flex-1 min-w-0">
-          <div className="space-y-1 sm:space-y-1.5">
+          <div className="space-y-1">
             <div className="flex items-center gap-1.5">
-              <span className="text-[7px] sm:text-[9px] font-black text-orange-600 uppercase tracking-widest bg-orange-50 px-1 py-0.5 rounded border border-orange-100">
+              <span className="text-[7px] sm:text-[8px] font-black text-orange-600 uppercase tracking-widest bg-orange-50 px-1 py-0.5 rounded border border-orange-100">
                 {product.category}
               </span>
-              <span className="text-[7px] sm:text-[9px] font-bold text-slate-400 uppercase tracking-widest truncate">
+              <span className="text-[7px] sm:text-[8px] font-bold text-slate-400 uppercase tracking-widest truncate">
                 {product.brand}
               </span>
             </div>
             
-            <h3 className="text-sm sm:text-base font-semibold text-slate-900 leading-tight line-clamp-2 tracking-tight sm:min-h-[2.5rem] font-headline">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-tight line-clamp-2 tracking-tight sm:min-h-[2.5rem]">
               {product.name}
             </h3>
           </div>
 
-          {/* Pricing Section */}
-          <div className="mt-1.5 sm:mt-2">
-            <div className="flex items-center gap-2">
-              <p className="text-lg sm:text-2xl font-black text-orange-600 flex items-center tracking-tighter leading-none">
-                <IndianRupee className="h-3.5 sm:h-4 w-3.5 sm:w-4 mr-0.5" />
+          <div className="mt-1 flex items-center gap-2">
+            <div className="flex items-center gap-1">
+              <p className="text-base sm:text-lg font-black text-orange-600 flex items-center tracking-tighter">
+                <IndianRupee className="h-3 w-3 mr-0.5" />
                 {product.wholesalePrice.toLocaleString()}
               </p>
-              <div className="flex items-center gap-1">
-                <span className="text-[7px] sm:text-[8px] text-slate-400 font-bold uppercase tracking-wider">MRP</span>
-                <span className="text-[9px] sm:text-xs text-slate-300 font-bold diagonal-strike leading-none">
-                  ₹{product.mrp.toLocaleString()}
-                </span>
-              </div>
+              <span className="text-[9px] sm:text-xs text-slate-300 font-bold diagonal-strike">
+                ₹{product.mrp.toLocaleString()}
+              </span>
             </div>
             {product.margin && (
-              <p className="text-[8px] sm:text-[10px] font-black text-emerald-600 uppercase tracking-tighter mt-0.5">
+              <span className="text-[7px] sm:text-[9px] font-black text-emerald-600 uppercase bg-emerald-50 px-1.5 py-0.5 rounded">
                 {product.margin}
-              </p>
+              </span>
             )}
           </div>
           
-          {/* Action Section */}
-          <div className="mt-auto pt-3 sm:pt-4 flex items-center justify-between gap-2">
-             <div className="flex items-center gap-1 text-[8px] sm:text-[10px] font-black text-slate-600 bg-slate-100/50 px-2 py-1 rounded-lg border border-slate-100 whitespace-nowrap">
-                <Package className="h-3 w-3 text-orange-500" />
+          <div className="mt-auto pt-3 flex items-center justify-between gap-2">
+             <div className="hidden sm:flex items-center gap-1 text-[8px] font-black text-slate-500 uppercase tracking-tighter">
                 MOQ: {product.moq}
              </div>
-             
              <Button 
               onClick={handleAddToCart}
-              className="flex-1 h-9 sm:h-11 rounded-lg sm:rounded-xl text-[8px] sm:text-[10px] font-black bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 text-white shadow-lg shadow-orange-100 transition-all active:scale-95 uppercase tracking-widest gap-1.5 border-none px-2"
+              className="flex-1 h-9 sm:h-10 rounded-lg text-[9px] sm:text-xs font-black bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 text-white shadow-lg transition-all active:scale-95 uppercase tracking-widest gap-1.5"
             >
-              <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              <ShoppingCart className="h-3.5 w-3.5" />
               Add to Cart
             </Button>
           </div>
