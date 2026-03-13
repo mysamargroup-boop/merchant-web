@@ -1,21 +1,80 @@
 "use client"
 
 import Link from "next/link";
-import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu } from "lucide-react";
+import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu, User, Settings, LogOut, Package, LayoutGrid } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 export function RetailerNavbar() {
   const wishlistCount = useStore((state) => state.wishlist.length);
   const cartCount = useStore((state) => state.cart.length);
 
+  const notifications = [
+    { id: 1, title: "Order Confirmed", desc: "Order #ORD-1001 has been confirmed by the wholesaler.", time: "2 mins ago" },
+    { id: 2, title: "Price Drop", desc: "Amul Butter prices reduced for bulk orders!", time: "1 hour ago" },
+    { id: 3, title: "New Inventory", desc: "Vadilal Ice Cream fresh stock arrived.", time: "4 hours ago" },
+  ];
+
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-100">
       <div className="flex items-center px-6 py-4 justify-between gap-4 max-w-screen-xl mx-auto">
         <div className="flex items-center gap-4">
-          <button className="p-2 hover:bg-slate-100 rounded-2xl lg:hidden">
-            <Menu className="h-6 w-6 text-slate-600" />
-          </button>
+          <Sheet>
+            <SheetTrigger asChild>
+              <button className="p-2 hover:bg-orange-50 rounded-2xl lg:hidden text-slate-600 transition-colors">
+                <Menu className="h-6 w-6" />
+              </button>
+            </SheetTrigger>
+            <SheetContent side="left" className="rounded-r-[2.5rem] border-none shadow-2xl">
+              <SheetHeader className="pb-8 border-b">
+                <SheetTitle className="flex items-center gap-3">
+                  <div className="bg-orange-500 p-2 rounded-2xl text-white shadow-lg shadow-orange-200">
+                    <Store className="h-5 w-5" />
+                  </div>
+                  <span className="text-xl font-black text-slate-900">Wholesale<span className="text-orange-500">Mart</span></span>
+                </SheetTitle>
+              </SheetHeader>
+              <div className="py-8 space-y-6">
+                <div className="space-y-1">
+                  <p className="px-3 text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Main Menu</p>
+                  <Link href="/retailer/catalog" className="flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all">
+                    <LayoutGrid className="h-5 w-5 text-orange-500" /> Catalog
+                  </Link>
+                  <Link href="/retailer/orders" className="flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all">
+                    <Package className="h-5 w-5 text-orange-500" /> My Orders
+                  </Link>
+                  <Link href="/retailer/wishlist" className="flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all">
+                    <Heart className="h-5 w-5 text-orange-500" /> Wishlist
+                  </Link>
+                </div>
+                <div className="space-y-1 pt-4 border-t">
+                  <p className="px-3 text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Account</p>
+                  <button className="w-full flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all">
+                    <User className="h-5 w-5 text-slate-400" /> My Profile
+                  </button>
+                  <button className="w-full flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all">
+                    <Settings className="h-5 w-5 text-slate-400" /> Settings
+                  </button>
+                  <Link href="/" className="flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-red-50 text-red-500 font-bold transition-all">
+                    <LogOut className="h-5 w-5" /> Logout
+                  </Link>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+          
           <Link href="/retailer/catalog" className="flex items-center gap-2">
             <div className="bg-orange-500 p-2 rounded-2xl text-white shadow-lg shadow-orange-200">
               <Store className="h-5 w-5" />
@@ -48,10 +107,34 @@ export function RetailerNavbar() {
               )}
             </Button>
           </Link>
-          <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all">
-            <Bell className="h-6 w-6" />
-            <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white">3</span>
-          </Button>
+
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all">
+                <Bell className="h-6 w-6" />
+                <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white">3</span>
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-80 p-0 rounded-3xl border-none shadow-2xl overflow-hidden mt-2" align="end">
+              <div className="bg-orange-500 p-4">
+                <h3 className="text-white font-black text-sm">Notifications</h3>
+                <p className="text-white/70 text-[10px] font-bold uppercase tracking-widest mt-1">3 New Updates Today</p>
+              </div>
+              <div className="max-h-[300px] overflow-y-auto">
+                {notifications.map((notif) => (
+                  <div key={notif.id} className="p-4 border-b hover:bg-slate-50 transition-colors cursor-pointer">
+                    <p className="text-sm font-black text-slate-900">{notif.title}</p>
+                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">{notif.desc}</p>
+                    <p className="text-[10px] text-orange-500 font-bold uppercase mt-2">{notif.time}</p>
+                  </div>
+                ))}
+              </div>
+              <button className="w-full py-3 text-xs font-black text-slate-400 hover:text-orange-500 transition-colors bg-slate-50/50">
+                Clear All Notifications
+              </button>
+            </PopoverContent>
+          </Popover>
+
           <Link href="/retailer/cart">
             <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all">
               <ShoppingBag className="h-6 w-6" />
