@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Package, Calendar, MapPin, ArrowRight, FileText, ShoppingBag } from "lucide-react";
+import { CheckCircle2, Package, Calendar, MapPin, FileText, ShoppingBag, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { format } from "date-fns";
@@ -13,101 +13,114 @@ export default function OrderSuccessPage() {
   const clearCart = useStore((state) => state.clearCart);
 
   useEffect(() => {
-    // Simulate order ID generation and clear cart
     setOrderId(`ORD-${Math.floor(Math.random() * 90000) + 10000}`);
     clearCart();
   }, [clearCart]);
 
   return (
-    <div className="max-w-2xl mx-auto px-6 pt-12 pb-32 space-y-10">
-      <div className="flex flex-col items-center text-center space-y-6">
-        <motion.div 
-          initial={{ scale: 0, rotate: -45 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 200, damping: 15 }}
-          className="bg-emerald-100 p-6 rounded-full shadow-2xl shadow-emerald-100"
-        >
-          <CheckCircle2 className="h-20 w-20 text-emerald-500" />
-        </motion.div>
+    <div className="max-w-6xl mx-auto px-6 pt-12 pb-32">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Order Confirmed!</h1>
-          <p className="text-slate-500 font-medium max-w-[300px] mx-auto leading-relaxed">Your wholesale order has been placed and sent to the manager for final verification.</p>
-        </div>
-      </div>
-
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="bg-white rounded-[3rem] border border-slate-100 shadow-2xl shadow-slate-200/50 overflow-hidden"
-      >
-        <div className="p-8 space-y-8">
-          <div className="flex items-center justify-between border-b border-slate-50 pb-6">
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Essential Info</h3>
-            <span className="text-xs font-bold text-primary bg-orange-50 px-3 py-1 rounded-full uppercase tracking-widest">In Processing</span>
+        {/* Left Side: Status & Hero */}
+        <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8">
+          <motion.div 
+            initial={{ scale: 0, rotate: -15 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: "spring", stiffness: 200, damping: 15 }}
+            className="bg-emerald-50 p-8 rounded-[3.5rem] shadow-2xl shadow-emerald-50 border-4 border-white"
+          >
+            <CheckCircle2 className="h-24 w-24 text-emerald-500" />
+          </motion.div>
+          
+          <div className="space-y-4">
+            <h1 className="text-4xl font-black text-slate-900 tracking-tight leading-tight">Order Logged Successfully!</h1>
+            <p className="text-slate-500 font-medium max-w-[350px] leading-relaxed">Your bulk order has been successfully transmitted. Our logistics team will contact you shortly via WhatsApp for final fulfillment.</p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6">
-            <div className="flex items-center gap-4">
-              <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                <Package className="h-5 w-5 text-slate-400" />
-              </div>
-              <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Order Identifier</p>
-                <p className="text-lg font-bold text-slate-900 tracking-tight">#{orderId}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                <Calendar className="h-5 w-5 text-slate-400" />
-              </div>
-              <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Order Date</p>
-                <p className="text-lg font-bold text-slate-900 tracking-tight">{format(new Date(), "dd MMM, yyyy • hh:mm a")}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                <MapPin className="h-5 w-5 text-slate-400" />
-              </div>
-              <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Dispatch Destination</p>
-                <p className="text-lg font-bold text-slate-900 tracking-tight">Suresh Kirana Store, Mumbai</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-orange-50/50 p-6 rounded-3xl border border-orange-100 space-y-2">
-            <p className="text-[11px] font-bold text-orange-800 leading-relaxed italic">
-              "Please keep your payment reference ready. A proforma invoice will be shared on WhatsApp shortly for your final approval."
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-4">
-            <Button 
-              className="w-full h-16 rounded-[2rem] font-bold text-base bg-gradient-to-r from-orange-500 to-red-600 border-none text-white gap-3 shadow-2xl shadow-primary/30"
-              onClick={() => window.print()}
-            >
-              <FileText className="h-5 w-5" /> Download PDF Receipt
-            </Button>
-            <Link href="/retailer/catalog">
-              <Button 
-                variant="outline"
-                className="w-full h-16 rounded-[2rem] font-bold text-base gap-3 border-slate-200"
-              >
-                <ShoppingBag className="h-5 w-5" /> Back to Catalog
+          <div className="flex flex-col sm:flex-row gap-4 w-full">
+            <Link href="/retailer/catalog" className="flex-1">
+              <Button className="w-full h-14 rounded-2xl font-black text-base bg-gradient-to-r from-orange-500 to-red-600 border-none text-white gap-3 shadow-xl shadow-orange-100 transition-all active:scale-95">
+                Back to Catalog <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
           </div>
         </div>
-      </motion.div>
 
-      <p className="text-center text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em]">
-        BharatTrade Wholesale Pvt. Ltd.
-      </p>
+        {/* Right Side: Essential Info Card */}
+        <div className="lg:col-span-7">
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 }}
+            className="bg-white rounded-[3rem] border border-slate-100 shadow-2xl shadow-slate-200/40 overflow-hidden"
+          >
+            <div className="p-10 space-y-10">
+              <div className="flex items-center justify-between border-b border-slate-50 pb-8">
+                <div className="space-y-1">
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Merchant Reference</h3>
+                  <p className="text-2xl font-black text-slate-900 tracking-tight">Essential Info</p>
+                </div>
+                <span className="text-[10px] font-black text-orange-600 bg-orange-50 px-4 py-1.5 rounded-full uppercase tracking-widest border border-orange-100 shadow-sm">Verification Pending</span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="flex items-center gap-5">
+                  <div className="bg-slate-50 p-4 rounded-3xl border border-slate-100 text-slate-400 shadow-inner">
+                    <Package className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Tracking Number</p>
+                    <p className="text-xl font-black text-slate-900 tracking-tight">#{orderId}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-5">
+                  <div className="bg-slate-50 p-4 rounded-3xl border border-slate-100 text-slate-400 shadow-inner">
+                    <Calendar className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Logging Timestamp</p>
+                    <p className="text-xl font-black text-slate-900 tracking-tight">{format(new Date(), "dd MMM, hh:mm a")}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-5 md:col-span-2">
+                  <div className="bg-slate-50 p-4 rounded-3xl border border-slate-100 text-slate-400 shadow-inner">
+                    <MapPin className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Merchant Destination</p>
+                    <p className="text-xl font-black text-slate-900 tracking-tight">Registered Shop Address, Mumbai Port</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 space-y-3 relative overflow-hidden group">
+                <div className="absolute top-0 left-0 w-1 h-full bg-orange-500" />
+                <p className="text-xs font-bold text-slate-600 leading-relaxed italic relative z-10">
+                  "Important: Please keep your GSTIN documents and payment reference ready. A proforma invoice with final tax calculations will be shared on your registered WhatsApp shortly for final authorization."
+                </p>
+              </div>
+
+              <div className="pt-4">
+                <Button 
+                  variant="outline"
+                  className="w-full h-16 rounded-[2rem] font-black text-base gap-3 border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition-all active:scale-[0.98] group"
+                  onClick={() => window.print()}
+                >
+                  <FileText className="h-6 w-6 text-slate-400 group-hover:text-orange-500" /> Export Digital Receipt (PDF)
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      <div className="mt-20 text-center space-y-4">
+        <p className="text-[10px] text-slate-300 font-black uppercase tracking-[0.4em]">
+          BharatTrade Wholesale Logistics Pvt. Ltd.
+        </p>
+      </div>
     </div>
   );
 }
