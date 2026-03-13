@@ -66,8 +66,8 @@ export default function CartPage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-8 pb-56">
-      <div className="flex items-center gap-4 px-6">
+    <div className="max-w-2xl mx-auto space-y-8 pb-32">
+      <div className="flex items-center gap-4 px-6 pt-6">
          <button onClick={() => router.back()} className="p-3 bg-white rounded-2xl shadow-lg border border-slate-100 active:scale-95 transition-all">
             <ChevronLeft className="h-6 w-6 text-slate-900" />
          </button>
@@ -147,27 +147,26 @@ export default function CartPage() {
              <ShieldCheck className="h-5 w-5 text-orange-500" />
              <p className="text-[10px] font-bold text-orange-700 leading-tight">Wholesale Protection: All orders are verified before dispatch.</p>
           </div>
-        </div>
-      </div>
 
-      <div className="fixed bottom-0 left-0 right-0 p-6 bg-white/70 backdrop-blur-3xl border-t border-white/50 z-[60] shadow-[0_-20px_50px_rgba(0,0,0,0.08)]">
-        <div className="max-w-2xl mx-auto flex flex-col sm:flex-row gap-4">
-          <Button 
-            variant="outline"
-            onClick={generateSimplePDF}
-            className="flex-1 h-16 rounded-3xl font-black text-base gap-3 border-slate-200 hover:bg-slate-50 transition-all active:scale-[0.98]"
-          >
-            <FileText className="h-5 w-5" /> Download Quote
-          </Button>
-          <Button 
-            onClick={handlePlaceOrder}
-            className="flex-1 h-16 rounded-3xl font-black text-base bg-[#25D366] hover:bg-[#20ba59] text-white gap-3 shadow-2xl shadow-[#25D366]/30 transition-all active:scale-[0.98]"
-          >
-            <WhatsAppIcon className="h-6 w-6" /> Order on WhatsApp
-          </Button>
+          {/* Moved action buttons here for non-sticky mobile view */}
+          <div className="flex flex-col gap-4 mt-8">
+            <Button 
+              onClick={handlePlaceOrder}
+              className="w-full h-16 rounded-[2rem] font-black text-base bg-[#25D366] hover:bg-[#20ba59] text-white gap-3 shadow-2xl shadow-[#25D366]/30 transition-all active:scale-[0.98]"
+            >
+              <WhatsAppIcon className="h-6 w-6" /> Order on WhatsApp
+            </Button>
+            <Button 
+              variant="outline"
+              onClick={generateSimplePDF}
+              className="w-full h-16 rounded-[2rem] font-black text-base gap-3 border-slate-200 hover:bg-slate-50 transition-all active:scale-[0.98]"
+            >
+              <FileText className="h-5 w-5" /> Download Order Summary
+            </Button>
+          </div>
         </div>
-        <div className="h-6" />
       </div>
+      <div className="h-24" />
     </div>
   );
 }

@@ -3,8 +3,12 @@
 import Link from "next/link";
 import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useStore } from "@/lib/store";
 
 export function RetailerNavbar() {
+  const wishlistCount = useStore((state) => state.wishlist.length);
+  const cartCount = useStore((state) => state.cart.length);
+
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-100">
       <div className="flex items-center px-6 py-4 justify-between gap-4 max-w-screen-xl mx-auto">
@@ -34,9 +38,16 @@ export function RetailerNavbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all">
-            <Heart className="h-6 w-6" />
-          </Button>
+          <Link href="/retailer/wishlist">
+            <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all">
+              <Heart className={`h-6 w-6 ${wishlistCount > 0 ? 'fill-primary text-primary' : ''}`} />
+              {wishlistCount > 0 && (
+                <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white">
+                  {wishlistCount}
+                </span>
+              )}
+            </Button>
+          </Link>
           <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all">
             <Bell className="h-6 w-6" />
             <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white">3</span>
@@ -44,6 +55,11 @@ export function RetailerNavbar() {
           <Link href="/retailer/cart">
             <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all">
               <ShoppingBag className="h-6 w-6" />
+              {cartCount > 0 && (
+                <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white">
+                  {cartCount}
+                </span>
+              )}
             </Button>
           </Link>
         </div>

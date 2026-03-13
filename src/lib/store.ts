@@ -8,10 +8,13 @@ interface CartItem extends Product {
 
 interface AppState {
   cart: CartItem[];
+  wishlist: Product[];
   hasAccess: boolean;
   addToCart: (product: Product, quantity: number) => void;
   removeFromCart: (productId: string) => void;
   clearCart: () => void;
+  toggleWishlist: (product: Product) => void;
+  isInWishlist: (productId: string) => boolean;
   grantAccess: (token: string) => boolean;
 }
 
@@ -19,6 +22,7 @@ export const useStore = create<AppState>()(
   persist(
     (set, get) => ({
       cart: [],
+      wishlist: [],
       hasAccess: false,
       addToCart: (product, quantity) =>
         set((state) => {
@@ -37,6 +41,15 @@ export const useStore = create<AppState>()(
           cart: state.cart.filter((item) => item.id !== productId),
         })),
       clearCart: () => set({ cart: [] }),
+      toggleWishlist: (product) =>
+        set((state) => {
+          const exists = state.wishlist.some((item) => item.id === product.id);
+          if (exists) {
+            return { wishlist: state.wishlist.filter((item) => item.id !== product.id) };
+          }
+          return { wishlist: [...state.wishlist, product] };
+        }),
+      isInWishlist: (productId) => get().wishlist.some((item) => item.id === productId),
       grantAccess: (token) => {
         if (token === 'RETAIL2024') {
           set({ hasAccess: true });
