@@ -27,12 +27,12 @@ export default function CatalogPage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="space-y-8"
+            className="space-y-12"
           >
             {/* Elegant Responsive Banner Section */}
             <div className="px-0 sm:px-4">
-              <div className="w-full min-h-[10rem] sm:min-h-[14rem] lg:min-h-[20rem] rounded-[2rem] sm:rounded-[3rem] bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-8 sm:p-12 lg:p-20 relative overflow-hidden shadow-2xl shadow-orange-100">
-                <div className="z-10 space-y-3 sm:space-y-6 max-w-2xl">
+              <div className="w-full min-h-[12rem] sm:min-h-[16rem] lg:min-h-[22rem] rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-8 sm:p-12 lg:p-20 relative overflow-hidden shadow-2xl shadow-orange-100/50">
+                <div className="z-10 space-y-4 sm:space-y-6 max-w-2xl">
                   <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10">
                     <Sparkles className="h-3 w-3 text-white" />
                     <p className="text-white text-[10px] sm:text-xs font-black uppercase tracking-[0.25em]">AMUL EXCLUSIVE</p>
@@ -46,13 +46,13 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            {/* Category Selection - Landscape List Style */}
-            <div className="space-y-4">
-              <div className="px-6 flex items-center justify-between">
-                <h2 className="text-xl font-black text-slate-900 tracking-tight">Explore Categories</h2>
+            {/* Category Selection */}
+            <div className="space-y-6 px-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-black text-slate-900 tracking-tight">Explore Categories</h2>
               </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-100 border-y border-slate-100">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {INITIAL_CATEGORIES.map((cat, idx) => (
                   <motion.button
                     key={cat.id}
@@ -61,9 +61,9 @@ export default function CatalogPage() {
                     transition={{ delay: idx * 0.05 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleCategoryClick(cat.name)}
-                    className="group relative h-24 bg-white flex items-center px-6 gap-6 active:bg-slate-50 transition-colors border-r border-b border-slate-100 last:border-r-0"
+                    className="group relative h-24 bg-white rounded-2xl border border-slate-100 flex items-center px-6 gap-6 active:bg-slate-50 transition-all hover:shadow-lg hover:shadow-orange-500/5 hover:border-orange-100"
                   >
-                    <div className="h-16 w-16 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center text-3xl shadow-sm group-hover:scale-105 transition-transform">
+                    <div className="h-16 w-16 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-3xl shadow-sm group-hover:scale-105 transition-transform">
                       {cat.emoji || '📦'}
                     </div>
                     <div className="flex-1 text-left">
@@ -78,12 +78,12 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            {/* Daily Deals - Edge to Edge Grid */}
-            <div className="space-y-4">
-              <div className="px-6 flex items-center justify-between">
-                <h2 className="text-xl font-black text-slate-900 tracking-tight">Today's Hot Deals</h2>
+            {/* Daily Deals */}
+            <div className="space-y-6 px-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-black text-slate-900 tracking-tight">Today's Hot Deals</h2>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                 {INITIAL_PRODUCTS.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
@@ -96,12 +96,12 @@ export default function CatalogPage() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
-            className="space-y-4"
+            className="space-y-6"
           >
-            <div className="px-6 py-4 flex items-center gap-4 bg-white border-b sticky top-0 z-20">
+            <div className="px-6 py-6 flex items-center gap-4 bg-white border-b sticky top-0 z-20">
               <button 
                 onClick={() => setSelectedCategory(null)}
-                className="p-2 bg-white rounded-full shadow-lg border border-slate-100 hover:bg-slate-50 active:scale-95 transition-all"
+                className="p-2.5 bg-white rounded-full shadow-lg border border-slate-100 hover:bg-slate-50 active:scale-95 transition-all"
               >
                 <ChevronLeft className="h-6 w-6 text-slate-900" />
               </button>
@@ -111,7 +111,7 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
+            <div className="px-4 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 pb-12">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

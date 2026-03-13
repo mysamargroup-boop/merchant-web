@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useStore } from "@/lib/store";
@@ -30,9 +31,9 @@ export default function WishlistPage() {
   }
 
   return (
-    <div className="max-w-screen-xl mx-auto space-y-6 pb-24">
+    <div className="max-w-screen-xl mx-auto space-y-8 pb-24 px-4">
       {/* Centered Header with Small Back Button */}
-      <div className="px-6 py-4 bg-white/80 backdrop-blur-md sticky top-0 z-20 border-b border-slate-50">
+      <div className="py-6 bg-white/80 backdrop-blur-md sticky top-0 z-20 border-b border-slate-50 mb-6">
         <div className="relative flex items-center justify-between h-10">
           <button 
             onClick={() => router.back()} 
@@ -43,14 +44,14 @@ export default function WishlistPage() {
           </button>
           
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <h1 className="text-xl font-bold text-slate-900 tracking-tight">My Wishlist</h1>
+            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">My Wishlist</h1>
           </div>
           <div className="w-12 z-10" />
         </div>
-        <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] text-center mt-1">{wishlist.length} Items Saved</p>
+        <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] text-center mt-3">{wishlist.length} Items Saved</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
+      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
         <AnimatePresence mode="popLayout">
           {wishlist.map((product) => (
             <motion.div

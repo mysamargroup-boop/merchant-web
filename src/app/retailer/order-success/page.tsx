@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useEffect, useState } from "react";
@@ -27,7 +28,7 @@ export default function OrderSuccessPage() {
             initial={{ scale: 0, rotate: -15 }}
             animate={{ scale: 1, rotate: 0 }}
             transition={{ type: "spring", stiffness: 200, damping: 15 }}
-            className="bg-emerald-50 p-8 rounded-[3.5rem] shadow-2xl shadow-emerald-50 border-4 border-white"
+            className="bg-emerald-50 p-8 rounded-3xl shadow-2xl shadow-emerald-50 border-4 border-white"
           >
             <CheckCircle2 className="h-24 w-24 text-emerald-500" />
           </motion.div>
@@ -52,7 +53,7 @@ export default function OrderSuccessPage() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white rounded-[3rem] border border-slate-100 shadow-2xl shadow-slate-200/40 overflow-hidden"
+            className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-200/40 overflow-hidden"
           >
             <div className="p-10 space-y-10">
               <div className="flex items-center justify-between border-b border-slate-50 pb-8">
@@ -65,7 +66,7 @@ export default function OrderSuccessPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="flex items-center gap-5">
-                  <div className="bg-slate-50 p-4 rounded-3xl border border-slate-100 text-slate-400 shadow-inner">
+                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-slate-400 shadow-inner">
                     <Package className="h-6 w-6" />
                   </div>
                   <div>
@@ -75,7 +76,7 @@ export default function OrderSuccessPage() {
                 </div>
 
                 <div className="flex items-center gap-5">
-                  <div className="bg-slate-50 p-4 rounded-3xl border border-slate-100 text-slate-400 shadow-inner">
+                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-slate-400 shadow-inner">
                     <Calendar className="h-6 w-6" />
                   </div>
                   <div>
@@ -85,17 +86,17 @@ export default function OrderSuccessPage() {
                 </div>
 
                 <div className="flex items-center gap-5 md:col-span-2">
-                  <div className="bg-slate-50 p-4 rounded-3xl border border-slate-100 text-slate-400 shadow-inner">
+                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-slate-400 shadow-inner">
                     <MapPin className="h-6 w-6" />
                   </div>
                   <div>
                     <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Merchant Destination</p>
-                    <p className="text-xl font-black text-slate-900 tracking-tight">Registered Shop Address, Mumbai Port</p>
+                    <p className="text-xl font-black text-slate-900 tracking-tight">Registered Shop Address, Sagar, Madhya Pradesh</p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 space-y-3 relative overflow-hidden group">
+              <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100 space-y-3 relative overflow-hidden group">
                 <div className="absolute top-0 left-0 w-1 h-full bg-orange-500" />
                 <p className="text-xs font-bold text-slate-600 leading-relaxed italic relative z-10">
                   "Important: Please keep your GSTIN documents and payment reference ready. A proforma invoice with final tax calculations will be shared on your registered WhatsApp shortly for final authorization."
@@ -105,7 +106,7 @@ export default function OrderSuccessPage() {
               <div className="pt-4">
                 <Button 
                   variant="outline"
-                  className="w-full h-16 rounded-[2rem] font-black text-base gap-3 border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition-all active:scale-[0.98] group"
+                  className="w-full h-16 rounded-2xl font-black text-base gap-3 border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition-all active:scale-[0.98] group"
                   onClick={() => window.print()}
                 >
                   <FileText className="h-6 w-6 text-slate-400 group-hover:text-orange-500" /> Export Digital Receipt (PDF)

@@ -88,7 +88,7 @@ export default function RetailerLayout({
                 <Mail className="h-4 w-4 text-orange-500" /> support@bharattrade.in
               </div>
               <div className="flex items-start justify-center md:justify-start gap-3 text-sm font-bold text-slate-600 leading-tight">
-                <MapPin className="h-4 w-4 text-orange-500 shrink-0" /> Wholesale Hub, Sector 12, Mumbai Port
+                <MapPin className="h-4 w-4 text-orange-500 shrink-0" /> Wholesale Hub, Sagar, Madhya Pradesh
               </div>
             </div>
           </div>
