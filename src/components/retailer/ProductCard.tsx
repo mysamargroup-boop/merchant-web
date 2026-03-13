@@ -48,14 +48,14 @@ export function ProductCard({ product }: ProductCardProps) {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       whileHover={{ y: -4 }}
-      className="bg-white group relative w-full h-full overflow-hidden transition-all flex flex-col border border-slate-100 rounded-2xl sm:rounded-3xl shadow-sm hover:shadow-xl hover:shadow-orange-500/5 cursor-pointer"
+      className="bg-white group relative w-full h-full overflow-hidden transition-all flex flex-col border border-slate-100 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-orange-500/5 cursor-pointer"
       onClick={handleCardClick}
     >
       {/* Container: Row on mobile (Landscape), Col on Tablet/Desktop */}
       <div className="flex flex-row sm:flex-col p-3 sm:p-5 gap-3 sm:gap-4 h-full">
         
         {/* Rounded Image Section */}
-        <div className="relative w-28 h-28 sm:w-full sm:aspect-square bg-slate-50/50 shrink-0 overflow-hidden rounded-xl sm:rounded-2xl border border-slate-100 flex items-center justify-center p-2 sm:p-3 shadow-sm group-hover:shadow-md transition-shadow">
+        <div className="relative w-28 h-28 sm:w-full sm:aspect-square bg-slate-50/50 shrink-0 overflow-hidden rounded-xl border border-slate-100 flex items-center justify-center p-2 sm:p-3 shadow-sm group-hover:shadow-md transition-shadow">
           <Image 
             src={product.imageUrl} 
             alt={product.name}
