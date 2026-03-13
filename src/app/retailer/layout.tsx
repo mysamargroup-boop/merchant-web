@@ -39,7 +39,6 @@ export default function RetailerLayout({
         </AnimatePresence>
       </main>
 
-      {/* Professional B2B Footer */}
       <footer className="bg-white border-t border-slate-100 pt-16 pb-32 lg:pb-16 px-6">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-12 text-center md:text-left">
           <div className="space-y-6">
@@ -111,7 +110,6 @@ export default function RetailerLayout({
         </div>
       </footer>
       
-      {/* Floating Nav: Bottom on Mobile, Expandable Side Pill on Tablet */}
       <div className={`fixed z-50 lg:hidden transition-all duration-500
         bottom-4 left-1/2 -translate-x-1/2 w-[94%] 
         md:bottom-auto md:top-1/2 md:right-6 md:left-auto md:translate-x-0 md:-translate-y-1/2 ${isNavExpanded ? 'md:w-16' : 'md:w-16'}
@@ -123,18 +121,16 @@ export default function RetailerLayout({
             md:flex-col md:py-8 md:px-0 md:gap-8
           "
         >
-          {/* Menu Icons (Visible always on mobile, hidden on tablet unless expanded) */}
-          <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/catalog' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'} ${!isNavExpanded ? 'md:hidden' : 'md:flex'}`}>
+          <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/catalog' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'} ${!isNavExpanded && 'md:hidden'}`}>
             <Home className="h-5 w-5" />
             <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Home</span>
           </Link>
 
-          <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1 ${!isNavExpanded ? 'md:hidden' : 'md:flex'}`}>
+          <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1 ${!isNavExpanded && 'md:hidden'}`}>
             <LayoutGrid className="h-5 w-5" />
             <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Menu</span>
           </Link>
 
-          {/* Elevated Circular Cart Button - Centered Pill on Tablet */}
           <div className="relative group flex flex-col items-center px-2 -mt-12 md:-mt-0 md:px-0">
             <motion.button
               layout
@@ -153,31 +149,25 @@ export default function RetailerLayout({
             <div className="mt-1.5 text-center bg-white/90 backdrop-blur-md px-3 py-0.5 rounded-full border border-white/50 shadow-sm md:hidden">
                <span className="text-[8px] font-black text-orange-600 uppercase tracking-widest block leading-none whitespace-nowrap">₹{cartTotal.toLocaleString()}</span>
             </div>
-            
-            {/* Tablet Prompt Tooltip */}
-            <span className={`hidden md:block absolute -left-20 top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap ${isNavExpanded ? 'hidden' : ''}`}>
-              Expand Nav
-            </span>
           </div>
 
-          <Link href="/retailer/orders" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/orders' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'} ${!isNavExpanded ? 'md:hidden' : 'md:flex'}`}>
+          <Link href="/retailer/orders" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/orders' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'} ${!isNavExpanded && 'md:hidden'}`}>
             <ShoppingBag className="h-5 w-5" />
             <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Orders</span>
           </Link>
 
-          <button className={`flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1 ${!isNavExpanded ? 'md:hidden' : 'md:flex'}`}>
+          <button className={`flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1 ${!isNavExpanded && 'md:hidden'}`}>
             <User className="h-5 w-5" />
             <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Profile</span>
           </button>
           
-          {/* Tablet Expand/Collapse Trigger Button (Floating Indicator) */}
           <button 
             onClick={() => setIsNavExpanded(!isNavExpanded)}
             className="hidden md:flex absolute -bottom-6 left-1/2 -translate-x-1/2 bg-white/80 border border-white/60 p-1 rounded-full shadow-lg text-slate-400 hover:text-orange-500 transition-all"
           >
             {isNavExpanded ? <ChevronLeft className="h-3 w-3 rotate-90" /> : <ChevronRight className="h-3 w-3 rotate-90" />}
           </button>
-        </nav>
+        </motion.nav>
       </div>
     </div>
   );
