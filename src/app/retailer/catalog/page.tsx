@@ -4,23 +4,35 @@ import { useState } from "react";
 import { INITIAL_PRODUCTS, INITIAL_CATEGORIES } from "@/lib/data-mock";
 import { ProductCard } from "@/components/retailer/ProductCard";
 import { motion, AnimatePresence } from "framer-motion";
-import { Tag, ChevronLeft, ArrowRight, Sparkles } from "lucide-react";
+import { Tag, ChevronLeft, ArrowRight, Sparkles, SearchX } from "lucide-react";
+import { useStore } from "@/lib/store";
 
 export default function CatalogPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const searchQuery = useStore((state) => state.searchQuery);
 
-  const filteredProducts = selectedCategory 
-    ? INITIAL_PRODUCTS.filter(p => p.category.toLowerCase() === selectedCategory.toLowerCase())
-    : [];
+  const filteredProducts = INITIAL_PRODUCTS.filter(product => {
+    const matchesCategory = selectedCategory 
+      ? product.category.toLowerCase() === selectedCategory.toLowerCase()
+      : true;
+    
+    const matchesSearch = searchQuery
+      ? product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.brand?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.category.toLowerCase().includes(searchQuery.toLowerCase())
+      : true;
+
+    return matchesCategory && matchesSearch;
+  });
 
   const handleCategoryClick = (categoryName: string) => {
     setSelectedCategory(categoryName);
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto overflow-hidden">
+    <div className="max-w-[1440px] mx-auto overflow-hidden px-2 sm:px-4">
       <AnimatePresence mode="wait">
-        {!selectedCategory ? (
+        {!selectedCategory && !searchQuery ? (
           <motion.div 
             key="category-view"
             initial={{ opacity: 0, y: 10 }}
@@ -51,7 +63,7 @@ export default function CatalogPage() {
                 <h2 className="text-2xl font-black text-slate-900 tracking-tight">Explore Categories</h2>
               </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {INITIAL_CATEGORIES.map((cat, idx) => (
                   <motion.button
                     key={cat.id}
@@ -60,9 +72,9 @@ export default function CatalogPage() {
                     transition={{ delay: idx * 0.05 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleCategoryClick(cat.name)}
-                    className="group relative h-24 bg-white rounded-2xl border border-slate-100 flex items-center px-6 gap-6 active:bg-slate-50 transition-all hover:shadow-lg hover:shadow-orange-500/5 hover:border-orange-100"
+                    className="group relative h-24 bg-white rounded-3xl border border-slate-100 flex items-center px-6 gap-6 active:bg-slate-50 transition-all hover:shadow-lg hover:shadow-orange-500/5 hover:border-orange-100"
                   >
-                    <div className="h-16 w-16 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-3xl shadow-sm group-hover:scale-105 transition-transform">
+                    <div className="h-16 w-16 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center text-3xl shadow-sm group-hover:scale-105 transition-transform">
                       {cat.emoji || '📦'}
                     </div>
                     <div className="flex-1 text-left">
@@ -105,16 +117,32 @@ export default function CatalogPage() {
                 <ChevronLeft className="h-6 w-6 text-slate-900" />
               </button>
               <div>
-                <h1 className="text-2xl font-black text-slate-900 tracking-tight">{selectedCategory}</h1>
-                <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest">{filteredProducts.length} Premium items in stock</p>
+                <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+                  {searchQuery ? `Search Results for "${searchQuery}"` : selectedCategory}
+                </h1>
+                <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest">
+                  {filteredProducts.length} {filteredProducts.length === 1 ? 'Item' : 'Premium items'} found
+                </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 pb-12">
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            {filteredProducts.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 pb-12">
+                {filteredProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : (
+              <div className="py-20 flex flex-col items-center justify-center text-center space-y-6">
+                <div className="bg-slate-50 p-10 rounded-[3rem] text-slate-200">
+                  <SearchX className="h-20 w-20" />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-2xl font-black text-slate-900">No matches found</h3>
+                  <p className="text-slate-500 max-w-xs mx-auto">Try adjusting your search terms or exploring other categories.</p>
+                </div>
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

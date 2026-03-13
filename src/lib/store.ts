@@ -10,12 +10,14 @@ interface AppState {
   cart: CartItem[];
   wishlist: Product[];
   hasAccess: boolean;
+  searchQuery: string;
   addToCart: (product: Product, quantity: number) => void;
   removeFromCart: (productId: string) => void;
   clearCart: () => void;
   toggleWishlist: (product: Product) => void;
   isInWishlist: (productId: string) => boolean;
   grantAccess: (token: string) => boolean;
+  setSearchQuery: (query: string) => void;
 }
 
 export const useStore = create<AppState>()(
@@ -24,6 +26,7 @@ export const useStore = create<AppState>()(
       cart: [],
       wishlist: [],
       hasAccess: false,
+      searchQuery: '',
       addToCart: (product, quantity) =>
         set((state) => {
           const existing = state.cart.find((item) => item.id === product.id);
@@ -57,9 +60,15 @@ export const useStore = create<AppState>()(
         }
         return false;
       },
+      setSearchQuery: (query) => set({ searchQuery: query }),
     }),
     {
       name: 'app-storage',
+      partialize: (state) => ({
+        cart: state.cart,
+        wishlist: state.wishlist,
+        hasAccess: state.hasAccess,
+      }),
     }
   )
 );
