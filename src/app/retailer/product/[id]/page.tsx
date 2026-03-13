@@ -97,6 +97,26 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
         <p className="text-emerald-600 text-xs font-black uppercase tracking-wide">{product.margin}</p>
       </div>
 
+      {/* Cart Actions Inside Page Content */}
+      <div className="p-4 bg-white mb-2 flex items-center gap-4">
+        <div className="flex items-center bg-slate-100 rounded-xl p-1 min-w-[120px]">
+          <button onClick={decrement} className="flex h-10 w-10 items-center justify-center text-primary active:scale-90 transition-transform">
+            <Minus className="h-5 w-5 font-bold" />
+          </button>
+          <div className="flex-1 text-center font-black text-lg">{quantity}</div>
+          <button onClick={increment} className="flex h-10 w-10 items-center justify-center text-primary active:scale-90 transition-transform">
+            <Plus className="h-5 w-5 font-bold" />
+          </button>
+        </div>
+        <Button 
+          onClick={handleAddToCart}
+          className="flex-1 bg-primary text-white font-black h-12 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
+        >
+          <ShoppingCart className="h-5 w-5" />
+          Add to Cart
+        </Button>
+      </div>
+
       {/* Wholesale Pricing Breakdown */}
       <div className="p-4 bg-white mb-2">
         <h3 className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-4">WHOLESALE PRICING</h3>
@@ -163,28 +183,6 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <h4 className="text-sm font-black">Delivery by Tomorrow</h4>
             <p className="text-[10px] text-slate-500 font-bold mt-1">Free delivery on orders above ₹2000</p>
           </div>
-        </div>
-      </div>
-
-      {/* Sticky Footer */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t p-4 z-[100] shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
-        <div className="max-w-screen-md mx-auto flex items-center gap-4">
-          <div className="flex items-center bg-slate-100 rounded-xl p-1 min-w-[120px]">
-            <button onClick={decrement} className="flex h-10 w-10 items-center justify-center text-primary active:scale-90 transition-transform">
-              <Minus className="h-5 w-5 font-bold" />
-            </button>
-            <div className="flex-1 text-center font-black text-lg">{quantity}</div>
-            <button onClick={increment} className="flex h-10 w-10 items-center justify-center text-primary active:scale-90 transition-transform">
-              <Plus className="h-5 w-5 font-bold" />
-            </button>
-          </div>
-          <Button 
-            onClick={handleAddToCart}
-            className="flex-1 bg-primary text-white font-black h-12 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
-          >
-            <ShoppingCart className="h-5 w-5" />
-            Add to Cart
-          </Button>
         </div>
       </div>
     </div>
