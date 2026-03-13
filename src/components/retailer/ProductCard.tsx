@@ -122,10 +122,10 @@ export function ProductCard({ product }: ProductCardProps) {
              
              <Button 
               onClick={handleAddToCart}
-              className="flex-1 h-8 sm:h-11 rounded-lg sm:rounded-2xl text-[8px] sm:text-[10px] font-black bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 text-white shadow-lg shadow-orange-100 transition-all active:scale-95 uppercase tracking-widest gap-1.5 border-none px-2"
+              className="flex-1 h-8 sm:h-11 rounded-lg sm:rounded-2xl text-[7px] sm:text-[10px] font-black bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 text-white shadow-lg shadow-orange-100 transition-all active:scale-95 uppercase tracking-widest gap-1.5 border-none px-2"
             >
               <ShoppingCart className="h-3 w-3 sm:h-4 sm:w-4" />
-              Add
+              Add to Cart
             </Button>
           </div>
         </div>
