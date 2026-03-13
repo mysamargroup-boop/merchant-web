@@ -31,6 +31,7 @@ export interface Product {
   storage?: string;
   margin?: string;
   pricingTiers?: PricingTier[];
+  tags?: string[];
 }
 
 export type OrderStatus = 'PENDING' | 'CONFIRMED' | 'DISPATCHED' | 'DELIVERED' | 'CANCELLED';
