@@ -4,8 +4,11 @@ import Link from "next/link";
 import { Search, Store, Bell, Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { INITIAL_CATEGORIES } from "@/lib/data-mock";
+import { usePathname } from "next/navigation";
 
 export function RetailerNavbar() {
+  const pathname = usePathname();
+
   return (
     <header className="sticky top-0 z-50 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
       <div className="flex items-center px-4 py-3 justify-between gap-3 max-w-screen-xl mx-auto">
@@ -18,7 +21,7 @@ export function RetailerNavbar() {
         <div className="relative">
           <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-5 w-5 text-slate-600 dark:text-slate-400" />
-            <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white border-2 border-white">3</span>
+            <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white border-2 border-white">3</span>
           </Button>
         </div>
       </div>
@@ -36,6 +39,7 @@ export function RetailerNavbar() {
         </div>
       </div>
 
+      {/* Horizontal Category Scroll - Matches Stitch Folder */}
       <div className="flex gap-3 px-4 pb-4 overflow-x-auto no-scrollbar max-w-screen-xl mx-auto">
         <div className="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-white px-5 shadow-md shadow-primary/20">
           <p className="text-sm font-black">All Items</p>

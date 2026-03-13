@@ -13,6 +13,8 @@ export default function Home() {
   const { hasAccess, grantAccess } = useStore();
   const [token, setToken] = useState("");
   const [error, setError] = useState(false);
+  
+  // Developer mode bypass as requested
   const isDev = process.env.NODE_ENV === 'development';
 
   useEffect(() => {
@@ -21,6 +23,7 @@ export default function Home() {
     }
   }, [hasAccess, isDev, router]);
 
+  // Prevent flicker during redirect
   if (isDev || hasAccess) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -62,13 +65,21 @@ export default function Home() {
                 className={`pl-10 h-12 rounded-xl border-slate-200 focus:ring-primary ${error ? 'border-red-500 bg-red-50' : ''}`}
               />
             </div>
-            {error && <p className="text-xs font-bold text-red-500">Invalid access token</p>}
-            <Button type="submit" className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-lg">
+            {error && (
+              <motion.p 
+                initial={{ opacity: 0, x: -5 }} 
+                animate={{ opacity: 1, x: 0 }} 
+                className="text-xs font-bold text-red-500 text-left"
+              >
+                Invalid access token. Please contact your regional manager.
+              </motion.p>
+            )}
+            <Button type="submit" className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-lg shadow-lg shadow-primary/20">
               Open Store
             </Button>
           </form>
 
-          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">
+          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-4">
             B2B WHOLESALE ACCESS ONLY
           </p>
         </div>
