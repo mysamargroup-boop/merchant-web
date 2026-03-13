@@ -2,7 +2,7 @@
 
 import { RetailerNavbar } from "@/components/retailer/RetailerNavbar";
 import { useStore } from "@/lib/store";
-import { Home, LayoutGrid, ShoppingBag, User, ShoppingCart } from "lucide-react";
+import { Home, LayoutGrid, ShoppingBag, User, ShoppingCart, Mail, Phone, MapPin, Facebook, Instagram, Twitter } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -21,7 +21,7 @@ export default function RetailerLayout({
     <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-body selection:bg-primary/10">
       <RetailerNavbar />
       
-      <main className="flex-1 max-w-screen-xl mx-auto w-full px-0 sm:px-6 py-6 pb-40">
+      <main className="flex-1 max-w-screen-xl mx-auto w-full px-0 sm:px-6 py-6 pb-20 lg:pb-10">
         <AnimatePresence mode="wait">
           <motion.div
             key={pathname}
@@ -34,19 +34,83 @@ export default function RetailerLayout({
           </motion.div>
         </AnimatePresence>
       </main>
+
+      {/* Professional B2B Footer */}
+      <footer className="bg-white border-t border-slate-100 pt-16 pb-32 lg:pb-16 px-6">
+        <div className="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="space-y-6">
+            <div className="flex items-center gap-2">
+              <div className="bg-orange-500 p-2 rounded-xl text-white shadow-lg shadow-orange-200">
+                <ShoppingBag className="h-5 w-5" />
+              </div>
+              <h2 className="text-xl font-black text-slate-900">Wholesale<span className="text-orange-500">Mart</span></h2>
+            </div>
+            <p className="text-sm text-slate-500 leading-relaxed font-medium">
+              India's leading B2B wholesale platform connecting premium brands with local retailers. Bulk prices, guaranteed freshness.
+            </p>
+            <div className="flex gap-4">
+              {[Facebook, Instagram, Twitter].map((Icon, i) => (
+                <button key={i} className="p-2.5 rounded-xl bg-slate-50 text-slate-400 hover:text-orange-500 hover:bg-orange-50 transition-all">
+                  <Icon className="h-5 w-5" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Quick Links</h3>
+            <nav className="flex flex-col gap-4">
+              {['Catalog', 'My Orders', 'Wishlist', 'Bulk Discounts'].map((link) => (
+                <Link key={link} href="#" className="text-sm font-bold text-slate-600 hover:text-orange-500 transition-colors">{link}</Link>
+              ))}
+            </nav>
+          </div>
+
+          <div className="space-y-6">
+            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Support</h3>
+            <nav className="flex flex-col gap-4">
+              {['Privacy Policy', 'Terms of Service', 'Shipping Info', 'Returns'].map((link) => (
+                <Link key={link} href="#" className="text-sm font-bold text-slate-600 hover:text-orange-500 transition-colors">{link}</Link>
+              ))}
+            </nav>
+          </div>
+
+          <div className="space-y-6">
+            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Contact Us</h3>
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 text-sm font-bold text-slate-600">
+                <Phone className="h-4 w-4 text-orange-500" /> +91 98765 43210
+              </div>
+              <div className="flex items-center gap-3 text-sm font-bold text-slate-600">
+                <Mail className="h-4 w-4 text-orange-500" /> support@bharattrade.in
+              </div>
+              <div className="flex items-start gap-3 text-sm font-bold text-slate-600 leading-tight">
+                <MapPin className="h-4 w-4 text-orange-500 shrink-0" /> Wholesale Hub, Sector 12,<br/>Mumbai Port, MH 400001
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="max-w-screen-xl mx-auto border-t border-slate-50 mt-16 pt-8 text-center lg:text-left flex flex-col lg:flex-row justify-between gap-4">
+          <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest">© 2024 BharatTrade Wholesale Logistics Pvt. Ltd.</p>
+          <div className="flex justify-center lg:justify-end gap-6">
+             <span className="text-[9px] font-black text-slate-400 uppercase tracking-tighter">Powered by Genkit AI</span>
+             <span className="text-[9px] font-black text-slate-400 uppercase tracking-tighter">Secure B2B Network</span>
+          </div>
+        </div>
+      </footer>
       
-      {/* Glassmorphism Floating Bottom Nav - Mobile Only */}
+      {/* Glassmorphism Floating Bottom Nav - Mobile Only (Hidden on Desktop) */}
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-md z-50 lg:hidden">
         <nav className="bg-white/80 backdrop-blur-2xl border border-white/60 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.12)] px-6 py-2.5 flex justify-between items-center relative">
           
           <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/catalog' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'}`}>
             <Home className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest">Home</span>
+            <span className="text-[8px] font-black uppercase tracking-widest text-center">Home</span>
           </Link>
 
           <Link href="/retailer/catalog" className="flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1">
             <LayoutGrid className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest">Menu</span>
+            <span className="text-[8px] font-black uppercase tracking-widest text-center">Menu</span>
           </Link>
 
           {/* Elevated Circular Cart Button */}
@@ -64,18 +128,18 @@ export default function RetailerLayout({
               )}
             </motion.div>
             <div className="mt-1.5 text-center bg-white/90 backdrop-blur-md px-3 py-0.5 rounded-full border border-white/50 shadow-sm">
-               <span className="text-[8px] font-black text-orange-600 uppercase tracking-widest block leading-none">₹{cartTotal.toLocaleString()}</span>
+               <span className="text-[8px] font-black text-orange-600 uppercase tracking-widest block leading-none whitespace-nowrap">₹{cartTotal.toLocaleString()}</span>
             </div>
           </Link>
 
           <Link href="/retailer/orders" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/orders' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'}`}>
             <ShoppingBag className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest">Orders</span>
+            <span className="text-[8px] font-black uppercase tracking-widest text-center">Orders</span>
           </Link>
 
           <button className="flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1">
             <User className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest">Profile</span>
+            <span className="text-[8px] font-black uppercase tracking-widest text-center">Profile</span>
           </button>
         </nav>
       </div>

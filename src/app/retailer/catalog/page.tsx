@@ -28,18 +28,20 @@ export default function CatalogPage() {
             exit={{ opacity: 0, y: -10 }}
             className="space-y-8"
           >
-            {/* Elegant Banner Section */}
-            <div className="px-4">
-              <div className="w-full h-36 rounded-3xl bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-8 relative overflow-hidden shadow-2xl shadow-orange-100">
-                <div className="z-10 space-y-2">
+            {/* Elegant Responsive Banner Section */}
+            <div className="px-0 sm:px-4">
+              <div className="w-full min-h-[9rem] sm:min-h-[12rem] lg:min-h-[14rem] rounded-none sm:rounded-3xl bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-6 sm:p-10 relative overflow-hidden shadow-2xl shadow-orange-100">
+                <div className="z-10 space-y-2 sm:space-y-4">
                   <div className="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full">
                     <Sparkles className="h-3 w-3 text-white" />
-                    <p className="text-white text-[10px] font-black uppercase tracking-[0.2em]">AMUL EXCLUSIVE</p>
+                    <p className="text-white text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em]">AMUL EXCLUSIVE</p>
                   </div>
-                  <h2 className="text-white text-3xl font-black leading-tight tracking-tight">Bulk Freshness,<br/>Unbeatable Prices</h2>
-                  <p className="text-white/90 text-xs font-bold uppercase tracking-widest">UP TO 22% RETAILER MARGIN</p>
+                  <h2 className="text-white text-2xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+                    Bulk Freshness,<br/>Unbeatable Prices
+                  </h2>
+                  <p className="text-white/90 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em]">UP TO 22% RETAILER MARGIN</p>
                 </div>
-                <Tag className="absolute -right-8 -bottom-8 h-32 w-32 text-white/10 rotate-12" />
+                <Tag className="absolute -right-8 -bottom-8 h-32 w-32 sm:h-48 sm:w-48 lg:h-64 lg:w-64 text-white/10 rotate-12" />
               </div>
             </div>
 
@@ -80,7 +82,7 @@ export default function CatalogPage() {
               <div className="px-6 flex items-center justify-between">
                 <h2 className="text-xl font-black text-slate-900 tracking-tight">Today's Hot Deals</h2>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
                 {INITIAL_PRODUCTS.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
@@ -108,7 +110,7 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-100 border-y border-slate-100">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

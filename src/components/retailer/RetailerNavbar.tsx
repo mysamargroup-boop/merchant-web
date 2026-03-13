@@ -37,7 +37,7 @@ export function RetailerNavbar() {
                 <Menu className="h-6 w-6" />
               </button>
             </SheetTrigger>
-            <SheetContent side="left" className="rounded-r-[2.5rem] border-none shadow-2xl">
+            <SheetContent side="left" className="rounded-r-2xl border-none shadow-2xl">
               <SheetHeader className="pb-8 border-b">
                 <SheetTitle className="flex items-center gap-3">
                   <div className="bg-orange-500 p-2 rounded-2xl text-white shadow-lg shadow-orange-200">
