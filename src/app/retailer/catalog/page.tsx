@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from "react";
@@ -18,7 +19,7 @@ export default function CatalogPage() {
   };
 
   return (
-    <div className="max-w-screen-xl mx-auto overflow-hidden">
+    <div className="max-w-[1440px] mx-auto overflow-hidden">
       <AnimatePresence mode="wait">
         {!selectedCategory ? (
           <motion.div 
@@ -29,19 +30,19 @@ export default function CatalogPage() {
             className="space-y-8"
           >
             {/* Elegant Responsive Banner Section */}
-            <div className="px-4">
-              <div className="w-full min-h-[10rem] sm:min-h-[14rem] lg:min-h-[18rem] rounded-[2rem] sm:rounded-[3rem] bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl shadow-orange-100">
-                <div className="z-10 space-y-3 sm:space-y-6">
+            <div className="px-0 sm:px-4">
+              <div className="w-full min-h-[10rem] sm:min-h-[14rem] lg:min-h-[20rem] rounded-[2rem] sm:rounded-[3rem] bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-8 sm:p-12 lg:p-20 relative overflow-hidden shadow-2xl shadow-orange-100">
+                <div className="z-10 space-y-3 sm:space-y-6 max-w-2xl">
                   <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10">
                     <Sparkles className="h-3 w-3 text-white" />
                     <p className="text-white text-[10px] sm:text-xs font-black uppercase tracking-[0.25em]">AMUL EXCLUSIVE</p>
                   </div>
-                  <h2 className="text-white text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight">
+                  <h2 className="text-white text-3xl sm:text-5xl lg:text-7xl font-black leading-[1.1] tracking-tight">
                     Bulk Freshness,<br/>Unbeatable Prices
                   </h2>
-                  <p className="text-white/90 text-[10px] sm:text-sm font-bold uppercase tracking-[0.3em]">UP TO 22% RETAILER MARGIN</p>
+                  <p className="text-white/90 text-[10px] sm:text-base font-bold uppercase tracking-[0.3em]">UP TO 22% RETAILER MARGIN</p>
                 </div>
-                <Tag className="absolute -right-12 -bottom-12 h-48 w-48 sm:h-72 sm:w-72 lg:h-96 lg:w-96 text-white/10 rotate-12" />
+                <Tag className="absolute -right-12 -bottom-12 h-48 w-48 sm:h-72 sm:w-72 lg:h-[30rem] lg:w-[30rem] text-white/10 rotate-12" />
               </div>
             </div>
 
@@ -51,7 +52,7 @@ export default function CatalogPage() {
                 <h2 className="text-xl font-black text-slate-900 tracking-tight">Explore Categories</h2>
               </div>
               
-              <div className="flex flex-col">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-100 border-y border-slate-100">
                 {INITIAL_CATEGORIES.map((cat, idx) => (
                   <motion.button
                     key={cat.id}
@@ -60,7 +61,7 @@ export default function CatalogPage() {
                     transition={{ delay: idx * 0.05 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleCategoryClick(cat.name)}
-                    className="group relative h-24 bg-white border-b border-slate-100 flex items-center px-6 gap-6 active:bg-slate-50 transition-colors"
+                    className="group relative h-24 bg-white flex items-center px-6 gap-6 active:bg-slate-50 transition-colors border-r border-b border-slate-100 last:border-r-0"
                   >
                     <div className="h-16 w-16 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center text-3xl shadow-sm group-hover:scale-105 transition-transform">
                       {cat.emoji || '📦'}

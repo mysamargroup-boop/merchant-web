@@ -1,3 +1,4 @@
+
 "use client"
 
 import { RetailerNavbar } from "@/components/retailer/RetailerNavbar";
@@ -21,7 +22,7 @@ export default function RetailerLayout({
     <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-body selection:bg-primary/10 overflow-x-hidden">
       <RetailerNavbar />
       
-      <main className="flex-1 max-w-screen-xl mx-auto w-full px-0 sm:px-6 py-6 pb-20 lg:pb-10">
+      <main className="flex-1 max-w-[1440px] mx-auto w-full px-4 sm:px-8 py-6 pb-24 lg:pb-12">
         <AnimatePresence mode="wait">
           <motion.div
             key={pathname}
@@ -37,7 +38,7 @@ export default function RetailerLayout({
 
       {/* Professional B2B Footer */}
       <footer className="bg-white border-t border-slate-100 pt-16 pb-32 lg:pb-16 px-6">
-        <div className="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-12">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-12">
           <div className="space-y-6">
             <div className="flex items-center gap-2">
               <div className="bg-gradient-to-br from-orange-500 to-red-600 p-2 rounded-xl text-white shadow-lg shadow-orange-200">
@@ -90,7 +91,8 @@ export default function RetailerLayout({
             </div>
           </div>
         </div>
-        <div className="max-w-screen-xl mx-auto border-t border-slate-50 mt-16 pt-8 text-center lg:text-left flex flex-col lg:flex-row justify-between gap-4">
+        
+        <div className="max-w-[1440px] mx-auto border-t border-slate-50 mt-16 pt-8 text-center lg:text-left flex flex-col lg:flex-row justify-between gap-4">
           <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest">© 2024 BharatTrade Wholesale Logistics Pvt. Ltd.</p>
           <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end gap-6">
              <Link 
@@ -106,28 +108,28 @@ export default function RetailerLayout({
         </div>
       </footer>
       
-      {/* Floating Nav: Bottom on Mobile, Vertical Centered on Tablet Right */}
+      {/* Floating Nav: Bottom on Mobile, Vertical Centered Narrow Pill on Tablet Right */}
       <div className="fixed z-50 lg:hidden
         bottom-4 left-1/2 -translate-x-1/2 w-[94%] 
-        md:bottom-auto md:top-1/2 md:right-6 md:translate-x-0 md:-translate-y-1/2 md:w-auto
+        md:bottom-auto md:top-1/2 md:right-6 md:translate-x-0 md:-translate-y-1/2 md:w-16
       ">
         <nav className="bg-white/80 backdrop-blur-3xl border border-white/60 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] 
           px-6 py-2.5 flex justify-between items-center relative
-          md:flex-col md:py-8 md:px-3 md:gap-10
+          md:flex-col md:py-8 md:px-0 md:gap-8
         ">
           
           <Link href="/retailer/catalog" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/catalog' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'}`}>
             <Home className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest text-center">Home</span>
+            <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Home</span>
           </Link>
 
           <Link href="/retailer/catalog" className="flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1">
             <LayoutGrid className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest text-center">Menu</span>
+            <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Menu</span>
           </Link>
 
-          {/* Elevated Circular Cart Button - Adjusted for Vertical on Tablet */}
-          <Link href="/retailer/cart" className="relative group flex flex-col items-center md:px-0 px-2 md:-mx-4 -mt-12 md:-mt-0">
+          {/* Elevated Circular Cart Button - Centered Pill on Tablet */}
+          <Link href="/retailer/cart" className="relative group flex flex-col items-center px-2 -mt-12 md:-mt-0 md:px-0">
             <motion.div 
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -147,12 +149,12 @@ export default function RetailerLayout({
 
           <Link href="/retailer/orders" className={`flex flex-col items-center gap-1 transition-all flex-1 ${pathname === '/retailer/orders' ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'}`}>
             <ShoppingBag className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest text-center">Orders</span>
+            <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Orders</span>
           </Link>
 
           <button className="flex flex-col items-center gap-1 text-slate-400 hover:text-orange-400 transition-all flex-1">
             <User className="h-5 w-5" />
-            <span className="text-[8px] font-black uppercase tracking-widest text-center">Profile</span>
+            <span className="text-[8px] font-black uppercase tracking-widest text-center md:hidden">Profile</span>
           </button>
         </nav>
       </div>
