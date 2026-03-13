@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { ShoppingCart, Package, IndianRupee, Tag } from "lucide-react";
+import { ShoppingCart, Package, IndianRupee, Tag, Info } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { motion } from "framer-motion";
 import { toast } from "@/hooks/use-toast";
@@ -36,63 +36,81 @@ export function ProductCard({ product }: ProductCardProps) {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
-      className="bg-white group relative"
+      className="bg-white group relative w-full"
       onClick={handleCardClick}
     >
       {/* Mobile Landscape Layout (1 column) | Desktop Grid Layout */}
-      <div className="flex flex-row sm:flex-col items-stretch p-3 sm:p-4 gap-4 cursor-pointer active:bg-slate-50 transition-colors border-b sm:border-none">
+      <div className="flex flex-row sm:flex-col items-stretch p-4 sm:p-5 gap-5 cursor-pointer active:bg-slate-50 transition-all duration-300 border-b sm:border-none">
         
         {/* Image Container - Strictly Rounded Corner with Shadow */}
-        <div className="relative w-32 sm:w-full aspect-square bg-white shrink-0 overflow-hidden rounded-2xl shadow-sm border border-slate-100 flex items-center justify-center">
+        <div className="relative w-36 sm:w-full aspect-square bg-slate-50/50 shrink-0 overflow-hidden rounded-3xl border border-slate-100 flex items-center justify-center p-3 shadow-sm group-hover:shadow-md transition-shadow">
           <Image 
             src={product.imageUrl} 
             alt={product.name}
             fill
-            className="object-contain p-2 group-hover:scale-105 transition-transform duration-500 rounded-2xl"
+            className="object-contain p-4 group-hover:scale-110 transition-transform duration-500 rounded-3xl"
           />
           {product.wholesalePrice < product.mrp * 0.90 && (
-            <div className="absolute top-2 left-2 bg-primary text-white text-[8px] font-black px-1.5 py-0.5 rounded-md uppercase z-10 shadow-sm">
+            <div className="absolute top-3 left-3 bg-primary text-white text-[8px] font-black px-2 py-0.5 rounded-lg uppercase z-10 shadow-lg tracking-widest border border-white/20">
               SUPER DEAL
             </div>
           )}
         </div>
 
         {/* Content Container */}
-        <div className="flex flex-col flex-1 min-w-0 justify-between py-1">
+        <div className="flex flex-col flex-1 min-w-0 justify-between">
           <div>
-            <div className="flex flex-col gap-0.5 mb-2">
-              <div className="flex items-center gap-1.5 mb-1">
-                <span className="text-[9px] font-black text-primary uppercase tracking-widest bg-orange-50 px-1.5 rounded">{product.category}</span>
+            <div className="flex flex-col gap-1 mb-3">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-[9px] font-black text-primary uppercase tracking-[0.15em] bg-orange-50 px-2 py-0.5 rounded-md border border-orange-100">{product.category}</span>
                 <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">{product.brand}</span>
               </div>
-              <h3 className="text-sm sm:text-base font-black text-slate-800 leading-tight line-clamp-2">
+              <h3 className="text-base sm:text-lg font-black text-slate-900 leading-tight line-clamp-2 tracking-tight">
                 {product.name}
               </h3>
             </div>
             
             {/* Price Row: Sale Price Left | MRP Right (Diagonal Strikethrough) */}
-            <div className="flex items-center gap-3 mb-2">
-              <p className="text-lg sm:text-xl font-black text-primary flex items-center">
-                <IndianRupee className="h-4 w-4" />
+            <div className="flex items-end gap-3 mb-4">
+              <p className="text-xl sm:text-2xl font-black text-primary flex items-center tracking-tighter">
+                <IndianRupee className="h-4 w-4 mr-0.5" />
                 {product.wholesalePrice}
               </p>
-              <p className="text-xs text-slate-400 font-bold diagonal-strike">
-                ₹{product.mrp}
-              </p>
+              <div className="flex flex-col mb-0.5">
+                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest leading-none mb-1">MRP</p>
+                <p className="text-xs text-slate-300 font-bold diagonal-strike leading-none">
+                  ₹{product.mrp}
+                </p>
+              </div>
             </div>
             
-            <div className="flex items-center gap-1.5 text-[10px] font-black text-slate-500">
-              <Package className="h-3 w-3 text-orange-500" />
-              MOQ: <span className="text-slate-900">{product.moq} units</span>
+            <div className="flex items-center gap-2">
+               <div className="flex items-center gap-1.5 text-[10px] font-black text-slate-600 bg-slate-100/50 px-2 py-1 rounded-lg border border-slate-100">
+                  <Package className="h-3.5 w-3.5 text-primary" />
+                  MOQ: <span className="text-slate-900">{product.moq} units</span>
+               </div>
+               {product.margin && (
+                 <div className="flex items-center gap-1.5 text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-100">
+                    {product.margin}
+                 </div>
+               )}
             </div>
           </div>
 
-          <div className="mt-3 flex gap-2">
+          <div className="mt-5 flex gap-2">
             <Button 
               onClick={handleAddToCart}
-              className="flex-1 h-9 rounded-xl text-[10px] font-black bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20 transition-all active:scale-95"
+              className="flex-1 h-11 rounded-2xl text-[11px] font-black bg-primary hover:bg-primary/90 text-white shadow-xl shadow-primary/20 transition-all active:scale-95 uppercase tracking-widest gap-2"
             >
+              <ShoppingCart className="h-4 w-4" />
               Add to Cart
+            </Button>
+            <Button 
+              variant="outline"
+              size="icon"
+              className="h-11 w-11 rounded-2xl border-slate-200 text-slate-400 hover:text-primary transition-all"
+            >
+              <Info className="h-5 w-5" />
             </Button>
           </div>
         </div>
