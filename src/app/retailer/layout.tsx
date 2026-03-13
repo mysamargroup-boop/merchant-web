@@ -2,8 +2,7 @@
 
 import { RetailerNavbar } from "@/components/retailer/RetailerNavbar";
 import { useStore } from "@/lib/store";
-import { Home, LayoutGrid, ShoppingBag, User, ShoppingCart, Mail, Phone, MapPin, Facebook, Instagram, Twitter, ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/navigation";
+import { Home, ShoppingBag, User, ShoppingCart, Heart, Mail, Phone, MapPin, Facebook, Instagram, Twitter, ChevronLeft, ChevronRight } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
@@ -18,15 +17,24 @@ export default function RetailerLayout({
   const cart = useStore((state) => state.cart);
   const cartTotal = cart.reduce((acc, item) => acc + (item.wholesalePrice * item.quantity), 0);
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+  const setProfileOpen = useStore((state) => state.setProfileOpen);
   
   const [isNavExpanded, setIsNavExpanded] = useState(false);
 
   const navItems = [
     { label: 'Home', icon: Home, href: '/retailer/catalog' },
     { label: 'Orders', icon: ShoppingBag, href: '/retailer/orders' },
-    { label: 'Wishlist', icon: ShoppingCart, href: '/retailer/wishlist' },
-    { label: 'Profile', icon: User, href: '#' },
+    { label: 'Wishlist', icon: Heart, href: '/retailer/wishlist' }, // Corrected Wishlist Icon
+    { label: 'Profile', icon: User, href: 'profile' }, // Identifier for profile action
   ];
+
+  const handleNavClick = (item: typeof navItems[0]) => {
+    if (item.href === 'profile') {
+      setProfileOpen(true);
+    } else {
+      router.push(item.href);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-body selection:bg-primary/10 overflow-x-hidden">
@@ -129,7 +137,7 @@ export default function RetailerLayout({
             return (
               <button 
                 key={idx}
-                onClick={() => item.href !== '#' && router.push(item.href)}
+                onClick={() => handleNavClick(item)}
                 className={`flex flex-col items-center gap-1 transition-all flex-1 ${isActive ? 'text-orange-500' : 'text-slate-400 hover:text-orange-400'} ${!isNavExpanded && 'md:hidden'}`}
               >
                 <item.icon className="h-5 w-5" />

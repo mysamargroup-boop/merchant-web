@@ -49,7 +49,7 @@ export default function OrderSuccessPage() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-200/40 overflow-hidden"
+            className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-200/40 overflow-hidden w-full"
           >
             <div className="p-6 sm:p-10 space-y-10">
               <div className="flex items-center justify-between border-b border-slate-50 pb-8">
@@ -103,7 +103,7 @@ export default function OrderSuccessPage() {
                 <Button 
                   variant="outline"
                   className="w-full h-16 rounded-2xl font-black text-base gap-3 border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition-all active:scale-[0.98] group"
-                  onClick={() => window.print()}
+                  onClick={() => typeof window !== 'undefined' && window.print()}
                 >
                   <FileText className="h-6 w-6 text-slate-400 group-hover:text-orange-500" /> Export Digital Receipt (PDF)
                 </Button>

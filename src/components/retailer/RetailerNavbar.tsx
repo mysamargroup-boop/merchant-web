@@ -26,10 +26,12 @@ export function RetailerNavbar() {
   const cartCount = useStore((state) => state.cart.length);
   const searchQuery = useStore((state) => state.searchQuery);
   const setSearchQuery = useStore((state) => state.setSearchQuery);
+  const isProfileOpen = useStore((state) => state.isProfileOpen);
+  const setProfileOpen = useStore((state) => state.setProfileOpen);
+  const isSettingsOpen = useStore((state) => state.isSettingsOpen);
+  const setSettingsOpen = useStore((state) => state.setSettingsOpen);
   
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   const notifications = [
     { id: 1, title: "Order Confirmed", desc: "Order #ORD-1001 has been confirmed by the wholesaler.", time: "2 mins ago" },
@@ -74,10 +76,10 @@ export function RetailerNavbar() {
                   </div>
                   <div className="space-y-1 pt-6 border-t">
                     <p className="px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Account</p>
-                    <button onClick={() => { setIsProfileOpen(true); closeSidebar(); }} className="w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all text-left">
+                    <button onClick={() => { setProfileOpen(true); closeSidebar(); }} className="w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all text-left">
                       <User className="h-5 w-5 text-slate-400" /> My Profile
                     </button>
-                    <button onClick={() => { setIsSettingsOpen(true); closeSidebar(); }} className="w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all text-left">
+                    <button onClick={() => { setSettingsOpen(true); closeSidebar(); }} className="w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all text-left">
                       <Settings className="h-5 w-5 text-slate-400" /> Settings
                     </button>
                     <Link href="/" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-red-50 text-red-500 font-bold transition-all group">
@@ -167,10 +169,10 @@ export function RetailerNavbar() {
           </Link>
 
           <div className="hidden lg:flex items-center gap-2 border-l pl-2 ml-2">
-            <Button variant="ghost" size="icon" className="rounded-2xl" onClick={() => setIsProfileOpen(true)}>
+            <Button variant="ghost" size="icon" className="rounded-2xl" onClick={() => setProfileOpen(true)}>
               <User className="h-5 w-5 text-slate-400" />
             </Button>
-            <Button variant="ghost" size="icon" className="rounded-2xl" onClick={() => setIsSettingsOpen(true)}>
+            <Button variant="ghost" size="icon" className="rounded-2xl" onClick={() => setSettingsOpen(true)}>
               <Settings className="h-5 w-5 text-slate-400" />
             </Button>
           </div>
@@ -192,7 +194,7 @@ export function RetailerNavbar() {
         </div>
       </div>
 
-      <Sheet open={isProfileOpen} onOpenChange={setIsProfileOpen}>
+      <Sheet open={isProfileOpen} onOpenChange={setProfileOpen}>
         <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden">
           <div className="h-full flex flex-col bg-white">
             <div className="bg-gradient-to-br from-orange-500 to-red-600 p-8 pb-16 relative">
@@ -258,7 +260,7 @@ export function RetailerNavbar() {
         </SheetContent>
       </Sheet>
 
-      <Sheet open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+      <Sheet open={isSettingsOpen} onOpenChange={setSettingsOpen}>
         <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden">
           <div className="h-full flex flex-col bg-slate-50">
             <SheetHeader className="p-8 bg-white border-b">

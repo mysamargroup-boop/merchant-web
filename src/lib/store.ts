@@ -11,6 +11,8 @@ interface AppState {
   wishlist: Product[];
   hasAccess: boolean;
   searchQuery: string;
+  isProfileOpen: boolean;
+  isSettingsOpen: boolean;
   addToCart: (product: Product, quantity: number) => void;
   removeFromCart: (productId: string) => void;
   clearCart: () => void;
@@ -18,6 +20,8 @@ interface AppState {
   isInWishlist: (productId: string) => boolean;
   grantAccess: (token: string) => boolean;
   setSearchQuery: (query: string) => void;
+  setProfileOpen: (open: boolean) => void;
+  setSettingsOpen: (open: boolean) => void;
 }
 
 export const useStore = create<AppState>()(
@@ -27,6 +31,8 @@ export const useStore = create<AppState>()(
       wishlist: [],
       hasAccess: false,
       searchQuery: '',
+      isProfileOpen: false,
+      isSettingsOpen: false,
       addToCart: (product, quantity) =>
         set((state) => {
           const existing = state.cart.find((item) => item.id === product.id);
@@ -61,6 +67,8 @@ export const useStore = create<AppState>()(
         return false;
       },
       setSearchQuery: (query) => set({ searchQuery: query }),
+      setProfileOpen: (open) => set({ isProfileOpen: open }),
+      setSettingsOpen: (open) => set({ isSettingsOpen: open }),
     }),
     {
       name: 'app-storage',

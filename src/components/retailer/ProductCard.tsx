@@ -95,16 +95,16 @@ export function ProductCard({ product }: ProductCardProps) {
             )}
           </div>
           
-          <div className="mt-auto pt-3 flex items-center justify-between gap-2">
-             <div className="hidden sm:flex items-center gap-1 text-[8px] font-black text-slate-500 uppercase tracking-tighter">
+          <div className="mt-auto pt-3 flex items-center justify-between gap-2 overflow-hidden">
+             <div className="hidden sm:flex items-center gap-1 text-[8px] font-black text-slate-500 uppercase tracking-tighter shrink-0">
                 MOQ: {product.moq}
              </div>
              <Button 
               onClick={handleAddToCart}
-              className="flex-1 h-9 sm:h-10 rounded-lg text-[9px] sm:text-xs font-black bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 text-white shadow-lg transition-all active:scale-95 uppercase tracking-widest gap-1.5"
+              className="flex-1 h-9 sm:h-10 rounded-lg text-[9px] sm:text-xs font-black bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 text-white shadow-lg transition-all active:scale-95 uppercase tracking-widest gap-1.5 truncate"
             >
-              <ShoppingCart className="h-3.5 w-3.5" />
-              Add to Cart
+              <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Add to Cart</span>
             </Button>
           </div>
         </div>
