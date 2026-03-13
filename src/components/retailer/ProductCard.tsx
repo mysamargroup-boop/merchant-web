@@ -76,7 +76,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Info Container */}
-        <div className="flex flex-col flex-1 min-w-0 justify-between">
+        <div className="flex flex-col flex-1 min-w-0">
           <div className="space-y-1 sm:space-y-1.5">
             <div className="flex items-center gap-1.5">
               <span className="text-[7px] sm:text-[9px] font-black text-orange-600 uppercase tracking-widest bg-orange-50 px-1 py-0.5 rounded border border-orange-100">
@@ -87,48 +87,46 @@ export function ProductCard({ product }: ProductCardProps) {
               </span>
             </div>
             
-            <h3 className="text-xs sm:text-base font-semibold text-slate-900 leading-tight line-clamp-2 tracking-tight sm:min-h-[3rem]">
+            <h3 className="text-xs sm:text-base font-semibold text-slate-900 leading-tight line-clamp-2 tracking-tight sm:min-h-[2.5rem]">
               {product.name}
             </h3>
           </div>
 
-          {/* Pricing and Action - Anchored to bottom */}
-          <div className="mt-2 sm:mt-4 space-y-2 sm:space-y-3">
-            <div className="flex items-end justify-between gap-2">
-              <div className="flex flex-col">
-                <p className="text-base sm:text-2xl font-black text-orange-600 flex items-center tracking-tighter leading-none">
-                  <IndianRupee className="h-3 sm:h-4 w-3 sm:w-4 mr-0.5" />
-                  {product.wholesalePrice.toLocaleString()}
-                </p>
-                <div className="flex items-center gap-1 mt-0.5">
-                  <span className="text-[6px] sm:text-[8px] text-slate-400 font-bold uppercase tracking-wider">MRP</span>
-                  <span className="text-[8px] sm:text-xs text-slate-300 font-bold diagonal-strike leading-none">
-                    ₹{product.mrp.toLocaleString()}
-                  </span>
-                </div>
+          {/* Pricing Section - Brought closer to title */}
+          <div className="mt-1 sm:mt-2">
+            <div className="flex items-center gap-2">
+              <p className="text-base sm:text-2xl font-black text-orange-600 flex items-center tracking-tighter leading-none">
+                <IndianRupee className="h-3 sm:h-4 w-3 sm:w-4 mr-0.5" />
+                {product.wholesalePrice.toLocaleString()}
+              </p>
+              <div className="flex items-center gap-1">
+                <span className="text-[6px] sm:text-[8px] text-slate-400 font-bold uppercase tracking-wider">MRP</span>
+                <span className="text-[8px] sm:text-xs text-slate-300 font-bold diagonal-strike leading-none">
+                  ₹{product.mrp.toLocaleString()}
+                </span>
               </div>
-              
-              {product.margin && (
-                <div className="text-[7px] sm:text-[9px] font-black text-emerald-600 uppercase tracking-tighter mb-0.5">
-                  {product.margin}
-                </div>
-              )}
             </div>
-            
-            <div className="flex items-center justify-between gap-2">
-               <div className="flex items-center gap-1 text-[7px] sm:text-[9px] font-black text-slate-600 bg-slate-100/50 px-1.5 py-0.5 rounded-lg border border-slate-100 whitespace-nowrap">
-                  <Package className="h-2.5 w-2.5 text-orange-500" />
-                  MOQ: {product.moq}
-               </div>
-               
-               <Button 
-                onClick={handleAddToCart}
-                className="flex-1 h-8 sm:h-11 rounded-lg sm:rounded-2xl text-[8px] sm:text-[10px] font-black bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 text-white shadow-lg shadow-orange-100 transition-all active:scale-95 uppercase tracking-widest gap-1.5 border-none px-2"
-              >
-                <ShoppingCart className="h-3 w-3 sm:h-4 sm:w-4" />
-                Add
-              </Button>
-            </div>
+            {product.margin && (
+              <p className="text-[7px] sm:text-[9px] font-black text-emerald-600 uppercase tracking-tighter mt-0.5">
+                {product.margin}
+              </p>
+            )}
+          </div>
+          
+          {/* Action Section - Compact and pushed higher */}
+          <div className="mt-auto pt-2 sm:pt-4 flex items-center justify-between gap-2">
+             <div className="flex items-center gap-1 text-[7px] sm:text-[9px] font-black text-slate-600 bg-slate-100/50 px-1.5 py-0.5 rounded-lg border border-slate-100 whitespace-nowrap">
+                <Package className="h-2.5 w-2.5 text-orange-500" />
+                MOQ: {product.moq}
+             </div>
+             
+             <Button 
+              onClick={handleAddToCart}
+              className="flex-1 h-8 sm:h-11 rounded-lg sm:rounded-2xl text-[8px] sm:text-[10px] font-black bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 text-white shadow-lg shadow-orange-100 transition-all active:scale-95 uppercase tracking-widest gap-1.5 border-none px-2"
+            >
+              <ShoppingCart className="h-3 w-3 sm:h-4 sm:w-4" />
+              Add
+            </Button>
           </div>
         </div>
       </div>
