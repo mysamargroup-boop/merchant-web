@@ -37,46 +37,48 @@ export function RetailerNavbar() {
                 <Menu className="h-6 w-6" />
               </button>
             </SheetTrigger>
-            <SheetContent side="left" className="rounded-r-2xl border-none shadow-2xl">
-              <SheetHeader className="pb-8 border-b">
-                <SheetTitle className="flex items-center gap-3">
-                  <div className="bg-orange-500 p-2 rounded-2xl text-white shadow-lg shadow-orange-200">
-                    <Store className="h-5 w-5" />
+            <SheetContent side="left" className="rounded-r-2xl border-none shadow-2xl p-0 overflow-hidden">
+              <div className="flex flex-col h-full bg-white">
+                <SheetHeader className="p-8 border-b bg-slate-50/50">
+                  <SheetTitle className="flex items-center gap-3">
+                    <div className="bg-gradient-to-br from-orange-500 to-red-600 p-2.5 rounded-2xl text-white shadow-xl shadow-orange-200">
+                      <Store className="h-5 w-5" />
+                    </div>
+                    <span className="text-xl font-black text-slate-900 tracking-tight">Wholesale<span className="text-orange-500">Mart</span></span>
+                  </SheetTitle>
+                </SheetHeader>
+                <div className="flex-1 py-8 px-4 space-y-8 overflow-y-auto">
+                  <div className="space-y-1">
+                    <p className="px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Main Menu</p>
+                    <Link href="/retailer/catalog" className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all group">
+                      <LayoutGrid className="h-5 w-5 text-orange-500 group-hover:scale-110 transition-transform" /> Catalog
+                    </Link>
+                    <Link href="/retailer/orders" className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all group">
+                      <Package className="h-5 w-5 text-orange-500 group-hover:scale-110 transition-transform" /> My Orders
+                    </Link>
+                    <Link href="/retailer/wishlist" className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all group">
+                      <Heart className="h-5 w-5 text-orange-500 group-hover:scale-110 transition-transform" /> Wishlist
+                    </Link>
                   </div>
-                  <span className="text-xl font-black text-slate-900">Wholesale<span className="text-orange-500">Mart</span></span>
-                </SheetTitle>
-              </SheetHeader>
-              <div className="py-8 space-y-6">
-                <div className="space-y-1">
-                  <p className="px-3 text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Main Menu</p>
-                  <Link href="/retailer/catalog" className="flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all">
-                    <LayoutGrid className="h-5 w-5 text-orange-500" /> Catalog
-                  </Link>
-                  <Link href="/retailer/orders" className="flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all">
-                    <Package className="h-5 w-5 text-orange-500" /> My Orders
-                  </Link>
-                  <Link href="/retailer/wishlist" className="flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all">
-                    <Heart className="h-5 w-5 text-orange-500" /> Wishlist
-                  </Link>
-                </div>
-                <div className="space-y-1 pt-4 border-t">
-                  <p className="px-3 text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Account</p>
-                  <button className="w-full flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all">
-                    <User className="h-5 w-5 text-slate-400" /> My Profile
-                  </button>
-                  <button className="w-full flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all">
-                    <Settings className="h-5 w-5 text-slate-400" /> Settings
-                  </button>
-                  <Link href="/" className="flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-red-50 text-red-500 font-bold transition-all">
-                    <LogOut className="h-5 w-5" /> Logout
-                  </Link>
+                  <div className="space-y-1 pt-6 border-t">
+                    <p className="px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Account</p>
+                    <button className="w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all text-left">
+                      <User className="h-5 w-5 text-slate-400" /> My Profile
+                    </button>
+                    <button className="w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all text-left">
+                      <Settings className="h-5 w-5 text-slate-400" /> Settings
+                    </button>
+                    <Link href="/" className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-red-50 text-red-500 font-bold transition-all group">
+                      <LogOut className="h-5 w-5 group-hover:translate-x-1 transition-transform" /> Logout
+                    </Link>
+                  </div>
                 </div>
               </div>
             </SheetContent>
           </Sheet>
           
           <Link href="/retailer/catalog" className="flex items-center gap-2">
-            <div className="bg-orange-500 p-2 rounded-2xl text-white shadow-lg shadow-orange-200">
+            <div className="bg-gradient-to-br from-orange-500 to-red-600 p-2 rounded-2xl text-white shadow-lg shadow-orange-200">
               <Store className="h-5 w-5" />
             </div>
             <h1 className="text-xl font-black tracking-tight text-slate-900 hidden sm:block">Wholesale<span className="text-orange-500">Mart</span></h1>
@@ -116,7 +118,7 @@ export function RetailerNavbar() {
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-80 p-0 rounded-3xl border-none shadow-2xl overflow-hidden mt-2" align="end">
-              <div className="bg-orange-500 p-4">
+              <div className="bg-gradient-to-r from-orange-500 to-red-600 p-4">
                 <h3 className="text-white font-black text-sm">Notifications</h3>
                 <p className="text-white/70 text-[10px] font-bold uppercase tracking-widest mt-1">3 New Updates Today</p>
               </div>

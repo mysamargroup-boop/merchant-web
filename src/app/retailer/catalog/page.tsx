@@ -18,7 +18,7 @@ export default function CatalogPage() {
   };
 
   return (
-    <div className="max-w-screen-xl mx-auto">
+    <div className="max-w-screen-xl mx-auto overflow-hidden">
       <AnimatePresence mode="wait">
         {!selectedCategory ? (
           <motion.div 
@@ -29,19 +29,19 @@ export default function CatalogPage() {
             className="space-y-8"
           >
             {/* Elegant Responsive Banner Section */}
-            <div className="px-0 sm:px-4">
-              <div className="w-full min-h-[9rem] sm:min-h-[12rem] lg:min-h-[14rem] rounded-none sm:rounded-3xl bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-6 sm:p-10 relative overflow-hidden shadow-2xl shadow-orange-100">
-                <div className="z-10 space-y-2 sm:space-y-4">
-                  <div className="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full">
+            <div className="px-4">
+              <div className="w-full min-h-[10rem] sm:min-h-[14rem] lg:min-h-[18rem] rounded-[2rem] sm:rounded-[3rem] bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl shadow-orange-100">
+                <div className="z-10 space-y-3 sm:space-y-6">
+                  <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10">
                     <Sparkles className="h-3 w-3 text-white" />
-                    <p className="text-white text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em]">AMUL EXCLUSIVE</p>
+                    <p className="text-white text-[10px] sm:text-xs font-black uppercase tracking-[0.25em]">AMUL EXCLUSIVE</p>
                   </div>
-                  <h2 className="text-white text-2xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+                  <h2 className="text-white text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight">
                     Bulk Freshness,<br/>Unbeatable Prices
                   </h2>
-                  <p className="text-white/90 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em]">UP TO 22% RETAILER MARGIN</p>
+                  <p className="text-white/90 text-[10px] sm:text-sm font-bold uppercase tracking-[0.3em]">UP TO 22% RETAILER MARGIN</p>
                 </div>
-                <Tag className="absolute -right-8 -bottom-8 h-32 w-32 sm:h-48 sm:w-48 lg:h-64 lg:w-64 text-white/10 rotate-12" />
+                <Tag className="absolute -right-12 -bottom-12 h-48 w-48 sm:h-72 sm:w-72 lg:h-96 lg:w-96 text-white/10 rotate-12" />
               </div>
             </div>
 
@@ -62,7 +62,7 @@ export default function CatalogPage() {
                     onClick={() => handleCategoryClick(cat.name)}
                     className="group relative h-24 bg-white border-b border-slate-100 flex items-center px-6 gap-6 active:bg-slate-50 transition-colors"
                   >
-                    <div className="h-16 w-16 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center text-3xl shadow-sm">
+                    <div className="h-16 w-16 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center text-3xl shadow-sm group-hover:scale-105 transition-transform">
                       {cat.emoji || '📦'}
                     </div>
                     <div className="flex-1 text-left">
