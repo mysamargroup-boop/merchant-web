@@ -4,12 +4,14 @@ import { useState } from "react";
 import { INITIAL_PRODUCTS, INITIAL_CATEGORIES } from "@/lib/data-mock";
 import { ProductCard } from "@/components/retailer/ProductCard";
 import { motion, AnimatePresence } from "framer-motion";
-import { Tag, ChevronLeft, ArrowRight, Sparkles, SearchX } from "lucide-react";
+import { Tag, ChevronLeft, ArrowRight, Sparkles, SearchX, Zap, Clock, TrendingUp } from "lucide-react";
 import { useStore } from "@/lib/store";
+import Image from "next/image";
 
 export default function CatalogPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const searchQuery = useStore((state) => state.searchQuery);
+  const addToCart = useStore((state) => state.addToCart);
 
   const filteredProducts = INITIAL_PRODUCTS.filter(product => {
     const matchesCategory = selectedCategory 
@@ -38,27 +40,62 @@ export default function CatalogPage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="space-y-8"
+            className="space-y-10"
           >
+            {/* Hero Section */}
             <div className="px-0">
-              <div className="w-full min-h-[12rem] sm:min-h-[16rem] lg:min-h-[22rem] rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-8 sm:p-12 lg:p-20 relative overflow-hidden shadow-2xl shadow-orange-100/50">
+              <div className="w-full min-h-[12rem] sm:min-h-[16rem] lg:min-h-[22rem] rounded-[2.5rem] bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 flex items-center p-8 sm:p-12 lg:p-20 relative overflow-hidden shadow-2xl shadow-orange-100/50">
                 <div className="z-10 space-y-4 sm:space-y-6 max-w-2xl">
                   <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10">
                     <Sparkles className="h-3 w-3 text-white" />
-                    <p className="text-white text-[10px] sm:text-xs font-black uppercase tracking-[0.25em]">AMUL EXCLUSIVE</p>
+                    <p className="text-white text-[10px] sm:text-xs font-black uppercase tracking-[0.25em]">MERCHANT SPECIAL</p>
                   </div>
                   <h2 className="text-white text-3xl sm:text-5xl lg:text-7xl font-black leading-[1.1] tracking-tight">
-                    Bulk Freshness,<br/>Unbeatable Prices
+                    Restock Faster,<br/>Earn Better
                   </h2>
-                  <p className="text-white/90 text-[10px] sm:text-base font-bold uppercase tracking-[0.3em]">UP TO 22% RETAILER MARGIN</p>
+                  <p className="text-white/90 text-[10px] sm:text-base font-bold uppercase tracking-[0.3em]">DIRECT-FROM-PLANT LOGISTICS</p>
                 </div>
                 <Tag className="absolute -right-12 -bottom-12 h-48 w-48 sm:h-72 sm:w-72 lg:h-[30rem] lg:w-[30rem] text-white/10 rotate-12" />
               </div>
             </div>
 
+            {/* QUICK REORDER / RECENTLY ORDERED - Idea Implementation */}
             <div className="space-y-6">
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Explore Categories</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+              <div className="flex items-center justify-between px-2">
+                <div className="flex items-center gap-2">
+                  <Clock className="h-5 w-5 text-orange-500" />
+                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Quick Restock</h2>
+                </div>
+                <button className="text-[10px] font-black text-orange-600 uppercase tracking-widest hover:underline">Full History</button>
+              </div>
+              <div className="flex gap-4 overflow-x-auto no-scrollbar pb-4 px-2">
+                {INITIAL_PRODUCTS.slice(0, 3).map((product) => (
+                  <div key={product.id} className="min-w-[280px] bg-white p-4 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4 hover:border-orange-200 transition-all group">
+                    <div className="size-16 relative bg-slate-50 rounded-2xl border border-slate-100 p-2 overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+                      <Image src={product.imageUrl} alt={product.name} fill className="object-contain" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-black text-slate-900 line-clamp-1 leading-tight">{product.name}</p>
+                      <p className="text-[10px] font-bold text-slate-400 mt-1">₹{product.wholesalePrice} / unit</p>
+                      <button 
+                        onClick={() => {
+                          addToCart(product, product.moq);
+                          alert(`${product.name} Added!`);
+                        }}
+                        className="mt-2 text-[9px] font-black text-orange-600 uppercase tracking-widest flex items-center gap-1 hover:text-orange-700"
+                      >
+                        <Zap className="h-2.5 w-2.5 fill-current" /> Fast Add
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CATEGORIES */}
+            <div className="space-y-6">
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight px-2">Essential Categories</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 px-2">
                 {INITIAL_CATEGORIES.map((cat, idx) => (
                   <motion.button
                     key={cat.id}
@@ -84,9 +121,13 @@ export default function CatalogPage() {
               </div>
             </div>
 
+            {/* HOT DEALS / MAIN GRID */}
             <div className="space-y-6">
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Today's Hot Deals</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+              <div className="flex items-center gap-2 px-2">
+                <TrendingUp className="h-5 w-5 text-emerald-500" />
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Today's Hot Deals</h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 px-2">
                 {INITIAL_PRODUCTS.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}

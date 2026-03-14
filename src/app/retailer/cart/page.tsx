@@ -1,7 +1,7 @@
 "use client"
 
 import { useStore } from "@/lib/store";
-import { Trash2, ShoppingBag, FileText, ChevronLeft, CreditCard, ShieldCheck } from "lucide-react";
+import { Trash2, ShoppingBag, FileText, ChevronLeft, CreditCard, ShieldCheck, Zap, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -25,6 +25,8 @@ export default function CartPage() {
   const { cart, removeFromCart } = useStore();
   
   const subtotal = cart.reduce((acc, item) => acc + (item.wholesalePrice * item.quantity), 0);
+  const totalMrp = cart.reduce((acc, item) => acc + (item.mrp * item.quantity), 0);
+  const savings = totalMrp - subtotal;
   const gst = subtotal * 0.18;
   const total = subtotal + gst;
 
@@ -32,7 +34,7 @@ export default function CartPage() {
     if (cart.length === 0) return;
 
     const orderDetails = cart.map(item => `- ${item.name} (${item.quantity} units) @ ₹${item.wholesalePrice}`).join('\n');
-    const message = `Hello Wholesale Mart!\n\nI want to place a new order:\n\n${orderDetails}\n\nSubtotal: ₹${subtotal.toLocaleString()}\nGST (18%): ₹${gst.toLocaleString()}\nTotal Amount: ₹${total.toLocaleString()}\n\n_Please provide a GST invoice for this order._\n\nPlease confirm my order.`;
+    const message = `Hello Wholesale Mart!\n\nI want to place a new order:\n\n${orderDetails}\n\nSubtotal: ₹${subtotal.toLocaleString()}\nGST (18%): ₹${gst.toLocaleString()}\nTotal Amount: ₹${total.toLocaleString()}\n\n_I am saving ₹${savings.toLocaleString()} on this wholesale purchase!_\n\nPlease confirm my order.`;
     const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
     
     toast({
@@ -91,6 +93,22 @@ export default function CartPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Cart Items List */}
         <div className="lg:col-span-7 space-y-4">
+          {/* Wholesale Savings Banner - Idea Implementation */}
+          <div className="bg-emerald-50 border border-emerald-100 p-5 rounded-[2rem] flex items-center justify-between mb-6 shadow-sm">
+            <div className="flex items-center gap-4">
+              <div className="bg-emerald-500 p-2.5 rounded-2xl text-white">
+                <TrendingUp className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-[10px] font-black uppercase text-emerald-600 tracking-widest">Wholesale Benefit</p>
+                <p className="text-sm font-bold text-emerald-900">You are saving ₹{savings.toLocaleString()} on this order!</p>
+              </div>
+            </div>
+            <div className="hidden sm:block">
+               <span className="text-[10px] font-black bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full uppercase tracking-tighter">B2B Verified</span>
+            </div>
+          </div>
+
           <AnimatePresence>
             {cart.map((item) => (
               <motion.div 
@@ -108,6 +126,7 @@ export default function CartPage() {
                     <h3 className="text-base font-semibold text-slate-900 leading-tight line-clamp-1 tracking-tight">{item.name}</h3>
                     <div className="flex items-center gap-2">
                       <span className="text-[9px] text-slate-400 font-black uppercase tracking-widest bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">{item.packSize}</span>
+                      <span className="text-[9px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-md">Save ₹{item.mrp - item.wholesalePrice} / unit</span>
                     </div>
                   </div>
                   <div className="flex items-center justify-between">
@@ -137,7 +156,11 @@ export default function CartPage() {
             
             <div className="space-y-5">
               <div className="flex justify-between text-sm">
-                <span className="text-slate-500 font-semibold tracking-tight">Merchandise Subtotal</span>
+                <span className="text-slate-500 font-semibold tracking-tight">Catalog MRP Total</span>
+                <span className="font-bold text-slate-400 line-through">₹{totalMrp.toLocaleString()}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-slate-500 font-semibold tracking-tight">Wholesale Subtotal</span>
                 <span className="font-bold text-slate-900">₹{subtotal.toLocaleString()}</span>
               </div>
               <div className="flex justify-between text-sm">
@@ -161,8 +184,12 @@ export default function CartPage() {
             </div>
             
             <div className="bg-orange-50/50 p-5 rounded-[2rem] flex items-center gap-4 border border-orange-100">
-               <ShieldCheck className="h-6 w-6 text-orange-500 shrink-0" />
-               <p className="text-[10px] font-bold text-orange-800 leading-relaxed italic">Retailer Notice: Final invoice and payment gateway link will be shared via WhatsApp after manual verification.</p>
+               <div className="bg-white p-2 rounded-xl shadow-sm">
+                 <Zap className="h-5 w-5 text-orange-500" />
+               </div>
+               <div>
+                 <p className="text-[10px] font-bold text-orange-800 leading-relaxed italic">Pro Tip: Orders above ₹10,000 earn double merchant points!</p>
+               </div>
             </div>
 
             <div className="flex flex-col gap-4">

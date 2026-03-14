@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { ShoppingCart, Package, IndianRupee, Heart } from "lucide-react";
+import { ShoppingCart, Package, IndianRupee, Heart, Zap } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { motion } from "framer-motion";
 import { toast } from "@/hooks/use-toast";
@@ -24,7 +24,7 @@ export function ProductCard({ product }: ProductCardProps) {
     addToCart(product, product.moq);
     toast({
       title: "Added to Cart",
-      description: `${product.moq} units added.`,
+      description: `${product.moq} units of ${product.name} added.`,
     });
   };
 
@@ -36,6 +36,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const handleCardClick = () => {
     router.push(`/retailer/product/${product.id}`);
   };
+
+  const savings = product.mrp - product.wholesalePrice;
 
   return (
     <motion.div
@@ -60,6 +62,12 @@ export function ProductCard({ product }: ProductCardProps) {
           >
             <Heart className={`h-3 w-3 sm:h-4 sm:w-4 ${isInWishlist ? 'fill-current' : ''}`} />
           </button>
+          
+          {/* Best Price Hint */}
+          <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 bg-slate-900/80 backdrop-blur-sm text-white px-1.5 py-0.5 rounded text-[7px] sm:text-[8px] font-black uppercase tracking-widest flex items-center gap-1">
+            <Zap className="h-2 w-2 text-yellow-400 fill-current" />
+            As low as ₹{product.pricingTiers?.[product.pricingTiers.length - 1]?.price || product.wholesalePrice}
+          </div>
         </div>
 
         <div className="flex flex-col flex-1 min-w-0">
@@ -78,7 +86,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </h3>
           </div>
 
-          <div className="mt-1 flex items-center gap-2">
+          <div className="mt-1 flex items-center flex-wrap gap-x-2 gap-y-1">
             <div className="flex items-center gap-1">
               <p className="text-base sm:text-lg font-black text-orange-600 flex items-center tracking-tighter">
                 <IndianRupee className="h-3 w-3 mr-0.5" />
@@ -88,9 +96,9 @@ export function ProductCard({ product }: ProductCardProps) {
                 ₹{product.mrp.toLocaleString()}
               </span>
             </div>
-            {product.margin && (
-              <span className="text-[7px] sm:text-[9px] font-black text-emerald-600 uppercase bg-emerald-50 px-1.5 py-0.5 rounded">
-                {product.margin}
+            {savings > 0 && (
+              <span className="text-[7px] sm:text-[9px] font-black text-emerald-600 uppercase bg-emerald-50 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                Save ₹{savings}
               </span>
             )}
           </div>
@@ -101,7 +109,7 @@ export function ProductCard({ product }: ProductCardProps) {
              </div>
              <Button 
               onClick={handleAddToCart}
-              className="flex-1 h-9 sm:h-10 rounded-lg text-[9px] sm:text-xs font-black bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 text-white shadow-lg transition-all active:scale-95 uppercase tracking-widest gap-1.5 truncate"
+              className="flex-1 h-9 sm:h-10 rounded-lg text-[9px] sm:text-xs font-black bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-90 text-white shadow-lg transition-all active:scale-95 uppercase tracking-widest gap-1.5 truncate border-none"
             >
               <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">Add to Cart</span>
