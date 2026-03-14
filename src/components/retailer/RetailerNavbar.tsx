@@ -2,12 +2,13 @@
 "use client"
 
 import Link from "next/link";
-import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu, User, Settings, LogOut, Package, LayoutGrid, MapPin, Phone, Mail, ShieldCheck, Moon, Zap, Trash2, X, TrendingUp } from "lucide-react";
+import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu, User, Settings, LogOut, Package, LayoutGrid, MapPin, Phone, Mail, ShieldCheck, Moon, Zap, Trash2, X, TrendingUp, ChevronRight, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { INITIAL_ORDERS } from "@/lib/data-mock";
 import {
   Sheet,
   SheetContent,
@@ -51,6 +52,8 @@ export function RetailerNavbar() {
   const setSettingsOpen = useStore((state) => state.setSettingsOpen);
   const isCartOpen = useStore((state) => state.isCartOpen);
   const setCartOpen = useStore((state) => state.setCartOpen);
+  const isDarkMode = useStore((state) => state.isDarkMode);
+  const setDarkMode = useStore((state) => state.setDarkMode);
   const removeFromCart = useStore((state) => state.removeFromCart);
   
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -108,47 +111,47 @@ export function RetailerNavbar() {
   const closeSidebar = () => setIsSidebarOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100 transition-all">
+    <header className="sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 transition-all">
       <div className="flex items-center px-4 py-4 justify-between gap-4 max-w-[1440px] mx-auto">
         <div className="flex items-center gap-4">
           <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
             <SheetTrigger asChild>
-              <button className="p-2 hover:bg-orange-500 hover:text-white rounded-2xl lg:hidden text-slate-600 transition-all group">
+              <button className="p-2 hover:bg-orange-500 hover:text-white rounded-2xl lg:hidden text-slate-600 dark:text-slate-400 transition-all group">
                 <Menu className="h-6 w-6" />
               </button>
             </SheetTrigger>
-            <SheetContent side="left" className="rounded-r-[2.5rem] border-none shadow-2xl p-0 overflow-hidden">
-              <div className="flex flex-col h-full bg-white">
-                <SheetHeader className="p-8 border-b bg-slate-50/50">
+            <SheetContent side="left" className="rounded-r-[2.5rem] border-none shadow-2xl p-0 overflow-hidden dark:bg-slate-900">
+              <div className="flex flex-col h-full bg-white dark:bg-slate-900">
+                <SheetHeader className="p-8 border-b bg-slate-50/50 dark:bg-slate-800/50">
                   <SheetTitle className="flex items-center gap-3">
                     <div className="bg-gradient-to-br from-orange-500 to-red-600 p-2.5 rounded-2xl text-white shadow-xl shadow-orange-200">
                       <Store className="h-5 w-5" />
                     </div>
-                    <span className="text-xl font-black text-slate-900 tracking-tight">Wholesale<span className="text-orange-500">Mart</span></span>
+                    <span className="text-xl font-black text-slate-900 dark:text-white tracking-tight">Wholesale<span className="text-orange-500">Mart</span></span>
                   </SheetTitle>
                 </SheetHeader>
                 <ScrollArea className="flex-1 py-8 px-4 space-y-8 no-scrollbar">
                   <div className="space-y-1">
-                    <p className="px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Main Menu</p>
-                    <Link href="/retailer/catalog" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all group">
+                    <p className="px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">Main Menu</p>
+                    <Link href="/retailer/catalog" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 dark:hover:bg-orange-500/10 text-slate-700 dark:text-slate-300 font-bold transition-all group">
                       <LayoutGrid className="h-5 w-5 text-orange-500 group-hover:scale-110 transition-transform" /> Catalog
                     </Link>
-                    <Link href="/retailer/orders" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all group">
+                    <Link href="/retailer/orders" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 dark:hover:bg-orange-500/10 text-slate-700 dark:text-slate-300 font-bold transition-all group">
                       <Package className="h-5 w-5 text-orange-500 group-hover:scale-110 transition-transform" /> My Orders
                     </Link>
-                    <Link href="/retailer/wishlist" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all group">
+                    <Link href="/retailer/wishlist" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 dark:hover:bg-orange-500/10 text-slate-700 dark:text-slate-300 font-bold transition-all group">
                       <Heart className="h-5 w-5 text-orange-500 group-hover:scale-110 transition-transform" /> Wishlist
                     </Link>
                   </div>
-                  <div className="space-y-1 pt-6 border-t">
-                    <p className="px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Account</p>
-                    <button onClick={() => { setProfileOpen(true); closeSidebar(); }} className="w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all text-left">
-                      <User className="h-5 w-5 text-slate-400" /> My Profile
+                  <div className="space-y-1 pt-6 border-t dark:border-slate-800">
+                    <p className="px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">Account</p>
+                    <button onClick={() => { setProfileOpen(true); closeSidebar(); }} className="w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 dark:hover:bg-orange-500/10 text-slate-700 dark:text-slate-300 font-bold transition-all text-left">
+                      <User className="h-5 w-5 text-slate-400 dark:text-slate-500" /> My Profile
                     </button>
-                    <button onClick={() => { setSettingsOpen(true); closeSidebar(); }} className="w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all text-left">
-                      <Settings className="h-5 w-5 text-slate-400" /> Settings
+                    <button onClick={() => { setSettingsOpen(true); closeSidebar(); }} className="w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 dark:hover:bg-orange-500/10 text-slate-700 dark:text-slate-300 font-bold transition-all text-left">
+                      <Settings className="h-5 w-5 text-slate-400 dark:text-slate-500" /> Settings
                     </button>
-                    <Link href="/" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-red-50 text-red-500 font-bold transition-all group">
+                    <Link href="/" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-red-50 dark:hover:bg-red-500/10 text-red-500 font-bold transition-all group">
                       <LogOut className="h-5 w-5 group-hover:translate-x-1 transition-transform" /> Logout
                     </Link>
                   </div>
@@ -161,21 +164,21 @@ export function RetailerNavbar() {
             <div className="bg-gradient-to-br from-orange-500 to-red-600 p-2 rounded-2xl text-white shadow-lg shadow-orange-200 group-hover:scale-105 transition-transform">
               <Store className="h-5 w-5" />
             </div>
-            <h1 className="text-xl font-black tracking-tight text-slate-900 hidden sm:block">Wholesale<span className="text-orange-500">Mart</span></h1>
+            <h1 className="text-xl font-black tracking-tight text-slate-900 dark:text-white hidden sm:block">Wholesale<span className="text-orange-500">Mart</span></h1>
           </Link>
         </div>
 
         <div className="flex-1 max-w-lg hidden md:block">
           <div className="relative">
-            <div className="flex w-full items-center rounded-2xl bg-slate-100 border-2 border-transparent focus-within:border-orange-200 focus-within:bg-white transition-all h-12 px-4 shadow-inner">
-              <Search className="h-5 w-5 text-slate-400 mr-2" />
+            <div className="flex w-full items-center rounded-2xl bg-slate-100 dark:bg-slate-900 border-2 border-transparent focus-within:border-orange-200 dark:focus-within:border-orange-500 focus-within:bg-white dark:focus-within:bg-slate-900 transition-all h-12 px-4 shadow-inner">
+              <Search className="h-5 w-5 text-slate-400 dark:text-slate-500 mr-2" />
               <input 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent border-none focus:ring-0 text-sm placeholder:text-slate-400 font-medium outline-none" 
+                className="w-full bg-transparent border-none focus:ring-0 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600 font-medium outline-none" 
                 placeholder="Search brands, products..." 
               />
-              <Mic className="h-5 w-5 text-slate-400 cursor-pointer hover:text-orange-500 transition-colors" />
+              <Mic className="h-5 w-5 text-slate-400 dark:text-slate-500 cursor-pointer hover:text-orange-500 transition-colors" />
             </div>
           </div>
         </div>
@@ -183,7 +186,7 @@ export function RetailerNavbar() {
         <div className="flex items-center gap-2">
           <Link href="/retailer/wishlist">
             <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-500 hover:text-white transition-all border-none group">
-              <Heart className={`h-6 w-6 group-hover:text-white ${wishlistCount > 0 ? 'fill-primary text-primary' : 'text-slate-400'}`} />
+              <Heart className={`h-6 w-6 group-hover:text-white ${wishlistCount > 0 ? 'fill-primary text-primary' : 'text-slate-400 dark:text-slate-500'}`} />
               {wishlistCount > 0 && (
                 <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white group-hover:bg-white group-hover:text-orange-500">
                   {wishlistCount}
@@ -195,7 +198,7 @@ export function RetailerNavbar() {
           <Popover>
             <PopoverTrigger asChild>
               <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-500 hover:text-white transition-all border-none group">
-                <Bell className="h-6 w-6 text-slate-400 group-hover:text-white" />
+                <Bell className="h-6 w-6 text-slate-400 dark:text-slate-500 group-hover:text-white" />
                 {notifications.length > 0 && (
                   <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white group-hover:bg-white group-hover:text-orange-500">
                     {notifications.length}
@@ -203,7 +206,7 @@ export function RetailerNavbar() {
                 )}
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-80 p-0 rounded-[2rem] border-none shadow-2xl overflow-hidden mt-2" align="end">
+            <PopoverContent className="w-80 p-0 rounded-[2rem] border-none shadow-2xl overflow-hidden mt-2 dark:bg-slate-900" align="end">
               <div className="bg-gradient-to-r from-orange-500 to-red-600 p-5">
                 <h3 className="text-white font-black text-sm">Notifications</h3>
                 <p className="text-white/70 text-[10px] font-bold uppercase tracking-widest mt-1">{notifications.length} New Updates Today</p>
@@ -211,8 +214,8 @@ export function RetailerNavbar() {
               <ScrollArea className="max-h-[300px] p-2 no-scrollbar">
                 {notifications.length === 0 ? (
                   <div className="p-10 text-center space-y-2">
-                    <p className="text-sm font-black text-slate-900">Inbox Empty</p>
-                    <p className="text-xs text-slate-400">You're all caught up!</p>
+                    <p className="text-sm font-black text-slate-900 dark:text-white">Inbox Empty</p>
+                    <p className="text-xs text-slate-400 dark:text-slate-500">You're all caught up!</p>
                   </div>
                 ) : (
                   <div className="space-y-1">
@@ -220,10 +223,10 @@ export function RetailerNavbar() {
                       <div 
                         key={notif.id} 
                         onClick={() => handleNotificationClick(notif)}
-                        className="p-4 rounded-2xl hover:bg-slate-50 transition-colors cursor-pointer group"
+                        className="p-4 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer group"
                       >
-                        <p className="text-sm font-black text-slate-900 group-hover:text-orange-600 transition-colors">{notif.title}</p>
-                        <p className="text-xs text-slate-500 mt-1 leading-relaxed">{notif.desc}</p>
+                        <p className="text-sm font-black text-slate-900 dark:text-white group-hover:text-orange-600 transition-colors">{notif.title}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">{notif.desc}</p>
                         <p className="text-[10px] text-orange-500 font-bold uppercase mt-2">{notif.time}</p>
                       </div>
                     ))}
@@ -233,7 +236,7 @@ export function RetailerNavbar() {
               {notifications.length > 0 && (
                 <button 
                   onClick={handleClearNotifications}
-                  className="w-full py-4 text-[10px] font-black text-slate-400 hover:text-orange-500 transition-colors bg-slate-50/50 uppercase tracking-widest border-t"
+                  className="w-full py-4 text-[10px] font-black text-slate-400 hover:text-orange-500 dark:text-slate-500 dark:hover:text-orange-500 transition-colors bg-slate-50/50 dark:bg-slate-800/50 uppercase tracking-widest border-t dark:border-slate-800"
                 >
                   Clear All Notifications
                 </button>
@@ -244,7 +247,7 @@ export function RetailerNavbar() {
           <Sheet open={isCartOpen} onOpenChange={setCartOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-500 hover:text-white transition-all border-none group">
-                <ShoppingBag className="h-6 w-6 text-slate-400 group-hover:text-white" />
+                <ShoppingBag className="h-6 w-6 text-slate-400 dark:text-slate-500 group-hover:text-white" />
                 {cartCount > 0 && (
                   <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white group-hover:bg-white group-hover:text-orange-500">
                     {cartCount}
@@ -252,20 +255,20 @@ export function RetailerNavbar() {
                 )}
               </Button>
             </SheetTrigger>
-            <SheetContent className="w-full sm:max-w-md p-0 border-none shadow-2xl rounded-l-[3rem] [&>button]:hidden">
-              <div className="h-full flex flex-col bg-white">
-                <SheetHeader className="p-8 border-b bg-slate-50/50 flex flex-row items-center justify-between">
+            <SheetContent className="w-full sm:max-w-md p-0 border-none shadow-2xl rounded-l-[3rem] [&>button]:hidden dark:bg-slate-900">
+              <div className="h-full flex flex-col bg-white dark:bg-slate-900">
+                <SheetHeader className="p-8 border-b dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex flex-row items-center justify-between">
                   <div className="space-y-1">
                     <div className="flex items-center gap-3">
-                      <SheetTitle className="text-2xl font-black text-slate-900 tracking-tight">Your Cart</SheetTitle>
-                      <span className="bg-orange-100 text-orange-600 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">
+                      <SheetTitle className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Your Cart</SheetTitle>
+                      <span className="bg-orange-100 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">
                         {cartCount} Items
                       </span>
                     </div>
-                    <SheetDescription className="text-slate-500 font-medium text-left">Verify your bulk items before finalizing.</SheetDescription>
+                    <SheetDescription className="text-slate-500 dark:text-slate-400 font-medium text-left">Verify your bulk items before finalizing.</SheetDescription>
                   </div>
                   <SheetClose asChild>
-                    <button className="size-10 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-sm border border-red-100">
+                    <button className="size-10 rounded-2xl bg-red-50 dark:bg-red-500/10 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-sm border border-red-100 dark:border-red-500/20">
                       <X className="size-5" />
                     </button>
                   </SheetClose>
@@ -274,32 +277,32 @@ export function RetailerNavbar() {
                 <ScrollArea className="flex-1 p-6 no-scrollbar">
                   {cart.length === 0 ? (
                     <div className="h-[60vh] flex flex-col items-center justify-center text-center space-y-6">
-                      <div className="bg-slate-50 p-10 rounded-[2.5rem] shadow-inner">
-                        <ShoppingBag className="h-16 w-16 text-slate-200" />
+                      <div className="bg-slate-50 dark:bg-slate-800 p-10 rounded-[2.5rem] shadow-inner">
+                        <ShoppingBag className="h-16 w-16 text-slate-200 dark:text-slate-700" />
                       </div>
                       <div className="space-y-2">
-                        <p className="text-xl font-black text-slate-900">Cart is Empty</p>
-                        <p className="text-sm text-slate-500 max-w-[200px]">Browse our catalog to add wholesale items.</p>
+                        <p className="text-xl font-black text-slate-900 dark:text-white">Cart is Empty</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 max-w-[200px]">Browse our catalog to add wholesale items.</p>
                       </div>
                       <Button onClick={() => setCartOpen(false)} className="rounded-2xl h-12 px-8 font-black bg-orange-500 text-white border-none shadow-lg">Start Shopping</Button>
                     </div>
                   ) : (
                     <div className="space-y-4">
                       {cart.map((item) => (
-                        <div key={item.id} className="flex gap-4 p-4 rounded-3xl bg-white border border-slate-100 shadow-sm group hover:border-orange-100 transition-all">
-                          <div className="size-20 relative bg-slate-50 rounded-2xl border border-slate-100 p-2 overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+                        <div key={item.id} className="flex gap-4 p-4 rounded-3xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm group hover:border-orange-100 dark:hover:border-orange-500/50 transition-all">
+                          <div className="size-20 relative bg-slate-50 dark:bg-slate-700 rounded-2xl border border-slate-100 dark:border-slate-600 p-2 overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
                             <Image src={item.imageUrl} alt={item.name} fill className="object-contain" />
                           </div>
                           <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
                             <div>
-                              <p className="text-sm font-black text-slate-900 line-clamp-1 leading-tight">{item.name}</p>
-                              <p className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-widest">{item.packSize}</p>
+                              <p className="text-sm font-black text-slate-900 dark:text-white line-clamp-1 leading-tight">{item.name}</p>
+                              <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 mt-1 uppercase tracking-widest">{item.packSize}</p>
                             </div>
                             <div className="flex items-center justify-between">
-                              <p className="text-sm font-black text-orange-600">₹{item.wholesalePrice} <span className="text-slate-400 text-[10px] font-medium tracking-normal ml-1">x {item.quantity}</span></p>
+                              <p className="text-sm font-black text-orange-600">₹{item.wholesalePrice} <span className="text-slate-400 dark:text-slate-500 text-[10px] font-medium tracking-normal ml-1">x {item.quantity}</span></p>
                               <button 
                                 onClick={() => removeFromCart(item.id)}
-                                className="p-2 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all active:scale-90"
+                                className="p-2 text-slate-300 dark:text-slate-600 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-all active:scale-90"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -312,34 +315,34 @@ export function RetailerNavbar() {
                 </ScrollArea>
 
                 {cart.length > 0 && (
-                  <div className="p-8 border-t bg-slate-50/50 space-y-6">
-                    <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-2xl flex items-center gap-3">
+                  <div className="p-8 border-t dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 space-y-6">
+                    <div className="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 p-4 rounded-2xl flex items-center gap-3">
                       <div className="bg-emerald-500 p-2 rounded-xl text-white">
                         <TrendingUp className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="text-[9px] font-black uppercase text-emerald-600 tracking-widest">Wholesale Savings</p>
-                        <p className="text-xs font-bold text-emerald-900">Saving ₹{savings.toLocaleString()} on this order!</p>
+                        <p className="text-[9px] font-black uppercase text-emerald-600 dark:text-emerald-400 tracking-widest">Wholesale Savings</p>
+                        <p className="text-xs font-bold text-emerald-900 dark:text-emerald-100">Saving ₹{savings.toLocaleString()} on this order!</p>
                       </div>
                     </div>
 
                     <div className="space-y-3">
                       <div className="flex justify-between text-xs font-bold">
-                        <span className="text-slate-500">Subtotal</span>
-                        <span className="text-slate-900">₹{subtotal.toLocaleString()}</span>
+                        <span className="text-slate-500 dark:text-slate-400">Subtotal</span>
+                        <span className="text-slate-900 dark:text-white">₹{subtotal.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between text-xs font-bold">
-                        <span className="text-slate-500">GST (18%)</span>
-                        <span className="text-slate-900">₹{gst.toLocaleString()}</span>
+                        <span className="text-slate-500 dark:text-slate-400">GST (18%)</span>
+                        <span className="text-slate-900 dark:text-white">₹{gst.toLocaleString()}</span>
                       </div>
-                      <div className="flex justify-between items-center pt-3 border-t">
+                      <div className="flex justify-between items-center pt-3 border-t dark:border-slate-700">
                         <div>
-                          <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Total Payable</p>
+                          <p className="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest leading-none mb-1">Total Payable</p>
                           <p className="text-2xl font-black text-orange-600 tracking-tighter">₹{total.toLocaleString()}</p>
                         </div>
                         <Button 
                           onClick={handlePlaceOrder}
-                          className="h-14 px-8 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 text-white font-black text-sm shadow-xl shadow-orange-200 border-none transition-all active:scale-95 gap-2"
+                          className="h-14 px-8 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 text-white font-black text-sm shadow-xl shadow-orange-200 transition-all active:scale-95 gap-2"
                         >
                           <WhatsAppIcon className="h-5 w-5" /> Order Now
                         </Button>
@@ -351,12 +354,12 @@ export function RetailerNavbar() {
             </SheetContent>
           </Sheet>
 
-          <div className="hidden lg:flex items-center gap-2 border-l pl-2 ml-2">
+          <div className="hidden lg:flex items-center gap-2 border-l dark:border-slate-800 pl-2 ml-2">
             <Button variant="ghost" size="icon" className="rounded-2xl border-none hover:bg-orange-500 hover:text-white transition-all group" onClick={() => setProfileOpen(true)}>
-              <User className="h-5 w-5 text-slate-400 group-hover:text-white" />
+              <User className="h-5 w-5 text-slate-400 dark:text-slate-500 group-hover:text-white" />
             </Button>
             <Button variant="ghost" size="icon" className="rounded-2xl border-none hover:bg-orange-500 hover:text-white transition-all group" onClick={() => setSettingsOpen(true)}>
-              <Settings className="h-5 w-5 text-slate-400 group-hover:text-white" />
+              <Settings className="h-5 w-5 text-slate-400 dark:text-slate-500 group-hover:text-white" />
             </Button>
           </div>
         </div>
@@ -364,23 +367,23 @@ export function RetailerNavbar() {
 
       <div className="px-4 pb-4 md:hidden">
         <div className="relative">
-          <div className="flex w-full items-center rounded-2xl bg-slate-100 h-11 px-4 shadow-inner border-2 border-transparent focus-within:border-orange-200 focus-within:bg-white transition-all">
-            <Search className="h-5 w-5 text-slate-400 mr-2" />
+          <div className="flex w-full items-center rounded-2xl bg-slate-100 dark:bg-slate-900 h-11 px-4 shadow-inner border-2 border-transparent focus-within:border-orange-200 dark:focus-within:border-orange-500 focus-within:bg-white dark:focus-within:bg-slate-900 transition-all">
+            <Search className="h-5 w-5 text-slate-400 dark:text-slate-500 mr-2" />
             <input 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent border-none focus:ring-0 text-sm placeholder:text-slate-400 outline-none" 
+              className="w-full bg-transparent border-none focus:ring-0 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600 outline-none" 
               placeholder="Search products..." 
             />
-            <Mic className="h-5 w-5 text-slate-400" />
+            <Mic className="h-5 w-5 text-slate-400 dark:text-slate-500" />
           </div>
         </div>
       </div>
 
       {/* RETAILER PROFILE SHEET */}
       <Sheet open={isProfileOpen} onOpenChange={setProfileOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden rounded-l-[3rem]">
-          <div className="h-full flex flex-col bg-white">
+        <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden rounded-l-[3rem] dark:bg-slate-900">
+          <div className="h-full flex flex-col bg-white dark:bg-slate-900">
             <div className="bg-gradient-to-br from-orange-500 to-red-600 p-8 pb-16 relative">
               <SheetHeader className="text-white text-left">
                 <div className="flex justify-between items-start">
@@ -395,62 +398,86 @@ export function RetailerNavbar() {
                   </SheetClose>
                 </div>
               </SheetHeader>
-              <div className="absolute -bottom-12 left-8 p-1 bg-white rounded-3xl shadow-2xl">
-                <div className="size-24 rounded-[1.5rem] bg-orange-100 flex items-center justify-center text-orange-600 font-black text-3xl">RK</div>
+              <div className="absolute -bottom-12 left-8 p-1 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl">
+                <div className="size-24 rounded-[1.5rem] bg-orange-100 dark:bg-orange-500/20 flex items-center justify-center text-orange-600 dark:text-orange-400 font-black text-3xl">RK</div>
               </div>
             </div>
             <div className="flex-1 mt-16 px-8 space-y-8 overflow-y-auto pb-8 no-scrollbar">
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
                   <div className="space-y-1">
-                    <h3 className="text-xl font-black text-slate-900 tracking-tight">Rajesh Kumar</h3>
-                    <p className="text-xs font-black text-orange-600 uppercase tracking-widest bg-orange-50 inline-block px-2 py-0.5 rounded">Super Merchant</p>
+                    <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">Rajesh Kumar</h3>
+                    <p className="text-xs font-black text-orange-600 dark:text-orange-400 uppercase tracking-widest bg-orange-50 dark:bg-orange-500/10 inline-block px-2 py-0.5 rounded">Super Merchant</p>
                   </div>
                 </div>
                 
                 <div className="grid gap-4">
-                  <div className="flex items-center gap-4 text-slate-600">
-                    <Store className="h-5 w-5 text-slate-400" />
+                  <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+                    <Store className="h-5 w-5 text-slate-400 dark:text-slate-500" />
                     <div>
-                      <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Business Name</p>
+                      <p className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Business Name</p>
                       <p className="font-bold text-sm">BharatTrade Wholesale Pvt Ltd</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 text-slate-600">
-                    <Mail className="h-5 w-5 text-slate-400" />
+                  <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+                    <Mail className="h-5 w-5 text-slate-400 dark:text-slate-500" />
                     <div>
-                      <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Registered Email</p>
+                      <p className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Registered Email</p>
                       <p className="font-bold text-sm">rajesh.kumar@bharattrade.in</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 text-slate-600">
-                    <Phone className="h-5 w-5 text-slate-400" />
+                  <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+                    <Phone className="h-5 w-5 text-slate-400 dark:text-slate-500" />
                     <div>
-                      <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Contact Support</p>
+                      <p className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Contact Support</p>
                       <p className="font-bold text-sm">+91 98765 43210</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 text-slate-600">
-                    <MapPin className="h-5 w-5 text-slate-400" />
-                    <div>
-                      <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Warehouse Address</p>
-                      <p className="font-bold text-sm">Sagar, Madhya Pradesh, India</p>
-                    </div>
-                  </div>
                 </div>
               </div>
-              <Separator />
+
+              <Separator className="dark:bg-slate-800" />
+
+              {/* RECENT ORDERS ACTIVITY */}
               <div className="space-y-4">
-                <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em]">Verification Status</h4>
-                <div className="flex items-center gap-3 bg-emerald-50 p-4 rounded-2xl border border-emerald-100">
-                  <ShieldCheck className="h-6 w-6 text-emerald-600" />
+                <div className="flex items-center justify-between">
+                  <h4 className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-[0.2em]">Order Activity</h4>
+                  <Link href="/retailer/orders" onClick={() => setProfileOpen(false)} className="text-[10px] font-black text-orange-600 uppercase tracking-widest hover:underline">View All</Link>
+                </div>
+                <div className="space-y-3">
+                  {INITIAL_ORDERS.slice(0, 2).map((order) => (
+                    <div key={order.id} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="size-10 rounded-xl bg-orange-100 dark:bg-orange-500/10 flex items-center justify-center text-orange-600 dark:text-orange-400">
+                          <Package className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold text-slate-900 dark:text-white">#{order.id}</p>
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">{order.status}</p>
+                        </div>
+                      </div>
+                      <ChevronRight className="h-4 w-4 text-slate-300 dark:text-slate-600" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <h4 className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-[0.2em]">Verification</h4>
+                <div className="flex items-center gap-3 bg-emerald-50 dark:bg-emerald-500/10 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-500/20">
+                  <ShieldCheck className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
                   <div>
-                    <p className="text-sm font-bold text-emerald-900">GST Verified Account</p>
-                    <p className="text-[10px] text-emerald-600 font-bold">23AAAAA0000A1Z5</p>
+                    <p className="text-sm font-bold text-emerald-900 dark:text-emerald-100">GST Verified Account</p>
+                    <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">23AAAAA0000A1Z5</p>
                   </div>
                 </div>
               </div>
-              <Button className="w-full h-14 rounded-2xl bg-slate-900 font-black text-sm uppercase tracking-widest mt-auto text-white border-none transition-all hover:scale-[0.98]">Edit Profile Details</Button>
+
+              <div className="pt-4">
+                <Button size="sm" className="w-full h-11 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-xs uppercase tracking-widest transition-all hover:scale-[0.98]">
+                  Edit Profile
+                </Button>
+              </div>
             </div>
           </div>
         </SheetContent>
@@ -458,15 +485,15 @@ export function RetailerNavbar() {
 
       {/* APP SETTINGS SHEET */}
       <Sheet open={isSettingsOpen} onOpenChange={setSettingsOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden rounded-l-[3rem]">
-          <div className="h-full flex flex-col bg-slate-50">
-            <SheetHeader className="p-8 bg-white border-b flex flex-row items-center justify-between">
+        <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden rounded-l-[3rem] dark:bg-slate-950">
+          <div className="h-full flex flex-col bg-slate-50 dark:bg-slate-950">
+            <SheetHeader className="p-8 bg-white dark:bg-slate-900 border-b dark:border-slate-800 flex flex-row items-center justify-between">
               <div className="text-left">
-                <SheetTitle className="text-2xl font-black tracking-tight">App Settings</SheetTitle>
-                <SheetDescription>Configure your wholesale experience</SheetDescription>
+                <SheetTitle className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">App Settings</SheetTitle>
+                <SheetDescription className="dark:text-slate-400">Configure your wholesale experience</SheetDescription>
               </div>
               <SheetClose asChild>
-                <button className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 transition-all">
+                <button className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-all">
                   <X className="h-5 w-5" />
                 </button>
               </SheetClose>
@@ -474,71 +501,74 @@ export function RetailerNavbar() {
             <div className="flex-1 p-8 space-y-8 overflow-y-auto no-scrollbar">
               <div className="space-y-6">
                 {/* Toggles */}
-                <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-6">
+                <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-6">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="size-10 bg-orange-50 rounded-xl flex items-center justify-center text-orange-500">
+                      <div className="size-10 bg-orange-50 dark:bg-orange-500/10 rounded-xl flex items-center justify-center text-orange-500">
                         <Bell className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="font-bold text-sm">Notifications</p>
-                        <p className="text-[10px] text-slate-400 font-medium">Order updates & price alerts</p>
+                        <p className="font-bold text-sm text-slate-900 dark:text-white">Notifications</p>
+                        <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">Order updates & alerts</p>
                       </div>
                     </div>
                     <Switch defaultChecked />
                   </div>
-                  <Separator />
+                  <Separator className="dark:bg-slate-800" />
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="size-10 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-500">
+                      <div className="size-10 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-500">
                         <Moon className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="font-bold text-sm">Dark Mode</p>
-                        <p className="text-[10px] text-slate-400 font-medium">Switch to darker theme</p>
+                        <p className="font-bold text-sm text-slate-900 dark:text-white">Dark Mode</p>
+                        <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">Toggle interface theme</p>
                       </div>
                     </div>
-                    <Switch />
+                    <Switch 
+                      checked={isDarkMode}
+                      onCheckedChange={(checked) => setDarkMode(checked)}
+                    />
                   </div>
                 </div>
 
                 {/* Preferences */}
-                <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-6">
-                  <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em]">Preferences</h4>
+                <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-6">
+                  <h4 className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-[0.2em]">Preferences</h4>
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between p-3 bg-slate-50 rounded-2xl">
+                    <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-2xl">
                       <div className="flex items-center gap-3">
                         <Zap className="h-4 w-4 text-orange-500" />
-                        <p className="text-sm font-bold text-slate-700">Display Currency</p>
+                        <p className="text-sm font-bold text-slate-700 dark:text-slate-300">Currency</p>
                       </div>
-                      <span className="text-xs font-black text-orange-600 px-3 py-1 bg-white rounded-lg shadow-sm">INR (₹)</span>
+                      <span className="text-xs font-black text-orange-600 dark:text-orange-400 px-3 py-1 bg-white dark:bg-slate-900 rounded-lg shadow-sm border dark:border-slate-700">INR (₹)</span>
                     </div>
-                    <div className="flex items-center justify-between p-3 bg-slate-50 rounded-2xl">
+                    <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-2xl">
                       <div className="flex items-center gap-3">
                         <LayoutGrid className="h-4 w-4 text-orange-500" />
-                        <p className="text-sm font-bold text-slate-700">Language</p>
+                        <p className="text-sm font-bold text-slate-700 dark:text-slate-300">Language</p>
                       </div>
-                      <span className="text-xs font-black text-slate-400 px-3 py-1 bg-white rounded-lg shadow-sm">English (IN)</span>
+                      <span className="text-xs font-black text-slate-400 dark:text-slate-500 px-3 py-1 bg-white dark:bg-slate-900 rounded-lg shadow-sm border dark:border-slate-700">English</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Security */}
-                <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
-                  <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em]">Security & Privacy</h4>
+                <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-4">
+                  <h4 className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-[0.2em]">Security</h4>
                   <div className="grid gap-3">
-                    <Button variant="outline" className="w-full h-12 rounded-2xl font-bold justify-start border-slate-100 hover:bg-orange-50 hover:text-orange-600 transition-all group">
-                      <ShieldCheck className="h-4 w-4 mr-2 text-slate-400 group-hover:text-orange-500" /> Change Login Token
+                    <Button variant="outline" className="w-full h-12 rounded-2xl font-bold justify-start border-slate-100 dark:border-slate-800 hover:bg-orange-50 dark:hover:bg-orange-500/10 hover:text-orange-600 dark:hover:text-orange-400 transition-all group">
+                      <ShieldCheck className="h-4 w-4 mr-2 text-slate-400 dark:text-slate-500 group-hover:text-orange-500" /> Change Token
                     </Button>
-                    <Button variant="outline" className="w-full h-12 rounded-2xl font-bold justify-start border-slate-100 hover:bg-orange-50 hover:text-orange-600 transition-all group">
-                      <LogOut className="h-4 w-4 mr-2 text-slate-400 group-hover:text-orange-500" /> Sign out from all devices
+                    <Button variant="outline" className="w-full h-12 rounded-2xl font-bold justify-start border-slate-100 dark:border-slate-800 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 transition-all group">
+                      <LogOut className="h-4 w-4 mr-2 text-slate-400 dark:text-slate-500 group-hover:text-red-500" /> Sign out devices
                     </Button>
                   </div>
                 </div>
               </div>
               <div className="text-center space-y-2 pt-4">
-                <p className="text-[10px] text-slate-300 font-black uppercase tracking-[0.3em]">BharatTrade v2.4.0 (Stable)</p>
-                <p className="text-[9px] text-slate-400 font-medium">Logistics Powered by BharatTrade Network</p>
+                <p className="text-[10px] text-slate-300 dark:text-slate-600 font-black uppercase tracking-[0.3em]">BharatTrade v2.4.0 (Stable)</p>
+                <p className="text-[9px] text-slate-400 dark:text-slate-500 font-medium">Logistics Powered by BharatTrade Network</p>
               </div>
             </div>
           </div>
