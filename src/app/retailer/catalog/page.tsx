@@ -1,17 +1,25 @@
 "use client"
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { INITIAL_PRODUCTS, INITIAL_CATEGORIES } from "@/lib/data-mock";
 import { ProductCard } from "@/components/retailer/ProductCard";
+import { ProductSkeleton } from "@/components/retailer/ProductSkeleton";
 import { motion, AnimatePresence } from "framer-motion";
 import { Tag, ChevronLeft, ArrowRight, Sparkles, SearchX, Zap, Clock, TrendingUp } from "lucide-react";
 import { useStore } from "@/lib/store";
 import Image from "next/image";
 
 export default function CatalogPage() {
+  const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const searchQuery = useStore((state) => state.searchQuery);
   const addToCart = useStore((state) => state.addToCart);
+
+  useEffect(() => {
+    // Simulate initial data loading
+    const timer = setTimeout(() => setLoading(false), 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
   const filteredProducts = INITIAL_PRODUCTS.filter(product => {
     const matchesCategory = selectedCategory 
@@ -30,6 +38,22 @@ export default function CatalogPage() {
   const handleCategoryClick = (categoryName: string) => {
     setSelectedCategory(categoryName);
   };
+
+  if (loading) {
+    return (
+      <div className="max-w-[1440px] mx-auto px-2 sm:px-4 space-y-10">
+        <Skeleton className="w-full h-64 rounded-[2.5rem]" />
+        <div className="space-y-6">
+          <Skeleton className="h-8 w-48" />
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <ProductSkeleton key={i} />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-[1440px] mx-auto overflow-hidden px-1 sm:px-2">
@@ -59,7 +83,7 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            {/* QUICK REORDER / RECENTLY ORDERED - Idea Implementation */}
+            {/* QUICK REORDER */}
             <div className="space-y-6">
               <div className="flex items-center justify-between px-2">
                 <div className="flex items-center gap-2">
@@ -80,7 +104,6 @@ export default function CatalogPage() {
                       <button 
                         onClick={() => {
                           addToCart(product, product.moq);
-                          alert(`${product.name} Added!`);
                         }}
                         className="mt-2 text-[9px] font-black text-orange-600 uppercase tracking-widest flex items-center gap-1 hover:text-orange-700"
                       >
@@ -121,7 +144,7 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            {/* HOT DEALS / MAIN GRID */}
+            {/* MAIN GRID */}
             <div className="space-y-6">
               <div className="flex items-center gap-2 px-2">
                 <TrendingUp className="h-5 w-5 text-emerald-500" />

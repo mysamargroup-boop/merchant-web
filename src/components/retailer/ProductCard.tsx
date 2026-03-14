@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { ShoppingCart, Package, IndianRupee, Heart, Zap } from "lucide-react";
+import { ShoppingCart, IndianRupee, Heart, Zap } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { motion } from "framer-motion";
 import { toast } from "@/hooks/use-toast";
@@ -49,6 +49,7 @@ export function ProductCard({ product }: ProductCardProps) {
       onClick={handleCardClick}
     >
       <div className="flex flex-row sm:flex-col p-3 sm:p-4 gap-3 sm:gap-4 h-full">
+        {/* Responsive Image Container: Landscape on Mobile, Portrait on Desktop */}
         <div className="relative w-24 h-24 sm:w-full sm:aspect-square bg-slate-50/50 shrink-0 overflow-hidden rounded-xl border border-slate-100 flex items-center justify-center p-2 shadow-sm group-hover:shadow-md transition-shadow">
           <Image 
             src={product.imageUrl} 

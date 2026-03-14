@@ -4,6 +4,7 @@ import { use, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { INITIAL_PRODUCTS } from "@/lib/data-mock";
 import { useStore } from "@/lib/store";
+import { ProductCard } from "@/components/retailer/ProductCard";
 import { 
   ChevronLeft, 
   Share2, 
@@ -13,7 +14,8 @@ import {
   Package, 
   Truck,
   Minus,
-  Plus
+  Plus,
+  Sparkles
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -37,6 +39,10 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   
   const product = INITIAL_PRODUCTS.find(p => p.id === id);
   const [quantity, setQuantity] = useState(product?.moq || 1);
+
+  const recommendedProducts = useMemo(() => {
+    return INITIAL_PRODUCTS.filter(p => p.id !== id).slice(0, 4);
+  }, [id]);
 
   const images = useMemo(() => [
     product?.imageUrl || "",
@@ -66,7 +72,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
 
   return (
     <div className="max-w-screen-md mx-auto bg-[#f8f6f6] min-h-screen pb-32">
-      {/* Header with Centered Title & Smaller Back Button */}
+      {/* Header with Centered Title */}
       <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b px-4 py-3">
         <div className="relative flex items-center justify-between">
           <button 
@@ -222,6 +228,19 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <span className="text-slate-400 text-[11px] font-bold uppercase tracking-widest">Storage</span>
             <span className="font-bold text-slate-900">{product.storage}</span>
           </div>
+        </div>
+      </div>
+
+      {/* Recommended Products */}
+      <div className="p-6 mt-4 space-y-6">
+        <div className="flex items-center gap-2">
+          <Sparkles className="h-5 w-5 text-orange-500" />
+          <h3 className="text-xl font-black text-slate-900 tracking-tight">Recommended for Your Shop</h3>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {recommendedProducts.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
         </div>
       </div>
 
