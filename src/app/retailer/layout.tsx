@@ -38,7 +38,7 @@ export default function RetailerLayout({
   };
 
   return (
-    <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-body selection:bg-primary/10 overflow-x-hidden">
+    <div className="min-h-screen bg-background dark:bg-slate-950 flex flex-col font-body selection:bg-primary/10 overflow-x-hidden transition-colors duration-300">
       <RetailerNavbar />
       
       <main className="flex-1 max-w-[1440px] mx-auto w-full px-2 sm:px-4 py-6 pb-24 xl:pb-12">
@@ -55,21 +55,21 @@ export default function RetailerLayout({
         </AnimatePresence>
       </main>
 
-      <footer className="bg-white border-t border-slate-100 pt-16 pb-32 lg:pb-16 px-4">
+      <footer className="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 pt-16 pb-32 lg:pb-16 px-4">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-12 text-center md:text-left">
           <div className="space-y-6">
             <div className="flex items-center justify-center md:justify-start gap-2">
               <div className="bg-gradient-to-br from-orange-500 to-red-600 p-2 rounded-xl text-white shadow-lg shadow-orange-200">
                 <ShoppingBag className="h-5 w-5" />
               </div>
-              <h2 className="text-xl font-black text-slate-900">Wholesale<span className="text-orange-500">Mart</span></h2>
+              <h2 className="text-xl font-black text-slate-900 dark:text-white">Wholesale<span className="text-orange-500">Mart</span></h2>
             </div>
-            <p className="text-sm text-slate-500 leading-relaxed font-medium">
+            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
               India's leading B2B wholesale platform connecting premium brands with local retailers. Bulk prices, guaranteed freshness.
             </p>
             <div className="flex justify-center md:justify-start gap-4">
               {[Facebook, Instagram, Twitter].map((Icon, i) => (
-                <button key={i} className="p-2.5 rounded-xl bg-slate-50 text-slate-400 hover:text-orange-500 hover:bg-orange-50 transition-all">
+                <button key={i} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-orange-500 hover:bg-orange-50 transition-all">
                   <Icon className="h-5 w-5" />
                 </button>
               ))}
@@ -77,47 +77,47 @@ export default function RetailerLayout({
           </div>
 
           <div className="space-y-6">
-            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Quick Links</h3>
+            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Quick Links</h3>
             <nav className="flex flex-col gap-4">
               {['Catalog', 'My Orders', 'Wishlist', 'Bulk Discounts'].map((link) => (
-                <button key={link} className="text-sm font-bold text-slate-600 hover:text-orange-500 transition-colors text-center md:text-left">{link}</button>
+                <button key={link} className="text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-orange-500 transition-colors text-center md:text-left">{link}</button>
               ))}
             </nav>
           </div>
 
           <div className="space-y-6">
-            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Support</h3>
+            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Support</h3>
             <nav className="flex flex-col gap-4">
               {['Privacy Policy', 'Terms of Service', 'Shipping Info', 'Returns'].map((link) => (
-                <button key={link} className="text-sm font-bold text-slate-600 hover:text-orange-500 transition-colors text-center md:text-left">{link}</button>
+                <button key={link} className="text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-orange-500 transition-colors text-center md:text-left">{link}</button>
               ))}
             </nav>
           </div>
 
           <div className="space-y-6">
-            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Contact Us</h3>
+            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Contact Us</h3>
             <div className="space-y-4">
-              <div className="flex items-center justify-center md:justify-start gap-3 text-sm font-bold text-slate-600">
+              <div className="flex items-center justify-center md:justify-start gap-3 text-sm font-bold text-slate-600 dark:text-slate-400">
                 <Phone className="h-4 w-4 text-orange-500" /> +91 98765 43210
               </div>
-              <div className="flex items-center justify-center md:justify-start gap-3 text-sm font-bold text-slate-600">
+              <div className="flex items-center justify-center md:justify-start gap-3 text-sm font-bold text-slate-600 dark:text-slate-400">
                 <Mail className="h-4 w-4 text-orange-500" /> support@bharattrade.in
               </div>
-              <div className="flex items-start justify-center md:justify-start gap-3 text-sm font-bold text-slate-600 leading-tight">
+              <div className="flex items-start justify-center md:justify-start gap-3 text-sm font-bold text-slate-600 dark:text-slate-400 leading-tight">
                 <MapPin className="h-4 w-4 text-orange-500 shrink-0" /> Sagar, Madhya Pradesh, India
               </div>
             </div>
           </div>
         </div>
         
-        <div className="max-w-[1440px] mx-auto border-t border-slate-50 mt-16 pt-8 text-center lg:text-left flex flex-col lg:flex-row justify-between gap-4">
-          <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest">© 2024 BharatTrade Wholesale Logistics Pvt. Ltd.</p>
+        <div className="max-w-[1440px] mx-auto border-t border-slate-50 dark:border-slate-800 mt-16 pt-8 text-center lg:text-left flex flex-col lg:flex-row justify-between gap-4">
+          <p className="text-[10px] font-black text-slate-300 dark:text-slate-600 uppercase tracking-widest">© 2024 BharatTrade Wholesale Logistics Pvt. Ltd.</p>
           <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end gap-6">
              <button onClick={() => window.open('https://instagram.com/shubham__nema', '_blank')} className="text-[10px] font-black uppercase tracking-widest group">
                <span className="text-slate-400">Designed by </span>
                <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent group-hover:opacity-80 transition-opacity">Samar</span>
              </button>
-             <span className="text-[9px] font-black text-slate-400 uppercase tracking-tighter">Secure B2B Network</span>
+             <span className="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-tighter">Secure B2B Network</span>
           </div>
         </div>
       </footer>
@@ -128,7 +128,7 @@ export default function RetailerLayout({
       `}>
         <motion.nav 
           layout
-          className="bg-white/80 backdrop-blur-3xl border border-white/60 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] 
+          className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-3xl border border-white/60 dark:border-slate-800 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] 
             px-6 py-2.5 flex justify-between items-center relative
             md:flex-col md:py-8 md:px-0 md:gap-8
           "
@@ -153,26 +153,26 @@ export default function RetailerLayout({
               onClick={() => setCartOpen(true)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-gradient-to-br from-orange-500 to-red-600 p-4 rounded-full shadow-2xl shadow-orange-300 text-white flex items-center justify-center relative border-[4px] border-white z-20"
+              className="bg-gradient-to-br from-orange-500 to-red-600 p-4 rounded-full shadow-2xl shadow-orange-300 dark:shadow-orange-900/20 text-white flex items-center justify-center relative border-[4px] border-white dark:border-slate-900 z-20"
             >
               <ShoppingCart className="h-5 w-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[8px] h-4 w-4 rounded-full flex items-center justify-center border-2 border-white font-black">
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[8px] h-4 w-4 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900 font-black">
                   {cartCount}
                 </span>
               )}
             </motion.button>
             <button 
               onClick={() => setCartOpen(true)}
-              className="mt-1.5 text-center bg-white/90 backdrop-blur-md px-3 py-0.5 rounded-full border border-white/50 shadow-sm md:hidden"
+              className="mt-1.5 text-center bg-white/90 dark:bg-slate-800/90 backdrop-blur-md px-3 py-0.5 rounded-full border border-white/50 dark:border-slate-700 shadow-sm md:hidden"
             >
-               <span className="text-[8px] font-black text-orange-600 uppercase tracking-widest block leading-none whitespace-nowrap">₹{cartTotal.toLocaleString()}</span>
+               <span className="text-[8px] font-black text-orange-600 dark:text-orange-400 uppercase tracking-widest block leading-none whitespace-nowrap">₹{cartTotal.toLocaleString()}</span>
             </button>
           </div>
           
           <button 
             onClick={() => setIsNavExpanded(!isNavExpanded)}
-            className="hidden md:flex absolute -bottom-6 left-1/2 -translate-x-1/2 bg-white/80 border border-white/60 p-1 rounded-full shadow-lg text-slate-400 hover:text-orange-500 transition-all"
+            className="hidden md:flex absolute -bottom-6 left-1/2 -translate-x-1/2 bg-white/80 dark:bg-slate-800 border border-white/60 dark:border-slate-700 p-1 rounded-full shadow-lg text-slate-400 hover:text-orange-500 transition-all"
           >
             {isNavExpanded ? <ChevronLeft className="h-3 w-3 rotate-90" /> : <ChevronRight className="h-3 w-3 rotate-90" />}
           </button>
