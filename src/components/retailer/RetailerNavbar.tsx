@@ -74,6 +74,23 @@ export function RetailerNavbar() {
     });
   };
 
+  const handleNotificationClick = (notif: typeof notifications[0]) => {
+    // Remove individual notification on click
+    setNotifications(prev => prev.filter(n => n.id !== notif.id));
+    
+    // Navigate based on context
+    if (notif.title.toLowerCase().includes('order')) {
+      router.push('/retailer/orders');
+    } else {
+      router.push('/retailer/catalog');
+    }
+
+    toast({
+      title: "Notification Read",
+      description: `Opening ${notif.title} details.`,
+    });
+  };
+
   const handlePlaceOrder = () => {
     if (cart.length === 0) return;
     setCartOpen(false);
@@ -204,7 +221,11 @@ export function RetailerNavbar() {
                 ) : (
                   <div className="space-y-1">
                     {notifications.map((notif) => (
-                      <div key={notif.id} className="p-4 rounded-2xl hover:bg-slate-50 transition-colors cursor-pointer group">
+                      <div 
+                        key={notif.id} 
+                        onClick={() => handleNotificationClick(notif)}
+                        className="p-4 rounded-2xl hover:bg-slate-50 transition-colors cursor-pointer group"
+                      >
                         <p className="text-sm font-black text-slate-900 group-hover:text-orange-600 transition-colors">{notif.title}</p>
                         <p className="text-xs text-slate-500 mt-1 leading-relaxed">{notif.desc}</p>
                         <p className="text-[10px] text-orange-500 font-bold uppercase mt-2">{notif.time}</p>
