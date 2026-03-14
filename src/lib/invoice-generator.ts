@@ -4,77 +4,96 @@
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import { format } from 'date-fns';
-import { Order, OrderItem } from './types';
+import { Order } from './types';
 
 /**
  * Utility to generate a professional B2B Invoice PDF
+ * Focused on alignment, premium typography, and structured B2B data.
  */
-export const generateInvoicePDF = (order: Order | { id: string, items: any[], totalAmount: number, createdAt: string, retailerName: string, retailerPhone: string, status: string }) => {
+export const generateInvoicePDF = (order: any) => {
   const doc = new jsPDF();
   
-  // Branding Colors
-  const brandColor = [236, 91, 19]; // Brand Orange #ec5b13
-  
-  // Header
-  doc.setFontSize(22);
-  doc.setTextColor(brandColor[0], brandColor[1], brandColor[2]);
+  // Brand Color (Orange)
+  const PRIMARY_COLOR = [236, 91, 19]; 
+  const TEXT_DARK = [30, 41, 59];
+  const TEXT_GRAY = [100, 116, 139];
+
+  // 1. HEADER SECTION
   doc.setFont('helvetica', 'bold');
+  doc.setFontSize(24);
+  doc.setTextColor(PRIMARY_COLOR[0], PRIMARY_COLOR[1], PRIMARY_COLOR[2]);
   doc.text('BharatTrade', 14, 22);
   
   doc.setFontSize(9);
-  doc.setTextColor(100);
+  doc.setTextColor(TEXT_GRAY[0], TEXT_GRAY[1], TEXT_GRAY[2]);
   doc.setFont('helvetica', 'normal');
   doc.text('Wholesale Logistics Pvt. Ltd.', 14, 28);
   
-  doc.setFontSize(16);
-  doc.setTextColor(0);
+  // Right Aligned Title
+  doc.setFontSize(18);
+  doc.setTextColor(TEXT_DARK[0], TEXT_DARK[1], TEXT_DARK[2]);
   doc.setFont('helvetica', 'bold');
-  doc.text('TAX INVOICE / QUOTE', 140, 22);
+  doc.text('TAX INVOICE', 196, 22, { align: 'right' });
   
-  // Horizontal Line
-  doc.setDrawColor(230);
+  // Divider
+  doc.setDrawColor(226, 232, 240);
   doc.line(14, 35, 196, 35);
 
-  // Business Details (From & To)
+  // 2. BUSINESS DETAILS (Two Column Layout)
+  let currentY = 45;
+  
+  // Left: Seller
   doc.setFontSize(10);
-  doc.setTextColor(50);
+  doc.setTextColor(PRIMARY_COLOR[0], PRIMARY_COLOR[1], PRIMARY_COLOR[2]);
+  doc.setFont('helvetica', 'bold');
+  doc.text('SOLD BY:', 14, currentY);
   
-  // Seller Info
+  doc.setTextColor(TEXT_DARK[0], TEXT_DARK[1], TEXT_DARK[2]);
   doc.setFont('helvetica', 'bold');
-  doc.text('Sold By:', 14, 45);
+  doc.text('BharatTrade Wholesale Hub', 14, currentY + 6);
   doc.setFont('helvetica', 'normal');
-  doc.text('BharatTrade Wholesale Hub', 14, 50);
-  doc.text('Logistics Park, Sector 4', 14, 55);
-  doc.text('Sagar, Madhya Pradesh - 470001', 14, 60);
-  doc.text('GSTIN: 23BTWH9922Z1', 14, 65);
-
-  // Buyer Info
+  doc.setFontSize(9);
+  doc.text('Logistics Park, Sector 4, Ind. Area', 14, currentY + 11);
+  doc.text('Sagar, Madhya Pradesh - 470001', 14, currentY + 16);
   doc.setFont('helvetica', 'bold');
-  doc.text('Bill To (Merchant):', 120, 45);
-  doc.setFont('helvetica', 'normal');
-  doc.text(order.retailerName || 'Rajesh Kumar', 120, 50);
-  doc.text('BharatTrade Wholesale Pvt Ltd', 120, 55);
-  doc.text('Registered Shop Address, Sagar, MP', 120, 60);
-  doc.text('GSTIN: 23AAAAA0000A1Z5', 120, 65);
-  doc.text(`Phone: ${order.retailerPhone || '+91 98765 43210'}`, 120, 70);
+  doc.text('GSTIN: 23BTWH9922Z1', 14, currentY + 21);
 
-  // Order Metadata
-  doc.setFillColor(250, 250, 250);
-  doc.rect(14, 80, 182, 30, 'F');
+  // Right: Buyer (Properly Aligned to prevent overlap)
+  const rightX = 196;
+  doc.setFontSize(10);
+  doc.setTextColor(PRIMARY_COLOR[0], PRIMARY_COLOR[1], PRIMARY_COLOR[2]);
+  doc.setFont('helvetica', 'bold');
+  doc.text('BILL TO (MERCHANT):', rightX, currentY, { align: 'right' });
   
+  doc.setTextColor(TEXT_DARK[0], TEXT_DARK[1], TEXT_DARK[2]);
   doc.setFont('helvetica', 'bold');
-  doc.text('Order Identification:', 20, 88);
+  doc.text(order.retailerName || 'Rajesh Kumar', rightX, currentY + 6, { align: 'right' });
   doc.setFont('helvetica', 'normal');
-  doc.text(`Reference ID: ${order.id}`, 20, 95);
-  doc.text(`Status: ${order.status}`, 20, 102);
-  
+  doc.setFontSize(9);
+  doc.text('Registered Shop Address', rightX, currentY + 11, { align: 'right' });
+  doc.text('Sagar, Madhya Pradesh, India', rightX, currentY + 16, { align: 'right' });
   doc.setFont('helvetica', 'bold');
-  doc.text('Timestamp:', 120, 88);
-  doc.setFont('helvetica', 'normal');
-  doc.text(`Date: ${format(new Date(order.createdAt), "dd MMM yyyy")}`, 120, 95);
-  doc.text(`Time: ${format(new Date(order.createdAt), "hh:mm a")}`, 120, 102);
+  doc.text(`GSTIN: 23AAAAA0000A1Z5`, rightX, currentY + 21, { align: 'right' });
+  doc.text(`Phone: ${order.retailerPhone || '+91 98765 43210'}`, rightX, currentY + 26, { align: 'right' });
 
-  // Items Table
+  // 3. ORDER METADATA BOX
+  currentY = 80;
+  doc.setFillColor(248, 250, 252);
+  doc.setDrawColor(241, 245, 249);
+  doc.roundedRect(14, currentY, 182, 22, 2, 2, 'FD');
+  
+  doc.setFontSize(8);
+  doc.setTextColor(TEXT_GRAY[0], TEXT_GRAY[1], TEXT_GRAY[2]);
+  doc.setFont('helvetica', 'bold');
+  doc.text('ORDER IDENTIFICATION', 20, currentY + 8);
+  doc.text('LOGGING TIMESTAMP', 120, currentY + 8);
+  
+  doc.setFontSize(11);
+  doc.setTextColor(TEXT_DARK[0], TEXT_DARK[1], TEXT_DARK[2]);
+  doc.text(order.id, 20, currentY + 15);
+  doc.text(format(new Date(order.createdAt), "dd MMM yyyy, hh:mm a"), 120, currentY + 15);
+
+  // 4. ITEMS TABLE
   const tableData = order.items.map((item: any) => [
     item.name,
     item.quantity.toString(),
@@ -83,58 +102,72 @@ export const generateInvoicePDF = (order: Order | { id: string, items: any[], to
   ]);
 
   (doc as any).autoTable({
-    startY: 120,
-    head: [['Product Description', 'Qty', 'Unit Price (Wholesale)', 'Total Amount']],
+    startY: 110,
+    head: [['Wholesale Product Description', 'Units', 'Unit Price', 'Net Amount']],
     body: tableData,
     headStyles: { 
-      fillColor: brandColor, 
+      fillColor: PRIMARY_COLOR, 
       textColor: [255, 255, 255],
       fontSize: 10,
-      fontStyle: 'bold'
+      fontStyle: 'bold',
+      halign: 'left'
+    },
+    columnStyles: {
+      1: { halign: 'center' },
+      2: { halign: 'right' },
+      3: { halign: 'right' }
     },
     bodyStyles: { 
       fontSize: 9,
-      cellPadding: 5
+      cellPadding: 5,
+      textColor: TEXT_DARK
     },
     alternateRowStyles: { fillColor: [252, 252, 252] },
-    margin: { top: 120 },
+    margin: { left: 14, right: 14 },
   });
 
-  // Totals Section
-  const finalY = (doc as any).lastAutoTable.finalY + 15;
+  // 5. SUMMARY & TOTALS
+  const finalY = (doc as any).lastAutoTable.finalY + 10;
   
   doc.setFontSize(10);
   doc.setFont('helvetica', 'bold');
-  doc.text('Transaction Summary:', 130, finalY);
+  doc.setTextColor(TEXT_GRAY[0], TEXT_GRAY[1], TEXT_GRAY[2]);
+  doc.text('TRANSACTION SUMMARY:', 130, finalY);
   
   doc.setFont('helvetica', 'normal');
-  doc.text('Subtotal:', 130, finalY + 8);
-  doc.text(`INR ${(order.totalAmount / 1.18).toFixed(2)}`, 170, finalY + 8, { align: 'right' });
+  doc.setTextColor(TEXT_DARK[0], TEXT_DARK[1], TEXT_DARK[2]);
   
-  doc.text('GST Analysis (18%):', 130, finalY + 15);
-  doc.text(`INR ${(order.totalAmount - (order.totalAmount / 1.18)).toFixed(2)}`, 170, finalY + 15, { align: 'right' });
+  const subtotal = order.totalAmount / 1.18;
+  const gst = order.totalAmount - subtotal;
+
+  doc.text('Wholesale Subtotal:', 130, finalY + 8);
+  doc.text(`INR ${subtotal.toFixed(2)}`, 196, finalY + 8, { align: 'right' });
   
-  doc.setDrawColor(200);
+  doc.text('GST (18%):', 130, finalY + 15);
+  doc.text(`INR ${gst.toFixed(2)}`, 196, finalY + 15, { align: 'right' });
+  
+  doc.setDrawColor(PRIMARY_COLOR[0], PRIMARY_COLOR[1], PRIMARY_COLOR[2]);
+  doc.setLineWidth(0.5);
   doc.line(130, finalY + 18, 196, finalY + 18);
   
-  doc.setFontSize(12);
+  doc.setFontSize(14);
   doc.setFont('helvetica', 'bold');
-  doc.setTextColor(brandColor[0], brandColor[1], brandColor[2]);
+  doc.setTextColor(PRIMARY_COLOR[0], PRIMARY_COLOR[1], PRIMARY_COLOR[2]);
   doc.text('Total Payable:', 130, finalY + 26);
-  doc.text(`INR ${order.totalAmount.toLocaleString()}`, 170, finalY + 26, { align: 'right' });
+  doc.text(`INR ${order.totalAmount.toLocaleString()}`, 196, finalY + 26, { align: 'right' });
 
-  // Footer & Disclaimer
+  // 6. FOOTER
+  const pageHeight = doc.internal.pageSize.height;
   doc.setFontSize(8);
-  doc.setTextColor(150);
+  doc.setTextColor(TEXT_GRAY[0], TEXT_GRAY[1], TEXT_GRAY[2]);
   doc.setFont('helvetica', 'italic');
-  doc.text('Important Notes:', 14, 270);
-  doc.text('1. This is a computer generated digital invoice and does not require a physical signature.', 14, 275);
-  doc.text('2. Please maintain this copy for your tax filing and GST reconciliation.', 14, 280);
-  doc.text('3. For any logistics concerns, contact support@bharattrade.in with your Reference ID.', 14, 285);
+  doc.text('Digital verification pending. This is a computer-generated document.', 14, pageHeight - 20);
+  doc.text('Logistics support: support@bharattrade.in', 14, pageHeight - 15);
   
   doc.setFont('helvetica', 'bold');
-  doc.text('Powered by BharatTrade Wholesale Network', 105, 292, { align: 'center' });
+  doc.setFontSize(9);
+  doc.text('THANK YOU FOR YOUR BUSINESS', 105, pageHeight - 10, { align: 'center' });
 
-  // Trigger Download
+  // SAVE FILE
   doc.save(`BharatTrade_Invoice_${order.id}.pdf`);
 };
