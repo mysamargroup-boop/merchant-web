@@ -4,7 +4,6 @@
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import { format } from 'date-fns';
-import { Order } from './types';
 
 /**
  * Utility to generate a professional B2B Invoice PDF
@@ -77,7 +76,7 @@ export const generateInvoicePDF = (order: any) => {
   doc.text(`Phone: ${order.retailerPhone || '+91 98765 43210'}`, rightX, currentY + 26, { align: 'right' });
 
   // 3. ORDER METADATA BOX
-  currentY = 80;
+  currentY = 85;
   doc.setFillColor(248, 250, 252);
   doc.setDrawColor(241, 245, 249);
   doc.roundedRect(14, currentY, 182, 22, 2, 2, 'FD');
@@ -102,7 +101,7 @@ export const generateInvoicePDF = (order: any) => {
   ]);
 
   (doc as any).autoTable({
-    startY: 110,
+    startY: 115,
     head: [['Wholesale Product Description', 'Units', 'Unit Price', 'Net Amount']],
     body: tableData,
     headStyles: { 
