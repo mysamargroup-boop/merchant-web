@@ -108,7 +108,7 @@ export const INITIAL_ORDERS: Order[] = [
     ],
     totalAmount: 4500,
     status: 'CONFIRMED',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
+    createdAt: '2024-03-20T10:00:00.000Z',
+    updatedAt: '2024-03-20T10:00:00.000Z',
   }
 ];

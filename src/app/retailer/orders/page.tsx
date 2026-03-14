@@ -1,7 +1,6 @@
-
 "use client"
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { INITIAL_ORDERS } from "@/lib/data-mock";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -29,6 +28,28 @@ import { Order } from "@/lib/types";
 
 export default function RetailerOrdersPage() {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return (
+      <div className="max-w-2xl mx-auto space-y-6 pb-20">
+        <div className="flex items-center gap-3">
+          <div className="bg-primary/10 p-2.5 rounded-2xl">
+            <ShoppingBag className="h-6 w-6 text-primary" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-black font-headline text-slate-900 tracking-tight">Your Orders</h1>
+            <p className="text-xs text-slate-500 font-medium">Track your wholesale deliveries and reorder</p>
+          </div>
+        </div>
+        <div className="py-20 text-center text-slate-400 font-bold">Loading orders...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-20">
@@ -181,7 +202,7 @@ export default function RetailerOrdersPage() {
                   </div>
 
                   <div className="flex flex-col gap-3 pt-2">
-                    <button className="w-full h-14 rounded-2xl bg-slate-900 text-white font-black text-sm uppercase tracking-widest shadow-xl shadow-slate-200 transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <button className="w-full h-14 rounded-2xl bg-slate-900 text-white font-black text-sm uppercase tracking-widest shadow-xl shadow-slate-200 transition-all active:scale-95 flex items-center justify-center gap-2" onClick={() => window.print()}>
                       <FileText className="h-4 w-4" /> Download Digital Invoice
                     </button>
                     <button onClick={() => setSelectedOrder(null)} className="w-full h-14 rounded-2xl bg-white border border-slate-200 text-slate-500 font-black text-sm uppercase tracking-widest transition-all hover:bg-slate-50">

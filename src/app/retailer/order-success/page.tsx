@@ -4,18 +4,21 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Package, Calendar, MapPin, FileText, ShoppingBag, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Link from "next/navigation";
 import { format } from "date-fns";
 import { useStore } from "@/lib/store";
 
 export default function OrderSuccessPage() {
   const [orderId, setOrderId] = useState("");
+  const [mounted, setMounted] = useState(false);
   const clearCart = useStore((state) => state.clearCart);
 
   useEffect(() => {
+    setMounted(true);
     setOrderId(`ORD-${Math.floor(Math.random() * 90000) + 10000}`);
     clearCart();
   }, [clearCart]);
+
+  if (!mounted) return null;
 
   return (
     <div className="max-w-[1440px] mx-auto px-2 sm:px-4 pt-12 pb-32">

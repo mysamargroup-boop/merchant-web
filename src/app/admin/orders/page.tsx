@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useEffect } from "react";
 import { INITIAL_ORDERS } from "@/lib/data-mock";
 import { 
   Search, 
@@ -42,6 +43,12 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 );
 
 export default function AdminOrdersPage() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const handleWhatsAppNotify = (orderId: string, phone: string) => {
     console.log(`Sending WhatsApp notification to ${phone} for Order ${orderId}`);
     toast({
@@ -49,6 +56,20 @@ export default function AdminOrdersPage() {
       description: `Notification sent to retailer for ${orderId}`,
     });
   };
+
+  if (!mounted) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold font-headline text-slate-900">Wholesale Orders</h1>
+            <p className="text-slate-500 text-sm">Review incoming orders and update fulfillment status.</p>
+          </div>
+        </div>
+        <div className="py-20 text-center text-slate-400 font-bold">Loading dashboard...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
