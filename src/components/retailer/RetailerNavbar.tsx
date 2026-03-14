@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link";
@@ -53,6 +54,11 @@ export function RetailerNavbar() {
   const removeFromCart = useStore((state) => state.removeFromCart);
   
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [notifications, setNotifications] = useState([
+    { id: 1, title: "Order Confirmed", desc: "Order #ORD-1001 has been confirmed by the wholesaler.", time: "2 mins ago" },
+    { id: 2, title: "Price Drop", desc: "Amul Butter prices reduced for bulk orders!", time: "1 hour ago" },
+    { id: 3, title: "New Inventory", desc: "Vadilal Ice Cream fresh stock arrived.", time: "4 hours ago" },
+  ]);
 
   const subtotal = cart.reduce((acc, item) => acc + (item.wholesalePrice * item.quantity), 0);
   const totalMrp = cart.reduce((acc, item) => acc + (item.mrp * item.quantity), 0);
@@ -60,11 +66,13 @@ export function RetailerNavbar() {
   const gst = subtotal * 0.18;
   const total = subtotal + gst;
 
-  const notifications = [
-    { id: 1, title: "Order Confirmed", desc: "Order #ORD-1001 has been confirmed by the wholesaler.", time: "2 mins ago" },
-    { id: 2, title: "Price Drop", desc: "Amul Butter prices reduced for bulk orders!", time: "1 hour ago" },
-    { id: 3, title: "New Inventory", desc: "Vadilal Ice Cream fresh stock arrived.", time: "4 hours ago" },
-  ];
+  const handleClearNotifications = () => {
+    setNotifications([]);
+    toast({
+      title: "Inbox Cleared",
+      description: "All notifications have been marked as read.",
+    });
+  };
 
   const handlePlaceOrder = () => {
     if (cart.length === 0) return;
@@ -187,18 +195,32 @@ export function RetailerNavbar() {
                 <h3 className="text-white font-black text-sm">Notifications</h3>
                 <p className="text-white/70 text-[10px] font-bold uppercase tracking-widest mt-1">{notifications.length} New Updates Today</p>
               </div>
-              <div className="max-h-[300px] overflow-y-auto p-2">
-                {notifications.map((notif) => (
-                  <div key={notif.id} className="p-4 rounded-2xl hover:bg-slate-50 transition-colors cursor-pointer group">
-                    <p className="text-sm font-black text-slate-900 group-hover:text-orange-600 transition-colors">{notif.title}</p>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">{notif.desc}</p>
-                    <p className="text-[10px] text-orange-500 font-bold uppercase mt-2">{notif.time}</p>
+              <ScrollArea className="max-h-[300px] p-2 no-scrollbar">
+                {notifications.length === 0 ? (
+                  <div className="p-10 text-center space-y-2">
+                    <p className="text-sm font-black text-slate-900">Inbox Empty</p>
+                    <p className="text-xs text-slate-400">You're all caught up!</p>
                   </div>
-                ))}
-              </div>
-              <button className="w-full py-4 text-[10px] font-black text-slate-400 hover:text-orange-500 transition-colors bg-slate-50/50 uppercase tracking-widest">
-                Clear All Notifications
-              </button>
+                ) : (
+                  <div className="space-y-1">
+                    {notifications.map((notif) => (
+                      <div key={notif.id} className="p-4 rounded-2xl hover:bg-slate-50 transition-colors cursor-pointer group">
+                        <p className="text-sm font-black text-slate-900 group-hover:text-orange-600 transition-colors">{notif.title}</p>
+                        <p className="text-xs text-slate-500 mt-1 leading-relaxed">{notif.desc}</p>
+                        <p className="text-[10px] text-orange-500 font-bold uppercase mt-2">{notif.time}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </ScrollArea>
+              {notifications.length > 0 && (
+                <button 
+                  onClick={handleClearNotifications}
+                  className="w-full py-4 text-[10px] font-black text-slate-400 hover:text-orange-500 transition-colors bg-slate-50/50 uppercase tracking-widest border-t"
+                >
+                  Clear All Notifications
+                </button>
+              )}
             </PopoverContent>
           </Popover>
 
