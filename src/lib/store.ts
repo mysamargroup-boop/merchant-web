@@ -13,6 +13,7 @@ interface AppState {
   searchQuery: string;
   isProfileOpen: boolean;
   isSettingsOpen: boolean;
+  isCartOpen: boolean;
   merchantPoints: number;
   addToCart: (product: Product, quantity: number) => void;
   removeFromCart: (productId: string) => void;
@@ -23,6 +24,7 @@ interface AppState {
   setSearchQuery: (query: string) => void;
   setProfileOpen: (open: boolean) => void;
   setSettingsOpen: (open: boolean) => void;
+  setCartOpen: (open: boolean) => void;
   addPoints: (amount: number) => void;
 }
 
@@ -35,6 +37,7 @@ export const useStore = create<AppState>()(
       searchQuery: '',
       isProfileOpen: false,
       isSettingsOpen: false,
+      isCartOpen: false,
       merchantPoints: 1250,
       addToCart: (product, quantity) =>
         set((state) => {
@@ -44,9 +47,10 @@ export const useStore = create<AppState>()(
               cart: state.cart.map((item) =>
                 item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item
               ),
+              isCartOpen: true,
             };
           }
-          return { cart: [...state.cart, { ...product, quantity }] };
+          return { cart: [...state.cart, { ...product, quantity }], isCartOpen: true };
         }),
       removeFromCart: (productId) =>
         set((state) => ({
@@ -57,7 +61,7 @@ export const useStore = create<AppState>()(
         set((state) => {
           const exists = state.wishlist.some((item) => item.id === product.id);
           if (exists) {
-            return { wishlist: state.wishlist.filter((item) => item.id !== productId) };
+            return { wishlist: state.wishlist.filter((item) => item.id !== product.id) };
           }
           return { wishlist: [...state.wishlist, product] };
         }),
@@ -72,6 +76,7 @@ export const useStore = create<AppState>()(
       setSearchQuery: (query) => set({ searchQuery: query }),
       setProfileOpen: (open) => set({ isProfileOpen: open }),
       setSettingsOpen: (open) => set({ isSettingsOpen: open }),
+      setCartOpen: (open) => set({ isCartOpen: open }),
       addPoints: (amount) => set((state) => ({ merchantPoints: state.merchantPoints + amount })),
     }),
     {

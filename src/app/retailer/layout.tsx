@@ -18,14 +18,15 @@ export default function RetailerLayout({
   const cartTotal = cart.reduce((acc, item) => acc + (item.wholesalePrice * item.quantity), 0);
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
   const setProfileOpen = useStore((state) => state.setProfileOpen);
+  const setCartOpen = useStore((state) => state.setCartOpen);
   
   const [isNavExpanded, setIsNavExpanded] = useState(false);
 
   const navItems = [
     { label: 'Home', icon: Home, href: '/retailer/catalog' },
     { label: 'Orders', icon: ShoppingBag, href: '/retailer/orders' },
-    { label: 'Wishlist', icon: Heart, href: '/retailer/wishlist' }, // Corrected Wishlist Icon
-    { label: 'Profile', icon: User, href: 'profile' }, // Identifier for profile action
+    { label: 'Wishlist', icon: Heart, href: '/retailer/wishlist' },
+    { label: 'Profile', icon: User, href: 'profile' },
   ];
 
   const handleNavClick = (item: typeof navItems[0]) => {
@@ -149,7 +150,7 @@ export default function RetailerLayout({
           <div className="relative group flex flex-col items-center px-2 -mt-12 md:-mt-0 md:px-0 order-first md:order-none">
             <motion.button
               layout
-              onClick={() => setIsNavExpanded(!isNavExpanded)}
+              onClick={() => setCartOpen(true)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="bg-gradient-to-br from-orange-500 to-red-600 p-4 rounded-full shadow-2xl shadow-orange-300 text-white flex items-center justify-center relative border-[4px] border-white z-20"
@@ -162,7 +163,7 @@ export default function RetailerLayout({
               )}
             </motion.button>
             <button 
-              onClick={() => router.push('/retailer/cart')}
+              onClick={() => setCartOpen(true)}
               className="mt-1.5 text-center bg-white/90 backdrop-blur-md px-3 py-0.5 rounded-full border border-white/50 shadow-sm md:hidden"
             >
                <span className="text-[8px] font-black text-orange-600 uppercase tracking-widest block leading-none whitespace-nowrap">₹{cartTotal.toLocaleString()}</span>

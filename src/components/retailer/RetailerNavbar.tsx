@@ -1,10 +1,12 @@
 "use client"
 
 import Link from "next/link";
-import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu, User, Settings, LogOut, Package, LayoutGrid, MapPin, Phone, Mail, ShieldCheck, Moon, Zap, Award } from "lucide-react";
+import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu, User, Settings, LogOut, Package, LayoutGrid, MapPin, Phone, Mail, ShieldCheck, Moon, Zap, Award, Trash2, ChevronRight, TrendingUp, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
 import { useState } from "react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   Sheet,
   SheetContent,
@@ -20,10 +22,25 @@ import {
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { toast } from "@/hooks/use-toast";
+
+const WhatsAppIcon = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.438 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+  </svg>
+);
 
 export function RetailerNavbar() {
+  const router = useRouter();
   const wishlistCount = useStore((state) => state.wishlist.length);
-  const cartCount = useStore((state) => state.cart.length);
+  const cart = useStore((state) => state.cart);
+  const cartCount = cart.length;
   const merchantPoints = useStore((state) => state.merchantPoints);
   const searchQuery = useStore((state) => state.searchQuery);
   const setSearchQuery = useStore((state) => state.setSearchQuery);
@@ -31,8 +48,17 @@ export function RetailerNavbar() {
   const setProfileOpen = useStore((state) => state.setProfileOpen);
   const isSettingsOpen = useStore((state) => state.isSettingsOpen);
   const setSettingsOpen = useStore((state) => state.setSettingsOpen);
+  const isCartOpen = useStore((state) => state.isCartOpen);
+  const setCartOpen = useStore((state) => state.setCartOpen);
+  const removeFromCart = useStore((state) => state.removeFromCart);
   
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const subtotal = cart.reduce((acc, item) => acc + (item.wholesalePrice * item.quantity), 0);
+  const totalMrp = cart.reduce((acc, item) => acc + (item.mrp * item.quantity), 0);
+  const savings = totalMrp - subtotal;
+  const gst = subtotal * 0.18;
+  const total = subtotal + gst;
 
   const notifications = [
     { id: 1, title: "Order Confirmed", desc: "Order #ORD-1001 has been confirmed by the wholesaler.", time: "2 mins ago" },
@@ -40,10 +66,28 @@ export function RetailerNavbar() {
     { id: 3, title: "New Inventory", desc: "Vadilal Ice Cream fresh stock arrived.", time: "4 hours ago" },
   ];
 
+  const handlePlaceOrder = () => {
+    if (cart.length === 0) return;
+    setCartOpen(false);
+    const orderDetails = cart.map(item => `- ${item.name} (${item.quantity} units) @ ₹${item.wholesalePrice}`).join('\n');
+    const message = `Hello Wholesale Mart!\n\nI want to place a new order:\n\n${orderDetails}\n\nSubtotal: ₹${subtotal.toLocaleString()}\nGST (18%): ₹${gst.toLocaleString()}\nTotal Amount: ₹${total.toLocaleString()}\n\n_I am saving ₹${savings.toLocaleString()} on this wholesale purchase!_\n\nPlease confirm my order.`;
+    const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+    
+    toast({
+      title: "Generating Order...",
+      description: "Redirecting to WhatsApp for confirmation.",
+    });
+
+    setTimeout(() => {
+      window.open(whatsappUrl, '_blank');
+      router.push('/retailer/order-success');
+    }, 500);
+  };
+
   const closeSidebar = () => setIsSidebarOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-100">
+    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100 transition-all">
       <div className="flex items-center px-4 py-4 justify-between gap-4 max-w-[1440px] mx-auto">
         <div className="flex items-center gap-4">
           <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
@@ -52,7 +96,7 @@ export function RetailerNavbar() {
                 <Menu className="h-6 w-6" />
               </button>
             </SheetTrigger>
-            <SheetContent side="left" className="rounded-r-2xl border-none shadow-2xl p-0 overflow-hidden">
+            <SheetContent side="left" className="rounded-r-[2.5rem] border-none shadow-2xl p-0 overflow-hidden">
               <div className="flex flex-col h-full bg-white">
                 <SheetHeader className="p-8 border-b bg-slate-50/50">
                   <SheetTitle className="flex items-center gap-3">
@@ -71,9 +115,9 @@ export function RetailerNavbar() {
                         <p className="text-sm font-black text-orange-900">{merchantPoints}</p>
                       </div>
                     </div>
-                    <Link href="/retailer/loyalty" onClick={closeSidebar} className="p-2 bg-white rounded-xl text-orange-500 shadow-sm">
+                    <button onClick={closeSidebar} className="p-2 bg-white rounded-xl text-orange-500 shadow-sm">
                       <Zap className="h-4 w-4 fill-current" />
-                    </Link>
+                    </button>
                   </div>
 
                   <div className="space-y-1">
@@ -105,8 +149,8 @@ export function RetailerNavbar() {
             </SheetContent>
           </Sheet>
           
-          <Link href="/retailer/catalog" className="flex items-center gap-2">
-            <div className="bg-gradient-to-br from-orange-500 to-red-600 p-2 rounded-2xl text-white shadow-lg shadow-orange-200">
+          <Link href="/retailer/catalog" className="flex items-center gap-2 group">
+            <div className="bg-gradient-to-br from-orange-500 to-red-600 p-2 rounded-2xl text-white shadow-lg shadow-orange-200 group-hover:scale-105 transition-transform">
               <Store className="h-5 w-5" />
             </div>
             <h1 className="text-xl font-black tracking-tight text-slate-900 hidden sm:block">Wholesale<span className="text-orange-500">Mart</span></h1>
@@ -138,7 +182,7 @@ export function RetailerNavbar() {
             <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all border-none">
               <Heart className={`h-6 w-6 ${wishlistCount > 0 ? 'fill-primary text-primary' : ''}`} />
               {wishlistCount > 0 && (
-                <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white">
+                <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white animate-in zoom-in">
                   {wishlistCount}
                 </span>
               )}
@@ -150,42 +194,136 @@ export function RetailerNavbar() {
               <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all border-none">
                 <Bell className="h-6 w-6" />
                 {notifications.length > 0 && (
-                  <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white">
+                  <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white animate-in zoom-in">
                     {notifications.length}
                   </span>
                 )}
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-80 p-0 rounded-3xl border-none shadow-2xl overflow-hidden mt-2" align="end">
-              <div className="bg-gradient-to-r from-orange-500 to-red-600 p-4">
+            <PopoverContent className="w-80 p-0 rounded-[2rem] border-none shadow-2xl overflow-hidden mt-2" align="end">
+              <div className="bg-gradient-to-r from-orange-500 to-red-600 p-5">
                 <h3 className="text-white font-black text-sm">Notifications</h3>
                 <p className="text-white/70 text-[10px] font-bold uppercase tracking-widest mt-1">{notifications.length} New Updates Today</p>
               </div>
-              <div className="max-h-[300px] overflow-y-auto">
+              <div className="max-h-[300px] overflow-y-auto p-2">
                 {notifications.map((notif) => (
-                  <div key={notif.id} className="p-4 border-b hover:bg-slate-50 transition-colors cursor-pointer">
-                    <p className="text-sm font-black text-slate-900">{notif.title}</p>
+                  <div key={notif.id} className="p-4 rounded-2xl hover:bg-slate-50 transition-colors cursor-pointer group">
+                    <p className="text-sm font-black text-slate-900 group-hover:text-orange-600 transition-colors">{notif.title}</p>
                     <p className="text-xs text-slate-500 mt-1 leading-relaxed">{notif.desc}</p>
                     <p className="text-[10px] text-orange-500 font-bold uppercase mt-2">{notif.time}</p>
                   </div>
                 ))}
               </div>
-              <button className="w-full py-3 text-xs font-black text-slate-400 hover:text-orange-500 transition-colors bg-slate-50/50">
+              <button className="w-full py-4 text-[10px] font-black text-slate-400 hover:text-orange-500 transition-colors bg-slate-50/50 uppercase tracking-widest">
                 Clear All Notifications
               </button>
             </PopoverContent>
           </Popover>
 
-          <Link href="/retailer/cart">
-            <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all border-none">
-              <ShoppingBag className="h-6 w-6" />
-              {cartCount > 0 && (
-                <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white">
-                  {cartCount}
-                </span>
-              )}
-            </Button>
-          </Link>
+          {/* SIDE CART SHEET */}
+          <Sheet open={isCartOpen} onOpenChange={setCartOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all border-none">
+                <ShoppingBag className="h-6 w-6" />
+                {cartCount > 0 && (
+                  <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-black text-white border-2 border-white animate-in zoom-in">
+                    {cartCount}
+                  </span>
+                )}
+              </Button>
+            </SheetTrigger>
+            <SheetContent className="w-full sm:max-w-md p-0 border-none shadow-2xl rounded-l-[3rem]">
+              <div className="h-full flex flex-col bg-white">
+                <SheetHeader className="p-8 border-b bg-slate-50/50">
+                  <div className="flex items-center justify-between">
+                    <SheetTitle className="text-2xl font-black text-slate-900 tracking-tight">Your Cart</SheetTitle>
+                    <span className="bg-orange-100 text-orange-600 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">
+                      {cartCount} Items
+                    </span>
+                  </div>
+                  <SheetDescription className="text-slate-500 font-medium">Verify your bulk items before finalizing.</SheetDescription>
+                </SheetHeader>
+
+                <ScrollArea className="flex-1 p-6">
+                  {cart.length === 0 ? (
+                    <div className="h-[60vh] flex flex-col items-center justify-center text-center space-y-6">
+                      <div className="bg-slate-50 p-10 rounded-[2.5rem] shadow-inner">
+                        <ShoppingBag className="h-16 w-16 text-slate-200" />
+                      </div>
+                      <div className="space-y-2">
+                        <p className="text-xl font-black text-slate-900">Cart is Empty</p>
+                        <p className="text-sm text-slate-500 max-w-[200px]">Browse our catalog to add wholesale items.</p>
+                      </div>
+                      <Button onClick={() => setCartOpen(false)} className="rounded-2xl h-12 px-8 font-black bg-orange-500 text-white border-none shadow-lg">Start Shopping</Button>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {cart.map((item) => (
+                        <div key={item.id} className="flex gap-4 p-4 rounded-3xl bg-white border border-slate-100 shadow-sm group hover:border-orange-100 transition-all">
+                          <div className="size-20 relative bg-slate-50 rounded-2xl border border-slate-100 p-2 overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+                            <Image src={item.imageUrl} alt={item.name} fill className="object-contain" />
+                          </div>
+                          <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+                            <div>
+                              <p className="text-sm font-black text-slate-900 line-clamp-1 leading-tight">{item.name}</p>
+                              <p className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-widest">{item.packSize}</p>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <p className="text-sm font-black text-orange-600">₹{item.wholesalePrice} <span className="text-slate-400 text-[10px] font-medium tracking-normal ml-1">x {item.quantity}</span></p>
+                              <button 
+                                onClick={() => removeFromCart(item.id)}
+                                className="p-2 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all active:scale-90"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </ScrollArea>
+
+                {cart.length > 0 && (
+                  <div className="p-8 border-t bg-slate-50/50 space-y-6">
+                    {/* Savings Highlight */}
+                    <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-2xl flex items-center gap-3">
+                      <div className="bg-emerald-500 p-2 rounded-xl text-white">
+                        <TrendingUp className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <p className="text-[9px] font-black uppercase text-emerald-600 tracking-widest">Wholesale Savings</p>
+                        <p className="text-xs font-bold text-emerald-900">Saving ₹{savings.toLocaleString()} on this order!</p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex justify-between text-xs font-bold">
+                        <span className="text-slate-500">Subtotal</span>
+                        <span className="text-slate-900">₹{subtotal.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between text-xs font-bold">
+                        <span className="text-slate-500">GST (18%)</span>
+                        <span className="text-slate-900">₹{gst.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between items-center pt-3 border-t">
+                        <div>
+                          <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Total Payable</p>
+                          <p className="text-2xl font-black text-orange-600 tracking-tighter">₹{total.toLocaleString()}</p>
+                        </div>
+                        <Button 
+                          onClick={handlePlaceOrder}
+                          className="h-14 px-8 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 text-white font-black text-sm shadow-xl shadow-orange-200 border-none transition-all active:scale-95 gap-2"
+                        >
+                          <WhatsAppIcon className="h-5 w-5" /> Order Now
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
 
           <div className="hidden lg:flex items-center gap-2 border-l pl-2 ml-2">
             <Button variant="ghost" size="icon" className="rounded-2xl border-none" onClick={() => setProfileOpen(true)}>
@@ -215,7 +353,7 @@ export function RetailerNavbar() {
 
       {/* RETAILER PROFILE SHEET */}
       <Sheet open={isProfileOpen} onOpenChange={setProfileOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden">
+        <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden rounded-l-[3rem]">
           <div className="h-full flex flex-col bg-white">
             <div className="bg-gradient-to-br from-orange-500 to-red-600 p-8 pb-16 relative">
               <SheetHeader className="text-white text-left">
@@ -281,14 +419,14 @@ export function RetailerNavbar() {
                   </div>
                 </div>
               </div>
-              <Button className="w-full h-14 rounded-2xl bg-slate-900 font-black text-sm uppercase tracking-widest mt-auto text-white border-none">Edit Profile Details</Button>
+              <Button className="w-full h-14 rounded-2xl bg-slate-900 font-black text-sm uppercase tracking-widest mt-auto text-white border-none transition-all hover:scale-[0.98]">Edit Profile Details</Button>
             </div>
           </div>
         </SheetContent>
       </Sheet>
 
       <Sheet open={isSettingsOpen} onOpenChange={setSettingsOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden">
+        <SheetContent side="right" className="w-full sm:max-w-md border-none p-0 overflow-hidden rounded-l-[3rem]">
           <div className="h-full flex flex-col bg-slate-50">
             <SheetHeader className="p-8 bg-white border-b">
               <SheetTitle className="text-2xl font-black tracking-tight">App Settings</SheetTitle>
@@ -340,8 +478,8 @@ export function RetailerNavbar() {
 
                 <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
                   <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em]">Security</h4>
-                  <Button variant="outline" className="w-full h-12 rounded-xl font-bold justify-start border-slate-100 hover:bg-slate-50">Change Password</Button>
-                  <Button variant="outline" className="w-full h-12 rounded-xl font-bold justify-start border-slate-100 hover:bg-slate-50">Two-Factor Auth</Button>
+                  <Button variant="outline" className="w-full h-12 rounded-xl font-bold justify-start border-slate-100 hover:bg-slate-50 transition-all">Change Password</Button>
+                  <Button variant="outline" className="w-full h-12 rounded-xl font-bold justify-start border-slate-100 hover:bg-slate-50 transition-all">Two-Factor Auth</Button>
                 </div>
               </div>
               <p className="text-center text-[10px] text-slate-300 font-black uppercase tracking-[0.3em]">BharatTrade v2.4.0 (Stable)</p>
