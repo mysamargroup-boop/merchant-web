@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react";
@@ -137,7 +138,7 @@ export default function RetailerOrdersPage() {
           <ScrollArea className="max-h-[90vh] no-scrollbar">
             {selectedOrder && (
               <div className="bg-white">
-                <div className="bg-gradient-to-r from-orange-500 to-red-600 p-8 text-white relative">
+                <div className="bg-gradient-to-r from-orange-500 to-red-600 px-8 sm:px-12 py-10 text-white relative">
                   <div className="space-y-1">
                     <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-80">Wholesale Reference</p>
                     <DialogTitle className="text-3xl font-black tracking-tight">{selectedOrder.id}</DialogTitle>
@@ -147,9 +148,9 @@ export default function RetailerOrdersPage() {
                   </Badge>
                 </div>
 
-                <div className="p-8 space-y-10">
+                <div className="px-8 sm:px-12 py-10 space-y-10">
                   {/* Metadata Grid */}
-                  <div className="grid grid-cols-2 gap-6">
+                  <div className="grid grid-cols-2 gap-8">
                     <div className="space-y-1.5">
                       <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Placed On</p>
                       <div className="flex items-center gap-2 text-slate-900 font-bold">
@@ -168,15 +169,15 @@ export default function RetailerOrdersPage() {
 
                   {/* Items Table */}
                   <div className="space-y-4">
-                    <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b pb-2 flex items-center gap-2">
+                    <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b pb-3 flex items-center gap-2">
                       <Package className="h-3 w-3 text-orange-500" /> Order Inventory
                     </h4>
-                    <div className="space-y-4">
+                    <div className="space-y-5">
                       {selectedOrder.items.map((item, i) => (
                         <div key={i} className="flex items-center justify-between py-1">
                           <div className="flex-1">
                             <p className="text-sm font-black text-slate-900 leading-tight">{item.name}</p>
-                            <p className="text-[10px] text-slate-400 font-bold uppercase mt-0.5">{item.quantity} Units × ₹{item.price}</p>
+                            <p className="text-[10px] text-slate-400 font-bold uppercase mt-1">{item.quantity} Units × ₹{item.price}</p>
                           </div>
                           <p className="text-sm font-black text-slate-900 tracking-tight">₹{item.total.toLocaleString()}</p>
                         </div>
@@ -185,7 +186,7 @@ export default function RetailerOrdersPage() {
                   </div>
 
                   {/* Summary */}
-                  <div className="bg-slate-50 p-6 rounded-3xl space-y-4 border border-slate-100 shadow-inner">
+                  <div className="bg-slate-50 p-8 rounded-3xl space-y-4 border border-slate-100 shadow-inner">
                     <div className="flex justify-between text-xs font-bold text-slate-500">
                       <span>Subtotal</span>
                       <span className="text-slate-900">₹{(selectedOrder.totalAmount / 1.18).toFixed(0).toLocaleString()}</span>
@@ -195,9 +196,9 @@ export default function RetailerOrdersPage() {
                       <span className="text-slate-900">₹{(selectedOrder.totalAmount - (selectedOrder.totalAmount / 1.18)).toFixed(0).toLocaleString()}</span>
                     </div>
                     <div className="h-px bg-slate-200" />
-                    <div className="flex justify-between items-center">
+                    <div className="flex justify-between items-center pt-1">
                       <p className="text-lg font-black text-slate-900 tracking-tight uppercase">Total Payable</p>
-                      <p className="text-2xl font-black text-orange-600 tracking-tighter">₹{selectedOrder.totalAmount.toLocaleString()}</p>
+                      <p className="text-3xl font-black text-orange-600 tracking-tighter">₹{selectedOrder.totalAmount.toLocaleString()}</p>
                     </div>
                   </div>
 
