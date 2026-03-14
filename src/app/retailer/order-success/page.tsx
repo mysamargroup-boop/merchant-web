@@ -11,11 +11,13 @@ import { useStore } from "@/lib/store";
 export default function OrderSuccessPage() {
   const [orderId, setOrderId] = useState("");
   const clearCart = useStore((state) => state.clearCart);
+  const addPoints = useStore((state) => state.addPoints);
 
   useEffect(() => {
     setOrderId(`ORD-${Math.floor(Math.random() * 90000) + 10000}`);
+    addPoints(250); // Award points for placing an order
     clearCart();
-  }, [clearCart]);
+  }, [clearCart, addPoints]);
 
   return (
     <div className="max-w-[1440px] mx-auto px-2 sm:px-4 pt-12 pb-32">
@@ -49,7 +51,7 @@ export default function OrderSuccessPage() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-200/40 overflow-hidden w-full"
+            className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-200/40 overflow-hidden w-full print:shadow-none print:border-none"
           >
             <div className="p-6 sm:p-10 space-y-10">
               <div className="flex items-center justify-between border-b border-slate-50 pb-8">
@@ -92,14 +94,14 @@ export default function OrderSuccessPage() {
                 </div>
               </div>
 
-              <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100 space-y-3 relative overflow-hidden group">
+              <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100 space-y-3 relative overflow-hidden group print:bg-white">
                 <div className="absolute top-0 left-0 w-1 h-full bg-orange-500" />
                 <p className="text-xs font-bold text-slate-600 leading-relaxed italic relative z-10">
                   "Important: Please keep your GSTIN documents and payment reference ready. A proforma invoice with final tax calculations will be shared on your registered WhatsApp shortly for final authorization."
                 </p>
               </div>
 
-              <div className="pt-4">
+              <div className="pt-4 print:hidden">
                 <Button 
                   variant="outline"
                   className="w-full h-16 rounded-2xl font-black text-base gap-3 border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition-all active:scale-[0.98] group"
@@ -113,7 +115,7 @@ export default function OrderSuccessPage() {
         </div>
       </div>
 
-      <div className="mt-20 text-center space-y-4">
+      <div className="mt-20 text-center space-y-4 print:hidden">
         <p className="text-[10px] text-slate-300 font-black uppercase tracking-[0.4em]">
           BharatTrade Wholesale Logistics Pvt. Ltd.
         </p>

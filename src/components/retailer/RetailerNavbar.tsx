@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link";
-import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu, User, Settings, LogOut, Package, LayoutGrid, MapPin, Phone, Mail, ShieldCheck, Moon, Zap, Award, Trash2, ChevronRight, TrendingUp, CreditCard } from "lucide-react";
+import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu, User, Settings, LogOut, Package, LayoutGrid, MapPin, Phone, Mail, ShieldCheck, Moon, Zap, Award, Trash2, ChevronRight, TrendingUp, CreditCard, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
 import { useState } from "react";
@@ -14,6 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
   SheetDescription,
+  SheetClose,
 } from "@/components/ui/sheet";
 import {
   Popover,
@@ -106,7 +107,7 @@ export function RetailerNavbar() {
                     <span className="text-xl font-black text-slate-900 tracking-tight">Wholesale<span className="text-orange-500">Mart</span></span>
                   </SheetTitle>
                 </SheetHeader>
-                <div className="flex-1 py-8 px-4 space-y-8 overflow-y-auto">
+                <ScrollArea className="flex-1 py-8 px-4 space-y-8 no-scrollbar">
                   <div className="bg-orange-50 p-4 rounded-3xl border border-orange-100 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <Award className="h-5 w-5 text-orange-500" />
@@ -144,7 +145,7 @@ export function RetailerNavbar() {
                       <LogOut className="h-5 w-5 group-hover:translate-x-1 transition-transform" /> Logout
                     </Link>
                   </div>
-                </div>
+                </ScrollArea>
               </div>
             </SheetContent>
           </Sheet>
@@ -232,19 +233,26 @@ export function RetailerNavbar() {
                 )}
               </Button>
             </SheetTrigger>
-            <SheetContent className="w-full sm:max-w-md p-0 border-none shadow-2xl rounded-l-[3rem]">
+            <SheetContent className="w-full sm:max-w-md p-0 border-none shadow-2xl rounded-l-[3rem] [&>button]:hidden">
               <div className="h-full flex flex-col bg-white">
-                <SheetHeader className="p-8 border-b bg-slate-50/50">
-                  <div className="flex items-center justify-between">
-                    <SheetTitle className="text-2xl font-black text-slate-900 tracking-tight">Your Cart</SheetTitle>
-                    <span className="bg-orange-100 text-orange-600 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">
-                      {cartCount} Items
-                    </span>
+                <SheetHeader className="p-8 border-b bg-slate-50/50 flex flex-row items-center justify-between">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-3">
+                      <SheetTitle className="text-2xl font-black text-slate-900 tracking-tight">Your Cart</SheetTitle>
+                      <span className="bg-orange-100 text-orange-600 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">
+                        {cartCount} Items
+                      </span>
+                    </div>
+                    <SheetDescription className="text-slate-500 font-medium text-left">Verify your bulk items before finalizing.</SheetDescription>
                   </div>
-                  <SheetDescription className="text-slate-500 font-medium">Verify your bulk items before finalizing.</SheetDescription>
+                  <SheetClose asChild>
+                    <button className="size-10 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-sm border border-red-100">
+                      <X className="size-5" />
+                    </button>
+                  </SheetClose>
                 </SheetHeader>
 
-                <ScrollArea className="flex-1 p-6">
+                <ScrollArea className="flex-1 p-6 no-scrollbar">
                   {cart.length === 0 ? (
                     <div className="h-[60vh] flex flex-col items-center justify-center text-center space-y-6">
                       <div className="bg-slate-50 p-10 rounded-[2.5rem] shadow-inner">
@@ -364,7 +372,7 @@ export function RetailerNavbar() {
                 <div className="size-24 rounded-[1.5rem] bg-orange-100 flex items-center justify-center text-orange-600 font-black text-3xl">RK</div>
               </div>
             </div>
-            <div className="flex-1 mt-16 px-8 space-y-8 overflow-y-auto pb-8">
+            <div className="flex-1 mt-16 px-8 space-y-8 overflow-y-auto pb-8 no-scrollbar">
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
                   <div className="space-y-1">
@@ -432,7 +440,7 @@ export function RetailerNavbar() {
               <SheetTitle className="text-2xl font-black tracking-tight">App Settings</SheetTitle>
               <SheetDescription>Configure your wholesale experience</SheetDescription>
             </SheetHeader>
-            <div className="flex-1 p-8 space-y-8 overflow-y-auto">
+            <div className="flex-1 p-8 space-y-8 overflow-y-auto no-scrollbar">
               <div className="space-y-6">
                 <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-6">
                   <div className="flex items-center justify-between">
