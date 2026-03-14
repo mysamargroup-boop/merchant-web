@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useStore } from "@/lib/store";
@@ -8,6 +9,7 @@ import Link from "next/link";
 import { toast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { generateInvoicePDF } from "@/lib/invoice-generator";
 
 const WhatsAppIcon = ({ className }: { className?: string }) => (
   <svg
@@ -48,22 +50,44 @@ export default function CartPage() {
     }, 1000);
   };
 
-  const generateSimplePDF = () => {
-    window.print();
+  const downloadQuote = () => {
+    if (cart.length === 0) return;
+    
+    const mockOrder = {
+      id: `QUOTE-${Math.floor(Math.random() * 9000) + 1000}`,
+      items: cart.map(item => ({
+        name: item.name,
+        quantity: item.quantity,
+        price: item.wholesalePrice,
+        total: item.wholesalePrice * item.quantity
+      })),
+      totalAmount: total,
+      createdAt: new Date().toISOString(),
+      retailerName: "Rajesh Kumar",
+      retailerPhone: "+91 98765 43210",
+      status: "DRAFT QUOTE"
+    };
+
+    generateInvoicePDF(mockOrder);
+    
+    toast({
+      title: "Quote Downloaded",
+      description: "A professional quote PDF has been saved to your device.",
+    });
   };
 
   if (cart.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[70vh] space-y-8 px-6">
-        <div className="bg-slate-50 p-12 rounded-[3.5rem] shadow-inner">
-          <ShoppingBag className="h-20 w-20 text-slate-200" />
+        <div className="bg-slate-50 dark:bg-slate-900 p-12 rounded-[3.5rem] shadow-inner">
+          <ShoppingBag className="h-20 w-20 text-slate-200 dark:text-slate-800" />
         </div>
         <div className="text-center space-y-3">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">Your Cart is Empty</h2>
+          <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Your Cart is Empty</h2>
           <p className="text-slate-500 font-medium max-w-[240px] mx-auto">Browse our premium wholesale catalog to add items.</p>
         </div>
         <Link href="/retailer/catalog">
-          <Button className="rounded-3xl h-14 px-10 font-black text-lg bg-gradient-to-r from-orange-500 to-red-600 text-white shadow-xl shadow-orange-100 border-none transition-all active:scale-95">Start Shopping</Button>
+          <Button className="rounded-3xl h-14 px-10 font-black text-lg bg-gradient-to-r from-orange-500 to-red-600 text-white shadow-xl shadow-orange-100 dark:shadow-black/20 border-none transition-all active:scale-95">Start Shopping</Button>
         </Link>
       </div>
     );
@@ -76,14 +100,14 @@ export default function CartPage() {
         <div className="relative flex items-center justify-between h-10">
           <button 
             onClick={() => router.back()} 
-            className="flex items-center gap-1 text-slate-600 hover:text-orange-500 transition-all active:scale-95 z-10"
+            className="flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-orange-500 transition-all active:scale-95 z-10"
           >
             <ChevronLeft className="h-4 w-4" />
             <span className="text-[10px] font-black uppercase tracking-widest">Back</span>
           </button>
           
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Order Review</h1>
+            <h1 className="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight">Order Review</h1>
           </div>
           <div className="w-12 z-10" />
         </div>
@@ -93,18 +117,18 @@ export default function CartPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Cart Items List */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="bg-emerald-50 border border-emerald-100 p-5 rounded-[2rem] flex items-center justify-between mb-6 shadow-sm">
+          <div className="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 p-5 rounded-[2rem] flex items-center justify-between mb-6 shadow-sm">
             <div className="flex items-center gap-4">
               <div className="bg-emerald-500 p-2.5 rounded-2xl text-white">
                 <TrendingUp className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase text-emerald-600 tracking-widest">Wholesale Benefit</p>
-                <p className="text-sm font-bold text-emerald-900">You are saving ₹{savings.toLocaleString()} on this order!</p>
+                <p className="text-[10px] font-black uppercase text-emerald-600 dark:text-emerald-400 tracking-widest">Wholesale Benefit</p>
+                <p className="text-sm font-bold text-emerald-900 dark:text-emerald-100">You are saving ₹{savings.toLocaleString()} on this order!</p>
               </div>
             </div>
             <div className="hidden sm:block">
-               <span className="text-[10px] font-black bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full uppercase tracking-tighter">B2B Verified</span>
+               <span className="text-[10px] font-black bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 px-3 py-1 rounded-full uppercase tracking-tighter">B2B Verified</span>
             </div>
           </div>
 
@@ -115,27 +139,27 @@ export default function CartPage() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 20 }}
-                className="bg-white p-5 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-200/30 flex gap-6 group hover:border-orange-100 transition-all"
+                className="bg-white dark:bg-slate-900 p-5 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/30 dark:shadow-black/20 flex gap-6 group hover:border-orange-100 dark:hover:border-orange-500 transition-all"
               >
-                <div className="h-24 w-24 bg-slate-50 rounded-2xl overflow-hidden shrink-0 relative border border-slate-100 group-hover:scale-105 transition-transform">
+                <div className="h-24 w-24 bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shrink-0 relative border border-slate-100 dark:border-slate-700 group-hover:scale-105 transition-transform">
                   <Image src={item.imageUrl} alt={item.name} fill className="object-contain p-3" />
                 </div>
                 <div className="flex-1 flex flex-col justify-between py-1">
                   <div className="space-y-1">
-                    <h3 className="text-base font-semibold text-slate-900 leading-tight line-clamp-1 tracking-tight">{item.name}</h3>
+                    <h3 className="text-base font-semibold text-slate-900 dark:text-white leading-tight line-clamp-1 tracking-tight">{item.name}</h3>
                     <div className="flex items-center gap-2">
-                      <span className="text-[9px] text-slate-400 font-black uppercase tracking-widest bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">{item.packSize}</span>
-                      <span className="text-[9px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-md">Save ₹{item.mrp - item.wholesalePrice} / unit</span>
+                      <span className="text-[9px] text-slate-400 dark:text-slate-500 font-black uppercase tracking-widest bg-slate-50 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-100 dark:border-slate-700">{item.packSize}</span>
+                      <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-md">Save ₹{item.mrp - item.wholesalePrice} / unit</span>
                     </div>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="text-lg font-black text-orange-600 tracking-tighter">
                       ₹{item.wholesalePrice.toLocaleString()} 
-                      <span className="text-[11px] text-slate-400 font-medium ml-1 tracking-normal">x {item.quantity}</span>
+                      <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium ml-1 tracking-normal">x {item.quantity}</span>
                     </div>
                     <button 
                       onClick={() => removeFromCart(item.id)}
-                      className="p-3 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-2xl transition-all active:scale-90"
+                      className="p-3 text-slate-300 dark:text-slate-600 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-2xl transition-all active:scale-90"
                     >
                       <Trash2 className="h-5 w-5" />
                     </button>
@@ -148,35 +172,35 @@ export default function CartPage() {
 
         {/* Order Breakdown - Right Side on Desktop */}
         <div className="lg:col-span-5">
-          <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-2xl shadow-slate-200/40 space-y-8 sticky top-24">
-            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2 pb-4 border-b">
+          <div className="bg-white dark:bg-slate-900 p-8 rounded-[3rem] border border-slate-100 dark:border-slate-800 shadow-2xl shadow-slate-200/40 dark:shadow-black/40 space-y-8 sticky top-24">
+            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 flex items-center gap-2 pb-4 border-b dark:border-slate-800">
               <CreditCard className="h-4 w-4 text-orange-500" /> Transaction Breakdown
             </h3>
             
             <div className="space-y-5">
               <div className="flex justify-between text-sm">
-                <span className="text-slate-500 font-semibold tracking-tight">Catalog MRP Total</span>
-                <span className="font-bold text-slate-400 line-through">₹{totalMrp.toLocaleString()}</span>
+                <span className="text-slate-500 dark:text-slate-400 font-semibold tracking-tight">Catalog MRP Total</span>
+                <span className="font-bold text-slate-400 dark:text-slate-600 line-through">₹{totalMrp.toLocaleString()}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-slate-500 font-semibold tracking-tight">Wholesale Subtotal</span>
-                <span className="font-bold text-slate-900">₹{subtotal.toLocaleString()}</span>
+                <span className="text-slate-500 dark:text-slate-400 font-semibold tracking-tight">Wholesale Subtotal</span>
+                <span className="font-bold text-slate-900 dark:text-white">₹{subtotal.toLocaleString()}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-slate-500 font-semibold tracking-tight">GST Analysis (18%)</span>
-                <span className="font-bold text-slate-900">₹{gst.toLocaleString()}</span>
+                <span className="text-slate-500 dark:text-slate-400 font-semibold tracking-tight">GST Analysis (18%)</span>
+                <span className="font-bold text-slate-900 dark:text-white">₹{gst.toLocaleString()}</span>
               </div>
               <div className="flex justify-between text-sm items-center">
-                <span className="text-slate-500 font-semibold tracking-tight">Wholesale Delivery</span>
-                <span className="text-[10px] font-black bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full uppercase tracking-widest border border-emerald-200">Complimentary</span>
+                <span className="text-slate-500 dark:text-slate-400 font-semibold tracking-tight">Wholesale Delivery</span>
+                <span className="text-[10px] font-black bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 px-3 py-1 rounded-full uppercase tracking-widest border border-emerald-200 dark:border-emerald-500/30">Complimentary</span>
               </div>
               
-              <div className="h-px bg-slate-50 my-2" />
+              <div className="h-px bg-slate-50 dark:bg-slate-800 my-2" />
               
               <div className="flex justify-between items-center">
                 <div>
-                  <span className="font-black text-slate-900 text-xl block leading-none mb-1 tracking-tight">Grand Total</span>
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Post-Tax Payable</span>
+                  <span className="font-black text-slate-900 dark:text-white text-xl block leading-none mb-1 tracking-tight">Grand Total</span>
+                  <span className="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-widest">Post-Tax Payable</span>
                 </div>
                 <span className="font-black text-4xl text-orange-600 tracking-tighter">₹{total.toLocaleString()}</span>
               </div>
@@ -185,16 +209,16 @@ export default function CartPage() {
             <div className="flex flex-col gap-4">
               <Button 
                 onClick={handlePlaceOrder}
-                className="w-full h-16 rounded-3xl font-black text-base bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-95 text-white gap-3 shadow-2xl shadow-orange-200 transition-all active:scale-[0.98] border-none"
+                className="w-full h-16 rounded-3xl font-black text-base bg-gradient-to-r from-orange-500 to-red-600 hover:opacity-95 text-white gap-3 shadow-2xl shadow-orange-200 dark:shadow-black/40 transition-all active:scale-[0.98] border-none"
               >
                 <WhatsAppIcon className="h-6 w-6" /> Confirm on WhatsApp
               </Button>
               <Button 
                 variant="outline"
-                onClick={generateSimplePDF}
-                className="w-full h-16 rounded-3xl font-black text-base gap-3 border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition-all active:scale-[0.98] group"
+                onClick={downloadQuote}
+                className="w-full h-16 rounded-3xl font-black text-base gap-3 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-all active:scale-[0.98] group"
               >
-                <FileText className="h-5 w-5 text-slate-400 group-hover:text-orange-500" /> Download Quote
+                <FileText className="h-5 w-5 text-slate-400 group-hover:text-orange-500" /> Download Quote (PDF)
               </Button>
             </div>
           </div>

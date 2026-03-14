@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Order } from "@/lib/types";
+import { generateInvoicePDF } from "@/lib/invoice-generator";
 
 export default function RetailerOrdersPage() {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
@@ -43,7 +44,7 @@ export default function RetailerOrdersPage() {
             <ShoppingBag className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-black font-headline text-slate-900 tracking-tight">Your Orders</h1>
+            <h1 className="text-2xl font-black font-headline text-slate-900 dark:text-white tracking-tight">Your Orders</h1>
             <p className="text-xs text-slate-500 font-medium">Track your wholesale deliveries and reorder</p>
           </div>
         </div>
@@ -59,7 +60,7 @@ export default function RetailerOrdersPage() {
           <ShoppingBag className="h-6 w-6 text-primary" />
         </div>
         <div>
-          <h1 className="text-2xl font-black font-headline text-slate-900 tracking-tight">Your Orders</h1>
+          <h1 className="text-2xl font-black font-headline text-slate-900 dark:text-white tracking-tight">Your Orders</h1>
           <p className="text-xs text-slate-500 font-medium">Track your wholesale deliveries and reorder</p>
         </div>
       </div>
@@ -68,11 +69,11 @@ export default function RetailerOrdersPage() {
         {INITIAL_ORDERS.map((order) => (
           <Card 
             key={order.id} 
-            className="overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all cursor-pointer group rounded-[2rem]"
+            className="overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all cursor-pointer group rounded-[2rem] bg-white dark:bg-slate-900"
             onClick={() => setSelectedOrder(order)}
           >
             <CardContent className="p-0">
-              <div className="bg-slate-50/50 p-5 flex items-center justify-between border-b border-slate-100">
+              <div className="bg-slate-50/50 dark:bg-slate-800/50 p-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
                 <div className="flex flex-col">
                   <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Order ID</span>
                   <span className="font-black text-primary tracking-tight">{order.id}</span>
@@ -83,20 +84,20 @@ export default function RetailerOrdersPage() {
               </div>
               <div className="p-5 space-y-5">
                 <div className="flex items-start gap-4">
-                  <div className="h-10 w-10 rounded-2xl bg-slate-100 flex items-center justify-center shrink-0">
+                  <div className="h-10 w-10 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
                     <Clock className="h-5 w-5 text-slate-500" />
                   </div>
                   <div>
-                    <p className="text-sm font-black text-slate-900 leading-tight">Placed on {format(new Date(order.createdAt), "dd MMM yyyy")}</p>
+                    <p className="text-sm font-black text-slate-900 dark:text-white leading-tight">Placed on {format(new Date(order.createdAt), "dd MMM yyyy")}</p>
                     <p className="text-[10px] text-slate-400 font-bold uppercase mt-1">Time: {format(new Date(order.createdAt), "hh:mm a")}</p>
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-slate-50">
+                <div className="space-y-3 pt-4 border-t border-slate-50 dark:border-slate-800">
                    {order.items.slice(0, 2).map((item, idx) => (
                      <div key={idx} className="flex justify-between text-xs items-center">
-                       <span className="text-slate-600 font-bold">{item.quantity}x {item.name}</span>
-                       <span className="font-black text-slate-900">₹{item.total.toLocaleString()}</span>
+                       <span className="text-slate-600 dark:text-slate-400 font-bold">{item.quantity}x {item.name}</span>
+                       <span className="font-black text-slate-900 dark:text-white">₹{item.total.toLocaleString()}</span>
                      </div>
                    ))}
                    {order.items.length > 2 && (
@@ -104,7 +105,7 @@ export default function RetailerOrdersPage() {
                    )}
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-slate-50">
+                <div className="flex items-center justify-between pt-4 border-t border-slate-50 dark:border-slate-800">
                   <div className="flex flex-col">
                     <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Total Payable</span>
                     <span className="text-2xl font-black text-orange-600 tracking-tighter">₹{order.totalAmount.toLocaleString()}</span>
@@ -121,11 +122,11 @@ export default function RetailerOrdersPage() {
       
       {INITIAL_ORDERS.length === 0 && (
         <div className="text-center py-24 space-y-6">
-          <div className="bg-slate-50 h-24 w-24 rounded-[2.5rem] flex items-center justify-center mx-auto text-slate-200 shadow-inner">
+          <div className="bg-slate-50 dark:bg-slate-800 h-24 w-24 rounded-[2.5rem] flex items-center justify-center mx-auto text-slate-200 dark:text-slate-700 shadow-inner">
             <ShoppingBag className="h-12 w-12" />
           </div>
           <div className="space-y-2">
-            <p className="text-xl font-black text-slate-900">No orders found yet</p>
+            <p className="text-xl font-black text-slate-900 dark:text-white">No orders found yet</p>
             <p className="text-sm text-slate-500">Your wholesale journey starts here.</p>
           </div>
           <button className="h-12 px-8 rounded-2xl bg-orange-500 text-white font-black text-sm uppercase tracking-widest shadow-lg shadow-orange-100 transition-all active:scale-95">Start Shopping</button>
@@ -134,10 +135,10 @@ export default function RetailerOrdersPage() {
 
       {/* ORDER DETAILS DIALOG */}
       <Dialog open={!!selectedOrder} onOpenChange={() => setSelectedOrder(null)}>
-        <DialogContent className="max-w-xl p-0 overflow-hidden border-none rounded-[2.5rem] shadow-2xl">
+        <DialogContent className="max-w-xl p-0 overflow-hidden border-none rounded-[2.5rem] shadow-2xl dark:bg-slate-900">
           <ScrollArea className="max-h-[90vh] no-scrollbar">
             {selectedOrder && (
-              <div className="bg-white">
+              <div className="bg-white dark:bg-slate-900">
                 <div className="bg-gradient-to-r from-orange-500 to-red-600 px-8 sm:px-12 py-10 text-white relative">
                   <div className="space-y-1">
                     <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-80">Wholesale Reference</p>
@@ -153,14 +154,14 @@ export default function RetailerOrdersPage() {
                   <div className="grid grid-cols-2 gap-8">
                     <div className="space-y-1.5">
                       <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Placed On</p>
-                      <div className="flex items-center gap-2 text-slate-900 font-bold">
+                      <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold">
                         <Clock className="h-4 w-4 text-orange-500" />
                         <span className="text-sm">{format(new Date(selectedOrder.createdAt), "dd MMM, hh:mm a")}</span>
                       </div>
                     </div>
                     <div className="space-y-1.5">
                       <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Merchant Destination</p>
-                      <div className="flex items-center gap-2 text-slate-900 font-bold">
+                      <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold">
                         <MapPin className="h-4 w-4 text-orange-500" />
                         <span className="text-sm truncate">Sagar, MP</span>
                       </div>
@@ -169,44 +170,47 @@ export default function RetailerOrdersPage() {
 
                   {/* Items Table */}
                   <div className="space-y-4">
-                    <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b pb-3 flex items-center gap-2">
+                    <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b dark:border-slate-800 pb-3 flex items-center gap-2">
                       <Package className="h-3 w-3 text-orange-500" /> Order Inventory
                     </h4>
                     <div className="space-y-5">
                       {selectedOrder.items.map((item, i) => (
                         <div key={i} className="flex items-center justify-between py-1">
                           <div className="flex-1">
-                            <p className="text-sm font-black text-slate-900 leading-tight">{item.name}</p>
+                            <p className="text-sm font-black text-slate-900 dark:text-white leading-tight">{item.name}</p>
                             <p className="text-[10px] text-slate-400 font-bold uppercase mt-1">{item.quantity} Units × ₹{item.price}</p>
                           </div>
-                          <p className="text-sm font-black text-slate-900 tracking-tight">₹{item.total.toLocaleString()}</p>
+                          <p className="text-sm font-black text-slate-900 dark:text-white tracking-tight">₹{item.total.toLocaleString()}</p>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Summary */}
-                  <div className="bg-slate-50 p-8 rounded-3xl space-y-4 border border-slate-100 shadow-inner">
+                  <div className="bg-slate-50 dark:bg-slate-800/50 p-8 rounded-3xl space-y-4 border border-slate-100 dark:border-slate-800 shadow-inner">
                     <div className="flex justify-between text-xs font-bold text-slate-500">
                       <span>Subtotal</span>
-                      <span className="text-slate-900">₹{(selectedOrder.totalAmount / 1.18).toFixed(0).toLocaleString()}</span>
+                      <span className="text-slate-900 dark:text-white">₹{(selectedOrder.totalAmount / 1.18).toFixed(0).toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between text-xs font-bold text-slate-500">
                       <span>GST (18%)</span>
-                      <span className="text-slate-900">₹{(selectedOrder.totalAmount - (selectedOrder.totalAmount / 1.18)).toFixed(0).toLocaleString()}</span>
+                      <span className="text-slate-900 dark:text-white">₹{(selectedOrder.totalAmount - (selectedOrder.totalAmount / 1.18)).toFixed(0).toLocaleString()}</span>
                     </div>
-                    <div className="h-px bg-slate-200" />
+                    <div className="h-px bg-slate-200 dark:bg-slate-700" />
                     <div className="flex justify-between items-center pt-1">
-                      <p className="text-lg font-black text-slate-900 tracking-tight uppercase">Total Payable</p>
+                      <p className="text-lg font-black text-slate-900 dark:text-white tracking-tight uppercase">Total Payable</p>
                       <p className="text-3xl font-black text-orange-600 tracking-tighter">₹{selectedOrder.totalAmount.toLocaleString()}</p>
                     </div>
                   </div>
 
                   <div className="flex flex-col gap-3 pt-2">
-                    <button className="w-full h-14 rounded-2xl bg-slate-900 text-white font-black text-sm uppercase tracking-widest shadow-xl shadow-slate-200 transition-all active:scale-95 flex items-center justify-center gap-2" onClick={() => window.print()}>
+                    <button 
+                      className="w-full h-14 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-sm uppercase tracking-widest shadow-xl shadow-slate-200 dark:shadow-black/20 transition-all active:scale-95 flex items-center justify-center gap-2" 
+                      onClick={() => generateInvoicePDF(selectedOrder)}
+                    >
                       <FileText className="h-4 w-4" /> Download Digital Invoice
                     </button>
-                    <button onClick={() => setSelectedOrder(null)} className="w-full h-14 rounded-2xl bg-white border border-slate-200 text-slate-500 font-black text-sm uppercase tracking-widest transition-all hover:bg-slate-50">
+                    <button onClick={() => setSelectedOrder(null)} className="w-full h-14 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 font-black text-sm uppercase tracking-widest transition-all hover:bg-slate-50 dark:hover:bg-slate-700">
                       Close Summary
                     </button>
                   </div>
