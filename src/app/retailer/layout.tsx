@@ -1,3 +1,4 @@
+
 "use client"
 
 import { RetailerNavbar } from "@/components/retailer/RetailerNavbar";
@@ -6,6 +7,7 @@ import { Home, ShoppingBag, User, ShoppingCart, Heart, Mail, Phone, MapPin, Face
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function RetailerLayout({
   children,
@@ -27,6 +29,20 @@ export default function RetailerLayout({
     { label: 'Orders', icon: ShoppingBag, href: '/retailer/orders' },
     { label: 'Wishlist', icon: Heart, href: '/retailer/wishlist' },
     { label: 'Profile', icon: User, href: 'profile' },
+  ];
+
+  const quickLinks = [
+    { label: 'Catalog', href: '/retailer/catalog' },
+    { label: 'My Orders', href: '/retailer/orders' },
+    { label: 'Wishlist', href: '/retailer/wishlist' },
+    { label: 'Bulk Discounts', href: '/retailer/catalog' },
+  ];
+
+  const supportLinks = [
+    { label: 'Privacy Policy', href: '/retailer/privacy' },
+    { label: 'Terms of Service', href: '/retailer/terms' },
+    { label: 'Shipping Info', href: '/retailer/shipping' },
+    { label: 'Returns', href: '/retailer/returns' },
   ];
 
   const handleNavClick = (item: typeof navItems[0]) => {
@@ -79,8 +95,10 @@ export default function RetailerLayout({
           <div className="space-y-6">
             <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Quick Links</h3>
             <nav className="flex flex-col gap-4">
-              {['Catalog', 'My Orders', 'Wishlist', 'Bulk Discounts'].map((link) => (
-                <button key={link} className="text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-orange-500 transition-colors text-center md:text-left">{link}</button>
+              {quickLinks.map((link) => (
+                <Link key={link.label} href={link.href} className="text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-orange-500 transition-colors text-center md:text-left">
+                  {link.label}
+                </Link>
               ))}
             </nav>
           </div>
@@ -88,8 +106,10 @@ export default function RetailerLayout({
           <div className="space-y-6">
             <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Support</h3>
             <nav className="flex flex-col gap-4">
-              {['Privacy Policy', 'Terms of Service', 'Shipping Info', 'Returns'].map((link) => (
-                <button key={link} className="text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-orange-500 transition-colors text-center md:text-left">{link}</button>
+              {supportLinks.map((link) => (
+                <Link key={link.label} href={link.href} className="text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-orange-500 transition-colors text-center md:text-left">
+                  {link.label}
+                </Link>
               ))}
             </nav>
           </div>
