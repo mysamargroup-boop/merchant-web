@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { INITIAL_PRODUCTS, INITIAL_CATEGORIES } from "@/lib/data-mock";
 import { ProductCard } from "@/components/retailer/ProductCard";
 import { ProductSkeleton } from "@/components/retailer/ProductSkeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { motion, AnimatePresence } from "framer-motion";
 import { Tag, ChevronLeft, ArrowRight, Sparkles, SearchX, Zap, Clock, TrendingUp } from "lucide-react";
 import { useStore } from "@/lib/store";
