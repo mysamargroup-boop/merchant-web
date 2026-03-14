@@ -14,7 +14,6 @@ interface AppState {
   isProfileOpen: boolean;
   isSettingsOpen: boolean;
   isCartOpen: boolean;
-  merchantPoints: number;
   addToCart: (product: Product, quantity: number) => void;
   removeFromCart: (productId: string) => void;
   clearCart: () => void;
@@ -25,7 +24,6 @@ interface AppState {
   setProfileOpen: (open: boolean) => void;
   setSettingsOpen: (open: boolean) => void;
   setCartOpen: (open: boolean) => void;
-  addPoints: (amount: number) => void;
 }
 
 export const useStore = create<AppState>()(
@@ -38,7 +36,6 @@ export const useStore = create<AppState>()(
       isProfileOpen: false,
       isSettingsOpen: false,
       isCartOpen: false,
-      merchantPoints: 1250,
       addToCart: (product, quantity) =>
         set((state) => {
           const existing = state.cart.find((item) => item.id === product.id);
@@ -77,7 +74,6 @@ export const useStore = create<AppState>()(
       setProfileOpen: (open) => set({ isProfileOpen: open }),
       setSettingsOpen: (open) => set({ isSettingsOpen: open }),
       setCartOpen: (open) => set({ isCartOpen: open }),
-      addPoints: (amount) => set((state) => ({ merchantPoints: state.merchantPoints + amount })),
     }),
     {
       name: 'app-storage',
@@ -85,7 +81,6 @@ export const useStore = create<AppState>()(
         cart: state.cart,
         wishlist: state.wishlist,
         hasAccess: state.hasAccess,
-        merchantPoints: state.merchantPoints,
       }),
     }
   )

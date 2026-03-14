@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link";
-import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu, User, Settings, LogOut, Package, LayoutGrid, MapPin, Phone, Mail, ShieldCheck, Moon, Zap, Award, Trash2, ChevronRight, TrendingUp, CreditCard, X } from "lucide-react";
+import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu, User, Settings, LogOut, Package, LayoutGrid, MapPin, Phone, Mail, ShieldCheck, Moon, Zap, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
 import { useState } from "react";
@@ -42,7 +42,6 @@ export function RetailerNavbar() {
   const wishlistCount = useStore((state) => state.wishlist.length);
   const cart = useStore((state) => state.cart);
   const cartCount = cart.length;
-  const merchantPoints = useStore((state) => state.merchantPoints);
   const searchQuery = useStore((state) => state.searchQuery);
   const setSearchQuery = useStore((state) => state.setSearchQuery);
   const isProfileOpen = useStore((state) => state.isProfileOpen);
@@ -108,19 +107,6 @@ export function RetailerNavbar() {
                   </SheetTitle>
                 </SheetHeader>
                 <ScrollArea className="flex-1 py-8 px-4 space-y-8 no-scrollbar">
-                  <div className="bg-orange-50 p-4 rounded-3xl border border-orange-100 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <Award className="h-5 w-5 text-orange-500" />
-                      <div>
-                        <p className="text-[10px] font-black uppercase text-orange-400 leading-none mb-1">Merchant Points</p>
-                        <p className="text-sm font-black text-orange-900">{merchantPoints}</p>
-                      </div>
-                    </div>
-                    <button onClick={closeSidebar} className="p-2 bg-white rounded-xl text-orange-500 shadow-sm">
-                      <Zap className="h-4 w-4 fill-current" />
-                    </button>
-                  </div>
-
                   <div className="space-y-1">
                     <p className="px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Main Menu</p>
                     <Link href="/retailer/catalog" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 text-slate-700 font-bold transition-all group">
@@ -174,11 +160,6 @@ export function RetailerNavbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="hidden sm:flex items-center gap-2 bg-orange-50 px-3 py-1.5 rounded-2xl border border-orange-100 mr-2">
-            <Award className="h-4 w-4 text-orange-500" />
-            <span className="text-xs font-black text-orange-700">{merchantPoints}</span>
-          </div>
-
           <Link href="/retailer/wishlist">
             <Button variant="ghost" size="icon" className="rounded-2xl relative hover:bg-orange-50 hover:text-orange-500 transition-all border-none">
               <Heart className={`h-6 w-6 ${wishlistCount > 0 ? 'fill-primary text-primary' : ''}`} />
@@ -378,10 +359,6 @@ export function RetailerNavbar() {
                   <div className="space-y-1">
                     <h3 className="text-xl font-black text-slate-900 tracking-tight">Rajesh Kumar</h3>
                     <p className="text-xs font-black text-orange-600 uppercase tracking-widest bg-orange-50 inline-block px-2 py-0.5 rounded">Super Merchant</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Merchant Credits</p>
-                    <p className="text-2xl font-black text-orange-600">{merchantPoints}</p>
                   </div>
                 </div>
                 

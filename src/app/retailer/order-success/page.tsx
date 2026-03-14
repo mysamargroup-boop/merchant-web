@@ -4,20 +4,18 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Package, Calendar, MapPin, FileText, ShoppingBag, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import Link from "next/navigation";
 import { format } from "date-fns";
 import { useStore } from "@/lib/store";
 
 export default function OrderSuccessPage() {
   const [orderId, setOrderId] = useState("");
   const clearCart = useStore((state) => state.clearCart);
-  const addPoints = useStore((state) => state.addPoints);
 
   useEffect(() => {
     setOrderId(`ORD-${Math.floor(Math.random() * 90000) + 10000}`);
-    addPoints(250); // Award points for placing an order
     clearCart();
-  }, [clearCart, addPoints]);
+  }, [clearCart]);
 
   return (
     <div className="max-w-[1440px] mx-auto px-2 sm:px-4 pt-12 pb-32">
@@ -38,11 +36,11 @@ export default function OrderSuccessPage() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 w-full">
-            <Link href="/retailer/catalog" className="flex-1">
+            <a href="/retailer/catalog" className="flex-1">
               <Button className="w-full h-14 rounded-2xl font-black text-base bg-gradient-to-r from-orange-500 to-red-600 border-none text-white gap-3 shadow-xl shadow-orange-100 transition-all active:scale-95">
                 Back to Catalog <ArrowRight className="h-4 w-4" />
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
 

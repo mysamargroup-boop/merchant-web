@@ -93,7 +93,6 @@ export default function CartPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Cart Items List */}
         <div className="lg:col-span-7 space-y-4">
-          {/* Wholesale Savings Banner - Idea Implementation */}
           <div className="bg-emerald-50 border border-emerald-100 p-5 rounded-[2rem] flex items-center justify-between mb-6 shadow-sm">
             <div className="flex items-center gap-4">
               <div className="bg-emerald-500 p-2.5 rounded-2xl text-white">
@@ -181,15 +180,6 @@ export default function CartPage() {
                 </div>
                 <span className="font-black text-4xl text-orange-600 tracking-tighter">₹{total.toLocaleString()}</span>
               </div>
-            </div>
-            
-            <div className="bg-orange-50/50 p-5 rounded-[2rem] flex items-center gap-4 border border-orange-100">
-               <div className="bg-white p-2 rounded-xl shadow-sm">
-                 <Zap className="h-5 w-5 text-orange-500" />
-               </div>
-               <div>
-                 <p className="text-[10px] font-bold text-orange-800 leading-relaxed italic">Pro Tip: Orders above ₹10,000 earn double merchant points!</p>
-               </div>
             </div>
 
             <div className="flex flex-col gap-4">
