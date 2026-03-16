@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link";
-import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu, User, Settings, LogOut, Package, LayoutGrid, MapPin, Phone, Mail, ShieldCheck, Moon, Zap, Trash2, X, TrendingUp, ChevronRight, Clock } from "lucide-react";
+import { Search, Store, Bell, Mic, Heart, ShoppingBag, Menu, User, Settings, LogOut, Package, LayoutGrid, MapPin, Phone, Mail, ShieldCheck, Moon, Zap, Trash2, X, TrendingUp, ChevronRight, Clock, QrCode, BarChart3, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
 import { useState, useEffect } from "react";
@@ -54,13 +54,110 @@ export function RetailerNavbar() {
   const isDarkMode = useStore((state) => state.isDarkMode);
   const setDarkMode = useStore((state) => state.setDarkMode);
   const removeFromCart = useStore((state) => state.removeFromCart);
+  const notifications = useStore((state) => state.notifications);
+  const setNotifications = useStore((state) => state.setNotifications);
+  const clearNotifications = useStore((state) => state.clearNotifications);
+  const userProfile = useStore((state) => state.userProfile);
+  const updateProfile = useStore((state) => state.updateProfile);
+  const saveOrder = useStore((state) => state.saveOrder);
+  const orderHistory = useStore((state) => state.orderHistory);
   
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [notifications, setNotifications] = useState([
-    { id: 1, title: "Order Confirmed", desc: "Order #ORD-1001 has been confirmed by the wholesaler.", time: "2 mins ago" },
-    { id: 2, title: "Price Drop", desc: "Amul Butter prices reduced for bulk orders!", time: "1 hour ago" },
-    { id: 3, title: "New Inventory", desc: "Vadilal Ice Cream fresh stock arrived.", time: "4 hours ago" },
-  ]);
+  const [isListening, setIsListening] = useState(false);
+
+  // Edit Profile States
+  const [isEditingProfile, setIsEditingProfile] = useState(false);
+  const [editForm, setEditForm] = useState(userProfile);
+
+  // Simulated Push Notifications
+  useEffect(() => {
+    const hasSeenPushAlerts = sessionStorage.getItem('hasSeenPushAlerts');
+    
+    if (!hasSeenPushAlerts) {
+      sessionStorage.setItem('hasSeenPushAlerts', 'true');
+      
+      const timer1 = setTimeout(() => {
+        toast({
+          title: "📉 Price Drop Alert!",
+          description: "Amul Butter is now 10% off wholesale. Restock now!",
+          duration: 5000,
+        });
+        
+        // Add to notifications store
+        setNotifications([{
+          id: `notif-${Date.now()}`,
+          title: "Price Drop: Amul Butter",
+          desc: "Amul Butter is now 10% off wholesale price today.",
+          time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+        }, ...useStore.getState().notifications]);
+
+      }, 3000);
+
+      const timer2 = setTimeout(() => {
+         toast({
+          title: "📦 New Stock Alert!",
+          description: "Fresh Malai Paneer just arrived in your area warehouse.",
+          duration: 5000,
+        });
+
+        // Add to notifications store
+        setNotifications([{
+          id: `notif-${Date.now()+1}`,
+          title: "New Stock: Malai Paneer",
+          desc: "Fresh Malai Paneer just arrived in your area warehouse.",
+          time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+        }, ...useStore.getState().notifications]);
+      }, 8000);
+
+      return () => {
+        clearTimeout(timer1);
+        clearTimeout(timer2);
+      };
+    }
+  }, []);
+
+  useEffect(() => {
+    setEditForm(userProfile);
+  }, [userProfile]);
+
+  const handleVoiceSearch = () => {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      toast({
+        title: "Not Supported",
+        description: "Your browser does not support voice search.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'en-IN';
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+      setIsListening(true);
+      toast({ title: "Listening...", description: "Speak now to search products." });
+    };
+
+    recognition.onresult = (event: any) => {
+      const transcript = event.results[0][0].transcript;
+      setSearchQuery(transcript);
+      setIsListening(false);
+      router.push('/retailer/catalog');
+    };
+
+    recognition.onerror = () => {
+      setIsListening(false);
+      toast({ title: "Error", description: "Could not recognize voice. Try again.", variant: "destructive" });
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
+    recognition.start();
+  };
 
   const subtotal = cart.reduce((acc, item) => acc + (item.wholesalePrice * item.quantity), 0);
   const totalMrp = cart.reduce((acc, item) => acc + (item.mrp * item.quantity), 0);
@@ -69,7 +166,7 @@ export function RetailerNavbar() {
   const total = subtotal + gst;
 
   const handleClearNotifications = () => {
-    setNotifications([]);
+    clearNotifications();
     toast({
       title: "Inbox Cleared",
       description: "All notifications have been marked as read.",
@@ -77,7 +174,7 @@ export function RetailerNavbar() {
   };
 
   const handleNotificationClick = (notif: typeof notifications[0]) => {
-    setNotifications(prev => prev.filter(n => n.id !== notif.id));
+    setNotifications(notifications.filter(n => n.id !== notif.id));
     if (notif.title.toLowerCase().includes('order')) {
       router.push('/retailer/orders');
     } else {
@@ -89,16 +186,31 @@ export function RetailerNavbar() {
     });
   };
 
+
+
   const handlePlaceOrder = () => {
     if (cart.length === 0) return;
     setCartOpen(false);
+
+    // Save to order history
+    const orderId = `ORD-${Math.floor(Math.random() * 90000) + 10000}`;
+    saveOrder({
+      id: orderId,
+      items: [...cart],
+      subtotal,
+      gst,
+      total,
+      savings,
+      createdAt: new Date().toISOString(),
+    });
+
     const orderDetails = cart.map(item => `- ${item.name} (${item.quantity} units) @ ₹${item.wholesalePrice}`).join('\n');
-    const message = `Hello Wholesale Mart!\n\nI want to place a new order:\n\n${orderDetails}\n\nSubtotal: ₹${subtotal.toLocaleString()}\nGST (18%): ₹${gst.toLocaleString()}\nTotal Amount: ₹${total.toLocaleString()}\n\n_I am saving ₹${savings.toLocaleString()} on this wholesale purchase!_\n\nPlease confirm my order.`;
+    const message = `Hello Wholesale Mart!\n\nI want to place a new order:\n\nOrder ID: ${orderId}\n${orderDetails}\n\nSubtotal: ₹${subtotal.toLocaleString()}\nGST (18%): ₹${gst.toLocaleString()}\nTotal Amount: ₹${total.toLocaleString()}\n\n_I am saving ₹${savings.toLocaleString()} on this wholesale purchase!_\n\nPlease confirm my order.`;
     const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
     
     toast({
-      title: "Generating Order...",
-      description: "Redirecting to WhatsApp for confirmation.",
+      title: "Order Saved!",
+      description: `Order ${orderId} saved to history & redirecting to WhatsApp.`,
     });
 
     setTimeout(() => {
@@ -141,6 +253,12 @@ export function RetailerNavbar() {
                     <Link href="/retailer/wishlist" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 dark:hover:bg-orange-500/10 text-slate-700 dark:text-slate-300 font-bold transition-all group">
                       <Heart className="h-5 w-5 text-orange-500 group-hover:scale-110 transition-transform" /> Wishlist
                     </Link>
+                    <Link href="/retailer/order-history" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 dark:hover:bg-orange-500/10 text-slate-700 dark:text-slate-300 font-bold transition-all group">
+                      <Clock className="h-5 w-5 text-orange-500 group-hover:scale-110 transition-transform" /> Order History
+                    </Link>
+                    <Link href="/retailer/qr" onClick={closeSidebar} className="flex items-center gap-4 px-4 py-3.5 rounded-2xl hover:bg-orange-50 dark:hover:bg-orange-500/10 text-slate-700 dark:text-slate-300 font-bold transition-all group">
+                      <QrCode className="h-5 w-5 text-orange-500 group-hover:scale-110 transition-transform" /> QR Code
+                    </Link>
                   </div>
                   <div className="space-y-1 pt-6 border-t dark:border-slate-800">
                     <p className="px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">Account</p>
@@ -177,7 +295,10 @@ export function RetailerNavbar() {
                 className="w-full bg-transparent border-none focus:ring-0 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600 font-medium outline-none" 
                 placeholder="Search brands, products..." 
               />
-              <Mic className="h-5 w-5 text-slate-400 dark:text-slate-500 cursor-pointer hover:text-orange-500 transition-colors" />
+              <Mic 
+                onClick={handleVoiceSearch}
+                className={`h-5 w-5 cursor-pointer transition-all ${isListening ? 'text-orange-500 animate-pulse scale-125' : 'text-slate-400 dark:text-slate-500 hover:text-orange-500'}`} 
+              />
             </div>
           </div>
         </div>
@@ -374,7 +495,10 @@ export function RetailerNavbar() {
               className="w-full bg-transparent border-none focus:ring-0 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600 outline-none" 
               placeholder="Search products..." 
             />
-            <Mic className="h-5 w-5 text-slate-400 dark:text-slate-500" />
+            <Mic 
+              onClick={handleVoiceSearch}
+              className={`h-5 w-5 cursor-pointer transition-all ${isListening ? 'text-orange-500 animate-pulse scale-125' : 'text-slate-400 dark:text-slate-500'}`} 
+            />
           </div>
         </div>
       </div>
@@ -398,85 +522,167 @@ export function RetailerNavbar() {
                 </div>
               </SheetHeader>
               <div className="absolute -bottom-12 left-8 p-1 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl">
-                <div className="size-24 rounded-[1.5rem] bg-orange-100 dark:bg-orange-500/20 flex items-center justify-center text-orange-600 dark:text-orange-400 font-black text-3xl">RK</div>
+                <div className="size-24 rounded-[1.5rem] bg-orange-100 dark:bg-orange-500/20 flex items-center justify-center text-orange-600 dark:text-orange-400 font-black text-3xl">
+                  {userProfile.name.split(' ').map((n: string) => n[0]).join('').substring(0,2).toUpperCase()}
+                </div>
               </div>
             </div>
             <div className="flex-1 mt-16 px-8 space-y-8 overflow-y-auto pb-8 no-scrollbar">
-              <div className="space-y-6">
-                <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">Rajesh Kumar</h3>
-                    <p className="text-xs font-black text-orange-600 dark:text-orange-400 uppercase tracking-widest bg-orange-50 dark:bg-orange-500/10 inline-block px-2 py-0.5 rounded">Super Merchant</p>
+              {isEditingProfile ? (
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Name</label>
+                    <input 
+                      value={editForm.name} 
+                      onChange={e => setEditForm({...editForm, name: e.target.value})}
+                      className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-2 mt-1 text-sm font-bold text-slate-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Business Name</label>
+                    <input 
+                      value={editForm.businessName} 
+                      onChange={e => setEditForm({...editForm, businessName: e.target.value})}
+                      className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-2 mt-1 text-sm font-bold text-slate-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Email</label>
+                    <input 
+                      value={editForm.email} 
+                      onChange={e => setEditForm({...editForm, email: e.target.value})}
+                      className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-2 mt-1 text-sm font-bold text-slate-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Phone</label>
+                    <input 
+                      value={editForm.phone} 
+                      onChange={e => setEditForm({...editForm, phone: e.target.value})}
+                      className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-2 mt-1 text-sm font-bold text-slate-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">GST Number</label>
+                    <input 
+                      value={editForm.gst} 
+                      onChange={e => setEditForm({...editForm, gst: e.target.value})}
+                      className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-2 mt-1 text-sm font-bold text-slate-900 dark:text-white"
+                    />
+                  </div>
+                  
+                  <div className="flex gap-2 pt-4">
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setIsEditingProfile(false)} 
+                      className="flex-1 rounded-xl font-black text-xs uppercase"
+                    >
+                      Cancel
+                    </Button>
+                    <Button 
+                      onClick={() => {
+                        updateProfile(editForm);
+                        setIsEditingProfile(false);
+                        toast({ title: "Profile Updated", description: "Your merchant details have been saved." });
+                      }} 
+                      className="flex-[2] rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-black text-xs uppercase cursor-pointer"
+                    >
+                      Save Changes
+                    </Button>
                   </div>
                 </div>
-                
-                <div className="grid gap-4">
-                  <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
-                    <Store className="h-5 w-5 text-slate-400 dark:text-slate-500" />
-                    <div>
-                      <p className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Business Name</p>
-                      <p className="font-bold text-sm">BharatTrade Wholesale Pvt Ltd</p>
+              ) : (
+                <>
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between">
+                      <div className="space-y-1">
+                        <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">{userProfile.name}</h3>
+                        <p className="text-xs font-black text-orange-600 dark:text-orange-400 uppercase tracking-widest bg-orange-50 dark:bg-orange-500/10 inline-block px-2 py-0.5 rounded">Super Merchant</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
-                    <Mail className="h-5 w-5 text-slate-400 dark:text-slate-500" />
-                    <div>
-                      <p className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Registered Email</p>
-                      <p className="font-bold text-sm">rajesh.kumar@bharattrade.in</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
-                    <Phone className="h-5 w-5 text-slate-400 dark:text-slate-500" />
-                    <div>
-                      <p className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Contact Support</p>
-                      <p className="font-bold text-sm">+91 98765 43210</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <Separator className="dark:bg-slate-800" />
-
-              {/* RECENT ORDERS ACTIVITY */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-[0.2em]">Order Activity</h4>
-                  <Link href="/retailer/orders" onClick={() => setProfileOpen(false)} className="text-[10px] font-black text-orange-600 uppercase tracking-widest hover:underline">View All</Link>
-                </div>
-                <div className="space-y-3">
-                  {INITIAL_ORDERS.slice(0, 2).map((order) => (
-                    <div key={order.id} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="size-10 rounded-xl bg-orange-100 dark:bg-orange-500/10 flex items-center justify-center text-orange-600 dark:text-orange-400">
-                          <Package className="h-5 w-5" />
-                        </div>
+                    
+                    <div className="grid gap-4">
+                      <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+                        <Store className="h-5 w-5 text-slate-400 dark:text-slate-500" />
                         <div>
-                          <p className="text-xs font-bold text-slate-900 dark:text-white">#{order.id}</p>
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">{order.status}</p>
+                          <p className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Business Name</p>
+                          <p className="font-bold text-sm">{userProfile.businessName}</p>
                         </div>
                       </div>
-                      <ChevronRight className="h-4 w-4 text-slate-300 dark:text-slate-600" />
+                      <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+                        <Mail className="h-5 w-5 text-slate-400 dark:text-slate-500" />
+                        <div>
+                          <p className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Registered Email</p>
+                          <p className="font-bold text-sm">{userProfile.email}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+                        <Phone className="h-5 w-5 text-slate-400 dark:text-slate-500" />
+                        <div>
+                          <p className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">Contact Support</p>
+                          <p className="font-bold text-sm">{userProfile.phone}</p>
+                        </div>
+                      </div>
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <h4 className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-[0.2em]">Verification</h4>
-                <div className="flex items-center gap-3 bg-emerald-50 dark:bg-emerald-500/10 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-500/20">
-                  <ShieldCheck className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
-                  <div>
-                    <p className="text-sm font-bold text-emerald-900 dark:text-emerald-100">GST Verified Account</p>
-                    <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">23AAAAA0000A1Z5</p>
                   </div>
-                </div>
-              </div>
 
-              <div className="pt-4">
-                <Button size="sm" className="w-full h-11 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-xs uppercase tracking-widest transition-all hover:scale-[0.98]">
-                  Edit Profile
-                </Button>
-              </div>
+                  <Separator className="dark:bg-slate-800" />
+
+                  {/* RECENT ORDERS ACTIVITY */}
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-[0.2em]">Order Activity</h4>
+                      <Link href="/retailer/order-history" onClick={() => setProfileOpen(false)} className="text-[10px] font-black text-orange-600 uppercase tracking-widest hover:underline">View All</Link>
+                    </div>
+                    <div className="space-y-3">
+                      {orderHistory.length === 0 ? (
+                        <p className="text-xs text-slate-500 font-medium text-center py-4 bg-slate-50 dark:bg-slate-800 rounded-2xl">No recent orders</p>
+                      ) : (
+                        orderHistory.slice(0, 2).map((order) => (
+                          <Link 
+                            href="/retailer/order-history" 
+                            onClick={() => setProfileOpen(false)} 
+                            key={order.id} 
+                            className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 flex items-center justify-between group hover:border-orange-300 dark:hover:border-orange-500/50 transition-all cursor-pointer"
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className="size-10 rounded-xl bg-orange-100 dark:bg-orange-500/10 flex items-center justify-center text-orange-600 dark:text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition-all">
+                                <Package className="h-5 w-5" />
+                              </div>
+                              <div>
+                                <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">#{order.id}</p>
+                                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Completed</p>
+                              </div>
+                            </div>
+                            <ChevronRight className="h-4 w-4 text-slate-300 dark:text-slate-600 group-hover:text-orange-500 group-hover:translate-x-1 transition-all" />
+                          </Link>
+                        ))
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-[0.2em]">Verification</h4>
+                    <div className="flex items-center gap-3 bg-emerald-50 dark:bg-emerald-500/10 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-500/20">
+                      <ShieldCheck className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+                      <div>
+                        <p className="text-sm font-bold text-emerald-900 dark:text-emerald-100">GST Verified Account</p>
+                        <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">{userProfile.gst}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-4">
+                    <Button 
+                      size="sm" 
+                      onClick={() => setIsEditingProfile(true)}
+                      className="w-full h-11 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-xs uppercase tracking-widest transition-all hover:scale-[0.98]"
+                    >
+                      Edit Profile
+                    </Button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </SheetContent>

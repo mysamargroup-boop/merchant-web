@@ -7,6 +7,16 @@ interface CartItem extends Product {
   quantity: number;
 }
 
+export interface SavedOrder {
+  id: string;
+  items: CartItem[];
+  subtotal: number;
+  gst: number;
+  total: number;
+  savings: number;
+  createdAt: string;
+}
+
 interface AppState {
   cart: CartItem[];
   wishlist: Product[];
@@ -16,6 +26,15 @@ interface AppState {
   isSettingsOpen: boolean;
   isCartOpen: boolean;
   isDarkMode: boolean;
+  notifications: { id: number; title: string; desc: string; time: string }[];
+  orderHistory: SavedOrder[];
+  userProfile: {
+    name: string;
+    businessName: string;
+    email: string;
+    phone: string;
+    gst: string;
+  };
   addToCart: (product: Product, quantity: number) => void;
   removeFromCart: (productId: string) => void;
   clearCart: () => void;
@@ -27,6 +46,11 @@ interface AppState {
   setSettingsOpen: (open: boolean) => void;
   setCartOpen: (open: boolean) => void;
   setDarkMode: (isDark: boolean) => void;
+  setNotifications: (notifications: { id: number; title: string; desc: string; time: string }[]) => void;
+  clearNotifications: () => void;
+  saveOrder: (order: SavedOrder) => void;
+  reorderFromHistory: (orderId: string) => void;
+  updateProfile: (profile: Partial<AppState['userProfile']>) => void;
 }
 
 export const useStore = create<AppState>()(
@@ -40,6 +64,19 @@ export const useStore = create<AppState>()(
       isSettingsOpen: false,
       isCartOpen: false,
       isDarkMode: false,
+      notifications: [
+        { id: 1, title: "Order Confirmed", desc: "Order #ORD-1001 has been confirmed by the wholesaler.", time: "2 mins ago" },
+        { id: 2, title: "Price Drop", desc: "Amul Butter prices reduced for bulk orders!", time: "1 hour ago" },
+        { id: 3, title: "New Inventory", desc: "Vadilal Ice Cream fresh stock arrived.", time: "4 hours ago" },
+      ],
+      orderHistory: [],
+      userProfile: {
+        name: "Rajesh Kumar",
+        businessName: "BharatTrade Wholesale Pvt Ltd",
+        email: "rajesh.kumar@bharattrade.in",
+        phone: "+91 98765 43210",
+        gst: "23AAAAA0000A1Z5",
+      },
       addToCart: (product, quantity) =>
         set((state) => {
           const existing = state.cart.find((item) => item.id === product.id);
@@ -79,6 +116,21 @@ export const useStore = create<AppState>()(
       setSettingsOpen: (open) => set({ isSettingsOpen: open }),
       setCartOpen: (open) => set({ isCartOpen: open }),
       setDarkMode: (isDark) => set({ isDarkMode: isDark }),
+      setNotifications: (notifications) => set({ notifications }),
+      clearNotifications: () => set({ notifications: [] }),
+      saveOrder: (order) => set((state) => ({
+        orderHistory: [order, ...state.orderHistory].slice(0, 50), // Keep last 50 orders
+      })),
+      reorderFromHistory: (orderId) => {
+        const state = get();
+        const order = state.orderHistory.find(o => o.id === orderId);
+        if (order) {
+          set({ cart: order.items, isCartOpen: true });
+        }
+      },
+      updateProfile: (profile) => set((state) => ({
+        userProfile: { ...state.userProfile, ...profile }
+      })),
     }),
     {
       name: 'app-storage',
@@ -87,6 +139,9 @@ export const useStore = create<AppState>()(
         wishlist: state.wishlist,
         hasAccess: state.hasAccess,
         isDarkMode: state.isDarkMode,
+        notifications: state.notifications,
+        orderHistory: state.orderHistory,
+        userProfile: state.userProfile,
       }),
     }
   )

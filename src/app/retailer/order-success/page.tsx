@@ -6,10 +6,14 @@ import { CheckCircle2, Package, Calendar, MapPin, FileText, ShoppingBag, ArrowRi
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { useStore } from "@/lib/store";
+import { toast } from "@/hooks/use-toast";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
 
 export default function OrderSuccessPage() {
   const [orderId, setOrderId] = useState("");
   const [mounted, setMounted] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
   const clearCart = useStore((state) => state.clearCart);
 
   useEffect(() => {
@@ -17,6 +21,35 @@ export default function OrderSuccessPage() {
     setOrderId(`ORD-${Math.floor(Math.random() * 90000) + 10000}`);
     clearCart();
   }, [clearCart]);
+
+  const handleExportPDF = async () => {
+    const element = document.getElementById("receipt-container");
+    if (!element) return;
+    
+    setIsExporting(true);
+    toast({ title: "Generating PDF Receipt..." });
+    
+    try {
+      // Capture the element styling exactly as it looks (Montserrat font is global)
+      const canvas = await html2canvas(element, { scale: 2, useCORS: true });
+      const imgData = canvas.toDataURL("image/png");
+      
+      const pdf = new jsPDF("p", "mm", "a4");
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+      
+      // Add slight top padding for breathing room in the PDF
+      pdf.addImage(imgData, "PNG", 0, 10, pdfWidth, pdfHeight);
+      pdf.save(`WholesaleMart_Receipt_${orderId}.pdf`);
+      
+      toast({ title: "PDF downloaded successfully!" });
+    } catch (error) {
+      console.error("PDF generation failed:", error);
+      toast({ title: "Error generating PDF", variant: "destructive" });
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   if (!mounted) return null;
 
@@ -49,12 +82,13 @@ export default function OrderSuccessPage() {
 
         <div className="lg:col-span-8">
           <motion.div 
+            id="receipt-container"
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
             className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-200/40 overflow-hidden w-full print:shadow-none print:border-none"
           >
-            <div className="p-6 sm:p-10 space-y-10">
+            <div className="p-6 sm:p-10 space-y-10 font-body">
               <div className="flex items-center justify-between border-b border-slate-50 pb-8">
                 <div className="space-y-1">
                   <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Merchant Reference</h3>
@@ -104,11 +138,13 @@ export default function OrderSuccessPage() {
 
               <div className="pt-4 print:hidden">
                 <Button 
+                  disabled={isExporting}
                   variant="outline"
                   className="w-full h-16 rounded-2xl font-black text-base gap-3 border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition-all active:scale-[0.98] group"
-                  onClick={() => typeof window !== 'undefined' && window.print()}
+                  onClick={handleExportPDF}
                 >
-                  <FileText className="h-6 w-6 text-slate-400 group-hover:text-orange-500" /> Export Digital Receipt (PDF)
+                  <FileText className="h-6 w-6 text-slate-400 group-hover:text-orange-500" /> 
+                  {isExporting ? "Generating PDF..." : "Export Digital Receipt (PDF)"}
                 </Button>
               </div>
             </div>

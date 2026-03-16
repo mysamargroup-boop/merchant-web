@@ -1,6 +1,6 @@
 "use client"
 
-import { use, useState, useMemo } from "react";
+import { use, useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { INITIAL_PRODUCTS } from "@/lib/data-mock";
 import { useStore } from "@/lib/store";
@@ -16,7 +16,9 @@ import {
   Minus,
   Plus,
   Sparkles,
-  Info
+  Info,
+  ShieldCheck,
+  Zap
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -37,9 +39,40 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   const addToCart = useStore((state) => state.addToCart);
   const toggleWishlist = useStore((state) => state.toggleWishlist);
   const isInWishlist = useStore((state) => state.isInWishlist(id));
+
+  // Recently Visited logic
+  useEffect(() => {
+    if (id) {
+      const recentlyVisited = JSON.parse(localStorage.getItem('recentlyVisited') || '[]');
+      const updatedList = [id, ...recentlyVisited.filter((productId: string) => productId !== id)].slice(0, 10);
+      localStorage.setItem('recentlyVisited', JSON.stringify(updatedList));
+    }
+  }, [id]);
   
   const product = INITIAL_PRODUCTS.find(p => p.id === id);
   const [quantity, setQuantity] = useState(product?.moq || 1);
+
+  const currentPrice = useMemo(() => {
+    if (!product || !product.pricingTiers || product.pricingTiers.length === 0) {
+      return product?.wholesalePrice || 0;
+    }
+    let activePrice = product.wholesalePrice;
+    for (const tier of product.pricingTiers) {
+      const match = tier.range.match(/\d+/);
+      if (match) {
+        const minQty = parseInt(match[0], 10);
+        if (quantity >= minQty) {
+          activePrice = tier.price;
+        }
+      }
+    }
+    return activePrice;
+  }, [quantity, product]);
+
+  const currentMargin = useMemo(() => {
+    if (!product || !product.mrp) return 0;
+    return Math.round(((product.mrp - currentPrice) / product.mrp) * 100);
+  }, [currentPrice, product]);
 
   const recommendedProducts = useMemo(() => {
     return INITIAL_PRODUCTS.filter(p => p.id !== id).slice(0, 4);
@@ -86,7 +119,26 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
         </button>
         
         <div className="flex items-center gap-2">
-          <button className="p-3 bg-white border border-slate-100 rounded-2xl hover:shadow-md transition-all">
+          <button 
+            onClick={() => {
+              const url = window.location.href;
+              const text = `Check out ${product.name} on WholesaleMart!`;
+              window.open(`https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}`, '_blank');
+              toast({ title: "Opening WhatsApp..." });
+            }}
+            className="p-3 bg-white border border-slate-100 rounded-2xl hover:shadow-md transition-all group hover:border-emerald-200"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-slate-400 group-hover:text-emerald-500" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.438 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+          </button>
+          <button 
+            onClick={() => {
+              navigator.clipboard.writeText(window.location.href);
+              toast({ title: "Link copied to clipboard" });
+            }}
+            className="p-3 bg-white border border-slate-100 rounded-2xl hover:shadow-md transition-all"
+          >
             <Share2 className="h-5 w-5 text-slate-600" />
           </button>
           <button 
@@ -100,7 +152,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Left Column: Image Gallery */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-5 space-y-6">
           <div className="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-200/30 overflow-hidden relative group">
             <Carousel className="w-full">
               <CarouselContent>
@@ -147,11 +199,11 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                 { label: 'Shelf Life', value: product.shelfLife, icon: ClockIcon },
                 { label: 'Storage Cond.', value: product.storage, icon: ShieldCheck }
               ].map((spec, i) => (
-                <div key={i} className="bg-slate-50 p-6 rounded-3xl border border-slate-100 space-y-3">
-                  <spec.icon className="h-5 w-5 text-orange-500" />
+                <div key={i} className="bg-slate-50 p-4 sm:p-5 rounded-3xl border border-slate-100 space-y-2">
+                  <spec.icon className="h-4 w-4 text-orange-500" />
                   <div>
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">{spec.label}</p>
-                    <p className="text-sm font-bold text-slate-900 leading-tight">{spec.value}</p>
+                    <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">{spec.label}</p>
+                    <p className="text-xs font-bold text-slate-900 leading-tight">{spec.value}</p>
                   </div>
                 </div>
               ))}
@@ -160,7 +212,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
         </div>
 
         {/* Right Column: Sticky Pricing & Actions */}
-        <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+        <div className="lg:col-span-7 space-y-6 lg:sticky lg:top-24">
           <div className="bg-white p-8 lg:p-10 rounded-[3rem] border border-slate-100 shadow-2xl shadow-slate-200/40 space-y-8">
             <div className="space-y-2">
               <span className="text-orange-500 text-[10px] font-black uppercase tracking-[0.3em]">{product.brand}</span>
@@ -173,14 +225,14 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                 <div className="flex items-center gap-4">
                   <span className="text-4xl font-black text-orange-600 tracking-tighter flex items-center">
                     <IndianRupee className="h-7 w-7 mr-1" />
-                    {product.wholesalePrice.toLocaleString()}
+                    {currentPrice.toLocaleString()}
                   </span>
                   <span className="text-xl text-slate-300 font-bold line-through diagonal-strike">₹{product.mrp}</span>
                 </div>
               </div>
               <div className="text-right">
                 <span className="text-[10px] font-black bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full uppercase tracking-tighter border border-emerald-200">
-                  {Math.round(((product.mrp - product.wholesalePrice) / product.mrp) * 100)}% Margin
+                  {currentMargin}% Margin
                 </span>
               </div>
             </div>
@@ -192,11 +244,52 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
               </h3>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {product.pricingTiers?.map((tier, idx) => (
-                  <div key={idx} className={`p-4 rounded-2xl border-2 transition-all flex flex-col justify-center ${idx === 0 ? 'border-orange-500 bg-orange-50/30' : 'border-slate-100 bg-slate-50/50'}`}>
+                  <button 
+                    key={idx} 
+                    onClick={() => {
+                      const match = tier.range.match(/\d+/);
+                      const minQtyForTier = match ? parseInt(match[0], 10) : product.moq;
+                      setQuantity(Math.max(product.moq, minQtyForTier));
+                    }}
+                    className={`p-4 text-left rounded-2xl border-2 transition-all flex flex-col justify-center active:scale-95 hover:border-orange-500 ${currentPrice === tier.price ? 'border-orange-500 bg-orange-50/30' : 'border-slate-100 bg-slate-50/50 hover:bg-slate-50'}`}
+                  >
                     <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">{tier.range}</span>
                     <span className="text-xl font-black text-slate-900 tracking-tight">₹{tier.price}</span>
-                  </div>
+                  </button>
                 ))}
+              </div>
+            </div>
+
+            {/* 💰 Profit Margin Calculator */}
+            <div className="space-y-4 bg-gradient-to-br from-emerald-50/50 to-teal-50/50 dark:from-emerald-500/5 dark:to-teal-500/5 p-6 rounded-3xl border border-emerald-100 dark:border-emerald-500/20">
+              <h3 className="text-[10px] font-black text-emerald-700 dark:text-emerald-400 uppercase tracking-[0.2em] flex items-center gap-2">
+                <IndianRupee className="h-3 w-3" /> Profit Margin Calculator
+              </h3>
+              <div className="space-y-4">
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 text-center">
+                    <p className="text-[8px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Buy Price</p>
+                    <p className="text-lg font-black text-orange-600">₹{currentPrice}</p>
+                  </div>
+                  <div className="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 text-center">
+                    <p className="text-[8px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Sell at MRP</p>
+                    <p className="text-lg font-black text-slate-900 dark:text-white">₹{product.mrp}</p>
+                  </div>
+                  <div className="bg-emerald-500 p-4 rounded-2xl text-center text-white shadow-lg shadow-emerald-200 dark:shadow-none">
+                    <p className="text-[8px] font-black uppercase tracking-widest mb-1 text-emerald-100">Profit/Unit</p>
+                    <p className="text-lg font-black">₹{(product.mrp - currentPrice).toLocaleString()}</p>
+                  </div>
+                </div>
+                <div className="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-500/20 flex items-center justify-between">
+                  <div>
+                    <p className="text-[8px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">Total Profit on {quantity} units</p>
+                    <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400 tracking-tighter">₹{((product.mrp - currentPrice) * quantity).toLocaleString()}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[8px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Margin</p>
+                    <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400">{currentMargin}%</p>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -276,7 +369,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
           </div>
           <button className="text-[10px] font-black text-orange-600 uppercase tracking-widest hover:underline">View All Suggestions</button>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
           {recommendedProducts.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

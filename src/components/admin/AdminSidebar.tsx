@@ -13,7 +13,8 @@ import {
   LogOut,
   ChevronRight,
   Store,
-  MessageSquare
+  MessageSquare,
+  BookOpen
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
@@ -24,6 +25,7 @@ const menuItems = [
   { name: 'Orders', icon: ShoppingCart, href: '/admin/orders', category: 'Main Menu' },
   { name: 'Customers', icon: Users, href: '/admin/retailers', category: 'Main Menu' },
   { name: 'Analytics', icon: BarChart3, href: '/admin/analytics', category: 'Reporting' },
+  { name: 'Credit Book', icon: BookOpen, href: '/admin/credit-book', category: 'Reporting' },
   { name: 'Communications', icon: MessageSquare, href: '/admin/comms', category: 'Reporting' },
   { name: 'Settings', icon: Settings, href: '/admin/settings', category: 'System' },
 ];

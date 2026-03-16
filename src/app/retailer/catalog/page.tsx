@@ -36,8 +36,27 @@ export default function CatalogPage() {
     return matchesCategory && matchesSearch;
   });
 
+  const [recentlyVisited, setRecentlyVisited] = useState<any[]>([]);
+
+  useEffect(() => {
+    const storedIds = JSON.parse(localStorage.getItem('recentlyVisited') || '[]');
+    if (storedIds.length > 0) {
+      const visitedProducts = storedIds
+        .map((id: string) => INITIAL_PRODUCTS.find(p => p.id === id))
+        .filter(Boolean);
+      setRecentlyVisited(visitedProducts);
+    }
+  }, []);
+
+  const hotDeals = INITIAL_PRODUCTS.filter(p => {
+    if (!p.margin) return false;
+    const marginValue = parseInt(p.margin.match(/\d+/)?.[0] || '0');
+    return marginValue >= 10; // Products with 10% or more margin are "Hot Deals"
+  });
+
   const handleCategoryClick = (categoryName: string) => {
     setSelectedCategory(categoryName);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   if (loading) {
@@ -46,7 +65,7 @@ export default function CatalogPage() {
         <Skeleton className="w-full h-64 rounded-[2.5rem]" />
         <div className="space-y-6">
           <Skeleton className="h-8 w-48" />
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             {Array.from({ length: 8 }).map((_, i) => (
               <ProductSkeleton key={i} />
             ))}
@@ -57,7 +76,7 @@ export default function CatalogPage() {
   }
 
   return (
-    <div className="max-w-[1440px] mx-auto overflow-hidden px-1 sm:px-2">
+    <div className="max-w-[1440px] mx-auto overflow-hidden">
       <AnimatePresence mode="wait">
         {!selectedCategory && !searchQuery ? (
           <motion.div 
@@ -86,14 +105,14 @@ export default function CatalogPage() {
 
             {/* QUICK REORDER */}
             <div className="space-y-6">
-              <div className="flex items-center justify-between px-2">
+              <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Clock className="h-5 w-5 text-orange-500" />
                   <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Quick Restock</h2>
                 </div>
                 <button className="text-[10px] font-black text-orange-600 uppercase tracking-widest hover:underline">Full History</button>
               </div>
-              <div className="flex gap-4 overflow-x-auto no-scrollbar pb-4 px-2">
+              <div className="flex gap-4 overflow-x-auto no-scrollbar pb-4">
                 {INITIAL_PRODUCTS.slice(0, 3).map((product) => (
                   <div key={product.id} className="min-w-[280px] bg-white p-4 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4 hover:border-orange-200 transition-all group">
                     <div className="size-16 relative bg-slate-50 rounded-2xl border border-slate-100 p-2 overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
@@ -118,8 +137,8 @@ export default function CatalogPage() {
 
             {/* CATEGORIES */}
             <div className="space-y-6">
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight px-2">Essential Categories</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 px-2">
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Essential Categories</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                 {INITIAL_CATEGORIES.map((cat, idx) => (
                   <motion.button
                     key={cat.id}
@@ -145,18 +164,33 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            {/* MAIN GRID */}
+            {/* MAIN GRID - HOT DEALS */}
             <div className="space-y-6">
-              <div className="flex items-center gap-2 px-2">
+              <div className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5 text-emerald-500" />
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Today's Hot Deals</h2>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 px-2">
-                {INITIAL_PRODUCTS.map((product) => (
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+                {hotDeals.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
             </div>
+
+            {/* RECENTLY VISITED */}
+            {recentlyVisited.length > 0 && (
+              <div className="space-y-6">
+                <div className="flex items-center gap-2">
+                  <Clock className="h-5 w-5 text-indigo-500" />
+                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Recently Visited</h2>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+                  {recentlyVisited.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+              </div>
+            )}
           </motion.div>
         ) : (
           <motion.div 
@@ -184,7 +218,7 @@ export default function CatalogPage() {
             </div>
 
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 pb-12">
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 pb-12">
                 {filteredProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}

@@ -109,7 +109,8 @@ export const generateInvoicePDF = (order: any) => {
       textColor: [255, 255, 255],
       fontSize: 10,
       fontStyle: 'bold',
-      halign: 'left'
+      halign: 'left',
+      cellPadding: 6
     },
     columnStyles: {
       1: { halign: 'center' },
@@ -140,10 +141,10 @@ export const generateInvoicePDF = (order: any) => {
   const gst = order.totalAmount - subtotal;
 
   doc.text('Wholesale Subtotal:', 130, finalY + 8);
-  doc.text(`INR ${subtotal.toFixed(2)}`, 196, finalY + 8, { align: 'right' });
+  doc.text(`INR ${subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 196, finalY + 8, { align: 'right' });
   
   doc.text('GST (18%):', 130, finalY + 15);
-  doc.text(`INR ${gst.toFixed(2)}`, 196, finalY + 15, { align: 'right' });
+  doc.text(`INR ${gst.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 196, finalY + 15, { align: 'right' });
   
   doc.setDrawColor(PRIMARY_COLOR[0], PRIMARY_COLOR[1], PRIMARY_COLOR[2]);
   doc.setLineWidth(0.5);

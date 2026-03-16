@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { toast } from "@/hooks/use-toast";
 import Image from "next/image";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { generateInvoicePDF } from "@/lib/invoice-generator";
 
@@ -25,6 +26,7 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 export default function CartPage() {
   const router = useRouter();
   const { cart, removeFromCart } = useStore();
+  const [deliveryTime, setDeliveryTime] = useState<string>("Anytime");
   
   const subtotal = cart.reduce((acc, item) => acc + (item.wholesalePrice * item.quantity), 0);
   const totalMrp = cart.reduce((acc, item) => acc + (item.mrp * item.quantity), 0);
@@ -32,11 +34,18 @@ export default function CartPage() {
   const gst = subtotal * 0.18;
   const total = subtotal + gst;
 
+  const DELIVERY_OPTIONS = [
+    { id: "Morning", label: "Morning", desc: "8 AM - 12 PM" },
+    { id: "Afternoon", label: "Afternoon", desc: "12 PM - 4 PM" },
+    { id: "Evening", label: "Evening", desc: "4 PM - 8 PM" },
+    { id: "Anytime", label: "Anytime", desc: "Flexible" }
+  ];
+
   const handlePlaceOrder = () => {
     if (cart.length === 0) return;
 
     const orderDetails = cart.map(item => `- ${item.name} (${item.quantity} units) @ ₹${item.wholesalePrice}`).join('\n');
-    const message = `Hello Wholesale Mart!\n\nI want to place a new order:\n\n${orderDetails}\n\nSubtotal: ₹${subtotal.toLocaleString()}\nGST (18%): ₹${gst.toLocaleString()}\nTotal Amount: ₹${total.toLocaleString()}\n\n_I am saving ₹${savings.toLocaleString()} on this wholesale purchase!_\n\nPlease confirm my order.`;
+    const message = `Hello Wholesale Mart!\n\nI want to place a new order:\n\n${orderDetails}\n\nSubtotal: ₹${subtotal.toLocaleString()}\nGST (18%): ₹${gst.toLocaleString()}\nTotal Amount: ₹${total.toLocaleString()}\n\nPreferred Delivery Time: *${deliveryTime}*\n\n_I am saving ₹${savings.toLocaleString()} on this wholesale purchase!_\n\nPlease confirm my order.`;
     const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
     
     toast({
@@ -203,6 +212,30 @@ export default function CartPage() {
                   <span className="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-widest">Post-Tax Payable</span>
                 </div>
                 <span className="font-black text-4xl text-orange-600 tracking-tighter">₹{total.toLocaleString()}</span>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">Preferred Delivery Time</h4>
+              <div className="grid grid-cols-2 gap-2">
+                {DELIVERY_OPTIONS.map((option) => (
+                  <button
+                    key={option.id}
+                    onClick={() => setDeliveryTime(option.id)}
+                    className={`p-3 rounded-2xl border text-left transition-all ${
+                      deliveryTime === option.id 
+                      ? 'border-orange-500 bg-orange-50 dark:bg-orange-500/10 shadow-sm' 
+                      : 'border-slate-200 dark:border-slate-700 hover:border-orange-200'
+                    }`}
+                  >
+                    <p className={`text-sm font-bold ${deliveryTime === option.id ? 'text-orange-700 dark:text-orange-400' : 'text-slate-700 dark:text-slate-300'}`}>
+                      {option.label}
+                    </p>
+                    <p className={`text-[10px] ${deliveryTime === option.id ? 'text-orange-600/80 dark:text-orange-400/80' : 'text-slate-500'}`}>
+                      {option.desc}
+                    </p>
+                  </button>
+                ))}
               </div>
             </div>
 

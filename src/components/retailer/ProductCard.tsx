@@ -50,12 +50,13 @@ export function ProductCard({ product }: ProductCardProps) {
     >
       <div className="flex flex-row sm:flex-col p-3 sm:p-4 gap-3 sm:gap-4 h-full">
         {/* Responsive Image Container: Landscape on Mobile, Portrait on Desktop */}
-        <div className="relative w-24 h-24 sm:w-full sm:aspect-square bg-slate-50/50 shrink-0 overflow-hidden rounded-xl border border-slate-100 flex items-center justify-center p-2 shadow-sm group-hover:shadow-md transition-shadow">
+        <div className="relative w-24 h-24 sm:w-full sm:h-56 bg-slate-50/50 shrink-0 overflow-hidden rounded-xl flex items-center justify-center">
           <Image 
             src={product.imageUrl} 
             alt={product.name}
             fill
-            className="object-contain p-2 sm:p-4 group-hover:scale-105 transition-transform duration-500"
+            sizes="(max-width: 640px) 96px, 100vw"
+            className="object-contain p-1 sm:p-2 group-hover:scale-105 transition-transform duration-500"
           />
           <button 
             onClick={handleToggleWishlist}
