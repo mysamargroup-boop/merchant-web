@@ -331,7 +331,7 @@ export function RetailerNavbar() {
                 <h3 className="text-white font-black text-sm">Notifications</h3>
                 <p className="text-white/70 text-[10px] font-bold uppercase tracking-widest mt-1">{notifications.length} New Updates Today</p>
               </div>
-              <ScrollArea className="max-h-[400px] p-2">
+              <div className="max-h-[380px] overflow-y-auto custom-scrollbar overscroll-contain p-2">
                 {notifications.length === 0 ? (
                   <div className="p-10 text-center space-y-2">
                     <p className="text-sm font-black text-slate-900 dark:text-white">Inbox Empty</p>
@@ -352,7 +352,7 @@ export function RetailerNavbar() {
                     ))}
                   </div>
                 )}
-              </ScrollArea>
+              </div>
               {notifications.length > 0 && (
                 <button 
                   onClick={handleClearNotifications}
