@@ -331,7 +331,7 @@ export function RetailerNavbar() {
                 <h3 className="text-white font-black text-sm">Notifications</h3>
                 <p className="text-white/70 text-[10px] font-bold uppercase tracking-widest mt-1">{notifications.length} New Updates Today</p>
               </div>
-              <ScrollArea className="max-h-[300px] p-2 no-scrollbar">
+              <ScrollArea className="max-h-[400px] p-2">
                 {notifications.length === 0 ? (
                   <div className="p-10 text-center space-y-2">
                     <p className="text-sm font-black text-slate-900 dark:text-white">Inbox Empty</p>
@@ -511,7 +511,7 @@ export function RetailerNavbar() {
               <SheetHeader className="text-white text-left">
                 <div className="flex justify-between items-start">
                   <div>
-                    <SheetTitle className="text-white text-2xl font-black">Merchant Profile</SheetTitle>
+                    <SheetTitle className="text-white text-2xl font-black">Retailer Profile</SheetTitle>
                     <SheetDescription className="text-white/80 font-medium">Verified Wholesale Partner</SheetDescription>
                   </div>
                   <SheetClose asChild>
@@ -583,7 +583,7 @@ export function RetailerNavbar() {
                       onClick={() => {
                         updateProfile(editForm);
                         setIsEditingProfile(false);
-                        toast({ title: "Profile Updated", description: "Your merchant details have been saved." });
+                        toast({ title: "Profile Updated", description: "Your retailer details have been saved." });
                       }} 
                       className="flex-[2] rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-black text-xs uppercase cursor-pointer"
                     >
@@ -597,7 +597,7 @@ export function RetailerNavbar() {
                     <div className="flex items-center justify-between">
                       <div className="space-y-1">
                         <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">{userProfile.name}</h3>
-                        <p className="text-xs font-black text-orange-600 dark:text-orange-400 uppercase tracking-widest bg-orange-50 dark:bg-orange-500/10 inline-block px-2 py-0.5 rounded">Super Merchant</p>
+                        <p className="text-xs font-black text-orange-600 dark:text-orange-400 uppercase tracking-widest bg-orange-50 dark:bg-orange-500/10 inline-block px-2 py-0.5 rounded">Verified Retailer</p>
                       </div>
                     </div>
                     
